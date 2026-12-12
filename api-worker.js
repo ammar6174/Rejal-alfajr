@@ -21,7 +21,7 @@ if(p==="/api/leaderboard"){
  // لا يُكشف ترتيب الأسبوع الجاري؛ يظهر ترتيب الأسبوع المكتمل فقط.
  const start=scope==="week"?previous:"0001-01-01";
  const end=scope==="week"?current:null;
- const sql=`SELECT SUM(l.points) score,SUM(CASE WHEN l.kind='mosque' THEN 1 ELSE 0 END) mosque FROM users u JOIN prayer_logs l ON l.user_id=u.id WHERE l.prayer_date>=? ${end?"AND l.prayer_date<?":""} GROUP BY u.id ORDER BY score DESC,mosque DESC LIMIT 3`;
+ const sql=`SELECT u.name name,SUM(l.points) score,SUM(CASE WHEN l.kind='mosque' THEN 1 ELSE 0 END) mosque FROM users u JOIN prayer_logs l ON l.user_id=u.id WHERE l.prayer_date>=? ${end?"AND l.prayer_date<?":""} GROUP BY u.id ORDER BY score DESC,mosque DESC LIMIT 3`;
  const rows=await env.DB.prepare(sql).bind(...(end?[start,end]:[start])).all();
  return json({scope,rows:rows.results.map((r,i)=>({rank:i+1,score:r.score||0,mosque:r.mosque||0}))});
 }
