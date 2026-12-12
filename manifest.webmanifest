@@ -1,0 +1,20 @@
+{
+  "name": "رجال الفجر",
+  "short_name": "رجال الفجر",
+  "description": "صحبة تعينك على صلاة الفجر",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e7ecdf",
+  "theme_color": "#294b38",
+  "icons": [
+    {
+      "src": "./app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

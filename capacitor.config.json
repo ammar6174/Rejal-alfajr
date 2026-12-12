@@ -1,0 +1,6 @@
+{
+  "appId": "com.rejalalfajr.app",
+  "appName": "رجال الفجر",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}

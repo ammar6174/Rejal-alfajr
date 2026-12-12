@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#294b38"><meta name="description" content="رجال الفجر - رفقة على صلاة الفجر">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./app-icon.png">
+<link rel="stylesheet" href="./style.css"><title>رجال الفجر</title>
+</head>
+<body>
+<div class="veil"></div>
+<header class="top"><div class="brand"><div class="mark">ف</div><div><b>رِجَالُ الْفَجْر</b><small>على العهد حتى نلقى الفجر</small></div></div><button id="logout" class="ghost hidden">خروج</button></header>
+<main>
+<section id="auth" class="auth panel">
+  <div class="eyebrow">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <h1>ابدأ رحلتك مع الفجر</h1><p class="muted">خطوة ثابتة كل يوم، وصحبة تعينك على الخير.</p>
+  <div class="tabs"><button class="tab active" data-mode="register">إنشاء حساب</button><button class="tab" data-mode="login">تسجيل الدخول</button></div>
+  <form id="authForm">
+    <label>الاسم<input id="name" autocomplete="name" required placeholder="اسمك" maxlength="40"></label>
+    <label>الدفعة<select id="batch"><option value="1">الدفعة الأولى</option><option value="2">الدفعة الثانية</option><option value="3">الدفعة الثالثة</option><option value="4">الدفعة الرابعة</option><option value="5">الدفعة الخامسة</option><option value="other">أخرى</option></select></label>
+    <label>كلمة المرور<input id="password" type="password" required minlength="8" placeholder="8 أحرف على الأقل"></label>
+    <label id="photoLabel">صورة الملف الشخصي<input id="photo" type="file" accept="image/*"></label>
+    <button class="primary wide" type="submit" id="authSubmit">إنشاء حساب</button>
+    <p id="authMsg" class="msg"></p>
+  </form>
+</section>
+<section id="app" class="hidden">
+  <section class="welcome panel">
+    <div class="profile"><img id="avatar" src="./app-icon.png"><div><small class="muted">حياك الله</small><h1 id="hello">يا بطل الفجر</h1><span id="batchLabel" class="tag"></span></div></div>
+    <div class="verse">«وَقُرْآنَ الْفَجْرِ ۖ إِنَّ قُرْآنَ الْفَجْرِ كَانَ مَشْهُودًا»</div>
+    <div class="prayerbox"><div><small>موعد أذان الفجر اليوم</small><strong id="fajrTime">جارٍ تحديد الموعد…</strong></div><div class="count" id="countdown">--:--:--</div></div>
+    <div class="alarm-list">
+      <div class="alarm"><span>منبه الاستيقاظ</span><b>وقت الفجر</b><button data-awake="0">صحيت</button></div>
+      <div class="alarm"><span>تذكير الاستيقاظ</span><b>بعد الأذان بـ20 دقيقة</b><button data-awake="1">صحيت</button></div>
+      <div class="alarm"><span>التذكير الأخير</span><b>بعد الأذان بـ40 دقيقة</b><button data-awake="2">صحيت</button></div>
+    </div>
+    <button id="enableAlarms" class="gold wide">تفعيل منبهات الفجر</button>
+    <small class="hint">تحتاج منبهات Android إلى السماح بالإشعارات والمنبهات الدقيقة من إعدادات الجهاز.</small>
+  </section>
+  <section class="sectionhead"><h2>سجّل صلاة الفجر</h2><span class="muted">بعد الصلاة اختر ما حدث</span></section>
+  <section class="prayer-options">
+    <button class="choice" data-prayer="mosque"><span>المسجد</span><b>+5</b></button>
+    <button class="choice" data-prayer="group"><span>جماعة</span><b>+4</b></button>
+    <button class="choice" data-prayer="alone"><span>منفرد</span><b>+2</b></button>
+    <button class="choice qada" data-prayer="qada"><span>قضاء</span><b>-1</b></button>
+  </section>
+  <p id="recordMsg" class="msg"></p>
+  <section class="stats panel"><div class="sectionhead"><h2>إحصائيات الفجر</h2><select id="scope"><option value="all">كل التطبيق</option><option value="batch">دفعتك</option></select></div>
+    <div class="statgrid"><div><strong id="totalCount">0</strong><small>تسجيل اليوم</small></div><div><strong id="mosqueCount">0</strong><small>في المسجد</small></div><div><strong id="groupCount">0</strong><small>جماعة</small></div><div><strong id="aloneCount">0</strong><small>منفرد</small></div><div><strong id="qadaCount">0</strong><small>قضاء</small></div></div>
+    <div id="bars" class="bars"></div>
+  </section>
+  <section class="panel ranking"><div class="sectionhead"><h2>أبطال الأسبوع</h2><span class="muted">الأولوية للمسجد</span></div><div class="rank-tabs"><button class="active" data-rank="all">الترتيب العام</button><button data-rank="batch">ترتيب الدفعة</button></div><div id="leaders" class="leaders"><p class="muted">تظهر النتائج بعد ربط قاعدة البيانات.</p></div></section>
+  <section class="panel history"><div class="sectionhead"><h2>الأيام والأسابيع السابقة</h2><button id="refresh" class="textbtn">تحديث</button></div><div id="historyList" class="historylist"><p class="muted">لا توجد سجلات بعد.</p></div></section>
+</section>
+</main>
+<footer>رِجَالُ الْفَجْر · صحبةٌ على الطاعة</footer>
+<script src="./app.js"></script>
+</body></html>
