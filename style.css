@@ -41,3 +41,19 @@ body{background-repeat:no-repeat;background-position:center center;background-si
 .creator-user-info small{display:block;color:var(--ink);opacity:.72;font-size:11px;overflow-wrap:anywhere}
 .danger-btn{flex:0 0 auto;border:0;border-radius:10px;padding:9px 13px;background:#a83f3f;color:white;font:inherit;font-weight:800;cursor:pointer}
 @media(max-width:560px){.creator-user{align-items:flex-start;flex-direction:column}.danger-btn{width:100%}.creator-admin-card{padding:15px}}
+
+
+/* مشغل التلاوات - متين */
+.recitation-panel{position:relative;overflow:hidden;background:var(--panel,rgba(250,247,237,.94))}
+.recitation-heading{text-align:center;padding:8px 8px 15px}
+.recitation-eyebrow{display:inline-block;color:var(--gold);font-weight:900;font-size:13px;letter-spacing:.4px}
+.recitation-heading h2{margin:5px 0;color:var(--green);font-size:27px;font-weight:900}
+.recitation-heading p{margin:0;color:var(--muted,#718071);font-size:12px}
+.recitation-panel h3{margin:0;color:var(--green);font-size:15px}
+.recitation-label{display:grid;gap:6px;margin:12px 0;color:var(--green);font-size:13px;font-weight:800}
+.recitation-label select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.86);color:var(--ink);font:inherit}
+.quran-audio{display:block;width:100%;margin-top:13px;accent-color:var(--green)}
+.recitation-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;margin-top:10px}
+.repeat-toggle{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--green);font-weight:800;font-size:13px}
+.repeat-toggle input{width:18px;height:18px;accent-color:var(--green)}
+@media(max-width:560px){.recitation-controls{grid-template-columns:1fr}}

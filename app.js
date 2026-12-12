@@ -39,7 +39,8 @@ function closeCreatorPage(){creatorPanel.classList.add("hidden");$("app").classL
 $("creatorAdminOpen").onclick=openCreatorPage;
 $("creatorAdminClose").onclick=closeCreatorPage;
 $("creatorAdminBack").onclick=()=>{ $("creatorAdminUsers").classList.add("hidden"); $("creatorAdminGate").classList.remove("hidden"); creatorSecret=""; $("creatorAdminSecret").value=""; };
-async function creatorRequest(path,payload={}){const r=await fetch(API_BASE+"/api"+path,{method:"POST",headers:{"Content-Type":"application/json","X-Admin-Password":creatorSecret},body:JSON.stringify(payload)});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"تعذر تنفيذ طلب الإدارة");return d}
+function encodeAdminSecret(value){return encodeURIComponent(String(value||""))}
+async function creatorRequest(path,payload={}){const r=await fetch(API_BASE+"/api"+path,{method:"POST",headers:{"Content-Type":"application/json","X-Admin-Password":encodeAdminSecret(creatorSecret)},body:JSON.stringify(payload)});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||"تعذر تنفيذ طلب الإدارة");return d}
 const accountTypeNames={batch:"طالب",teacher:"معلم",anonymous:"مشارك مجهول",outside:"من خارج المدرسة",parent:"الأهل"};
 function renderCreatorUsers(){const q=$("creatorUserSearch").value.trim().toLocaleLowerCase();const rows=creatorUsers.filter(x=>[x.name,accountTypeNames[x.account_type]||x.account_type,x.batch].join(" ").toLocaleLowerCase().includes(q));$("creatorUsersCount").textContent=`عدد الحسابات: ${creatorUsers.length} · المعروض: ${rows.length}`;$("creatorUsersList").innerHTML=rows.map(x=>`<article class="creator-user"><div class="creator-user-info"><img src="${x.photo?escapeHtml(x.photo):"./app-icon-192.png"}" alt=""><div><b>${escapeHtml(x.name||"مشارك مجهول")}</b><small>${escapeHtml(accountTypeNames[x.account_type]||"طالب")}${x.account_type==="batch"?" · "+escapeHtml(x.batch==="other"?"دفعة أخرى":"الدفعة "+x.batch):""}</small><small>تاريخ التسجيل: ${escapeHtml(x.created_at||"غير متاح")} · سجلات الصلاة: ${x.logs||0}</small></div></div><button class="danger-btn" type="button" data-delete-user="${escapeHtml(x.id)}">حذف الحساب</button></article>`).join("")||'<p class="muted">لا توجد حسابات مطابقة.</p>';document.querySelectorAll("[data-delete-user]").forEach(b=>b.onclick=()=>deleteCreatorUser(b.dataset.deleteUser));}
 async function loadCreatorUsers(){ $("creatorUsersMsg").textContent="جارٍ تحميل الحسابات…";try{const d=await creatorRequest("/admin/users/list");creatorUsers=d.users||[];renderCreatorUsers();$("creatorUsersMsg").textContent="تم تحميل الحسابات.";}catch(e){$("creatorUsersMsg").textContent=e.message;}}
@@ -48,3 +49,41 @@ $("creatorAdminSecret").addEventListener("keydown",e=>{if(e.key==="Enter")$("cre
 $("creatorUserSearch").oninput=renderCreatorUsers;
 $("creatorUsersRefresh").onclick=loadCreatorUsers;
 async function deleteCreatorUser(id){const target=creatorUsers.find(x=>x.id===id);if(!target)return;const label=target.name||"مشارك مجهول";if(!confirm(`هل أنت متأكد من حذف حساب «${label}» نهائيًا؟ سيتم حذف جلساته وسجلات صلاته أيضًا، ولا يمكن التراجع.`))return;try{const d=await creatorRequest("/admin/users/delete",{userId:id});$("creatorUsersMsg").textContent=d.message||"تم حذف الحساب.";await loadCreatorUsers();}catch(e){$("creatorUsersMsg").textContent=e.message;}}
+
+
+// مكتبة متين: استماع للتلاوات فقط، دون نظام تسميع أو تسجيل للحفظ.
+const reciterSelect=$("reciterSelect"),surahSelect=$("surahSelect"),quranAudio=$("quranAudio");
+let recitersData=[],surahsData=[];
+async function loadRecitationLibrary(){
+  if(!reciterSelect||!surahSelect)return;
+  try{
+    const [recitersResponse,surahsResponse]=await Promise.all([
+      fetch("https://mp3quran.net/api/v3/reciters?language=ar"),
+      fetch("https://mp3quran.net/api/v3/suwar")
+    ]);
+    if(!recitersResponse.ok||!surahsResponse.ok)throw Error("تعذر تحميل مكتبة التلاوات.");
+    const recitersJson=await recitersResponse.json(),surahsJson=await surahsResponse.json();
+    recitersData=(recitersJson.reciters||[]).flatMap(r=>(r.moshaf||[]).filter(m=>m.server).map(m=>({name:r.name,moshaf:m})));
+    surahsData=surahsJson.suwar||surahsJson.surahs||[];
+    reciterSelect.innerHTML=recitersData.map((r,i)=>`<option value="${i}">${escapeHtml(r.name)}${r.moshaf.name?" — "+escapeHtml(r.moshaf.name):""}</option>`).join("");
+    surahSelect.innerHTML=surahsData.map(s=>`<option value="${Number(s.id)}">${escapeHtml(s.name)}</option>`).join("");
+    if(!recitersData.length||!surahsData.length)throw Error("لم تصل بيانات القراء أو السور.");
+    $("recitationMsg").textContent="اختر القارئ والسورة ثم اضغط استمع الآن.";
+  }catch(e){reciterSelect.innerHTML='<option value="">تعذر تحميل القراء</option>';$ ("recitationMsg").textContent=e.message;}
+}
+function playSelectedSurah(){
+  const reciter=recitersData[Number(reciterSelect.value)];
+  const surah=Number(surahSelect.value);
+  if(!reciter||!surah){$("recitationMsg").textContent="اختر القارئ والسورة أولًا.";return;}
+  const allowed=String(reciter.moshaf.surah_list||"").split(",").map(Number);
+  if(allowed.length>1&&!allowed.includes(surah)){$("recitationMsg").textContent="هذا القارئ لا تتوفر لديه السورة المختارة في هذه الرواية.";return;}
+  const base=String(reciter.moshaf.server).replace(/\/$/,"");
+  quranAudio.src=`${base}/${String(surah).padStart(3,"0")}.mp3`;
+  quranAudio.playbackRate=Number($("playbackSpeed").value||1);
+  quranAudio.load();
+  quranAudio.play().then(()=>$("recitationMsg").textContent=`تستمع الآن إلى سورة ${surahSelect.options[surahSelect.selectedIndex].text} بصوت ${reciter.name}.`).catch(()=>$("recitationMsg").textContent="تعذر بدء التشغيل. اضغط زر التشغيل في مشغل الصوت.");
+}
+if($("playRecitation"))$("playRecitation").onclick=playSelectedSurah;
+if($("playbackSpeed"))$("playbackSpeed").onchange=()=>{if(quranAudio)quranAudio.playbackRate=Number($("playbackSpeed").value)};
+if(quranAudio)quranAudio.onended=()=>{if($("repeatSurah")?.checked){quranAudio.currentTime=0;quranAudio.play().catch(()=>{})}};
+loadRecitationLibrary();
