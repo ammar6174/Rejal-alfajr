@@ -87,4 +87,16 @@ function playSelectedSurah(){
 if($("playRecitation"))$("playRecitation").onclick=playSelectedSurah;
 if($("playbackSpeed"))$("playbackSpeed").onchange=()=>{if(quranAudio)quranAudio.playbackRate=Number($("playbackSpeed").value)};
 if(quranAudio)quranAudio.onended=()=>{if($("repeatSurah")?.checked){quranAudio.currentTime=0;quranAudio.play().catch(()=>{})}};
-loadRecitationLibrary();
+let recitationLibraryLoaded=false;
+function toggleRecitation(forceOpen){
+  const panel=$("matinSection"),button=$("toggleMatin");
+  if(!panel||!button)return;
+  const open=typeof forceOpen==="boolean"?forceOpen:panel.classList.contains("hidden");
+  panel.classList.toggle("hidden",!open);
+  button.setAttribute("aria-expanded",String(open));
+  button.textContent=open?"إغلاق التلاوة":"التلاوة";
+  if(open&&!recitationLibraryLoaded){recitationLibraryLoaded=true;loadRecitationLibrary();}
+  if(!open&&quranAudio&&!quranAudio.paused)quranAudio.pause();
+}
+if($("toggleMatin"))$("toggleMatin").onclick=()=>toggleRecitation();
+if($("closeMatin"))$("closeMatin").onclick=()=>toggleRecitation(false);
