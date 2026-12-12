@@ -67,3 +67,5 @@ body{background-repeat:no-repeat;background-position:center center;background-si
 /* زر التلاوة: تظهر المكتبة عند الطلب فقط */
 .matin-toggle{margin:14px 0 0}
 #matinSection{margin-top:12px}
+
+.points-wallet{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:16px 18px}.points-wallet>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.points-total{font-size:2rem;font-weight:800;color:var(--accent,#b28a43);font-variant-numeric:tabular-nums}
