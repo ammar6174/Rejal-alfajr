@@ -3,7 +3,7 @@ const json=(x,s=200)=>new Response(JSON.stringify(x),{status:s,headers:{...cors,
 const pts={mosque:5,group:4,alone:2,qada:-1};
 const uid=()=>crypto.randomUUID();
 async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-async function passHash(pass,salt){const enc=new TextEncoder();const key=await crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:150000,hash:"SHA-256"},key,256);return [...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function passHash(pass,salt){const enc=new TextEncoder();const key=await crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:100000,hash:"SHA-256"},key,256);return [...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function body(r){return await r.json()}
 async function auth(req,env){const t=(req.headers.get("Authorization")||"").replace(/^Bearer /,"");if(!t)return null;const h=await hash(t);const row=await env.DB.prepare("SELECT u.id,u.name,u.batch,u.photo FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?").bind(h,Date.now()).first();return row||null}
 function weekStart(){const d=new Date();const day=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-day);return d.toISOString().slice(0,10)}
