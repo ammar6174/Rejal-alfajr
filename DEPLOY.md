@@ -3,7 +3,8 @@
 - نفّذ `schema.sql`:
   `npx wrangler d1 execute rijal-al-fajr-db --remote --file=schema.sql`
   (شغّل الأمر من المجلد الرئيسي للمشروع).
-- ضع Database ID في `wrangler.toml`.
+- افتح `wrangler.toml` واستبدل `REPLACE_WITH_YOUR_D1_DATABASE_ID` بمعرّف Database ID الحقيقي من لوحة Cloudflare. لا تترك النص التجريبي كما هو؛ لن ينجح النشر بدونه.
+- اسم Worker مضبوط مسبقًا على `rejal-alfajr` ليتطابق مع اسم مشروع Cloudflare.
 - انشر: `npx wrangler deploy`.
 - ضع رابط Worker في `API_BASE` أعلى `app.js`.
 

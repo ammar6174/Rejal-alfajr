@@ -1,8 +1,8 @@
-name = "rijal-al-fajr-api"
+name = "rejal-alfajr"
 main = "api-worker.js"
 compatibility_date = "2026-12-01"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "rijal-al-fajr-db"
+database_name = "rejal-alfajr-db"
 database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
