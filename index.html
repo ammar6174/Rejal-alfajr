@@ -17,7 +17,7 @@
   <form id="authForm">
     <label>الاسم<input id="name" autocomplete="name" required placeholder="اسمك" maxlength="40"></label>
     <label>الدفعة<select id="batch"><option value="1">الدفعة الأولى</option><option value="2">الدفعة الثانية</option><option value="3">الدفعة الثالثة</option><option value="4">الدفعة الرابعة</option><option value="5">الدفعة الخامسة</option><option value="other">أخرى</option></select></label>
-    <label>كلمة المرور<input id="password" type="password" required minlength="8" placeholder="8 أحرف على الأقل"></label>
+    <label>كلمة المرور<input id="password" type="password" required minlength="4" placeholder="4 أحرف على الأقل"></label>
     <label id="photoLabel">صورة الملف الشخصي<input id="photo" type="file" accept="image/*"></label>
     <button class="primary wide" type="submit" id="authSubmit">إنشاء حساب</button>
     <p id="authMsg" class="msg"></p>
@@ -34,6 +34,7 @@
       <div class="alarm"><span>التذكير الأخير</span><b>بعد الأذان بـ40 دقيقة</b><button data-awake="2">صحيت</button></div>
     </div>
     <button id="enableAlarms" class="gold wide">تفعيل منبهات الفجر</button>
+    <button id="notificationSettings" class="ghost wide hidden" type="button">فتح إعدادات الإشعارات</button>
     <small class="hint">تحتاج منبهات Android إلى السماح بالإشعارات والمنبهات الدقيقة من إعدادات الجهاز.</small>
   </section>
   <section class="sectionhead"><h2>سجّل صلاة الفجر</h2><span class="muted">اضغط «أنا صليت فين؟» ثم اختر</span></section><button class="primary wide" type="button" id="showPrayerChoices">أنا صليت فين؟</button>
@@ -49,7 +50,13 @@
     <div id="bars" class="bars"></div>
   </section>
   <section class="panel ranking"><div class="sectionhead"><h2>المراكز الثلاثة الأولى</h2><span class="muted">أول ثلاثة مراكز</span></div><div class="rank-tabs"><button class="active" data-rank="week">نقاط الأسبوع</button><button data-rank="alltime">أعلى نقاط عامة</button></div><div id="leaders" class="leaders"><p class="muted">تظهر النتائج بعد ربط قاعدة البيانات.</p></div></section>
-  <section class="panel theme-panel"><div class="sectionhead"><h2>ثيمات التطبيق</h2><span class="muted">كلمة مرور مطلوبة عند كل محاولة</span></div><div class="theme-grid"><button data-theme-choice="ivory">العاجي الأندلسي · مجاني</button><button data-theme-choice="purple">البنفسجي الملكي · 10 نقطة</button><button data-theme-choice="green">الأخضر الراقي · 15 نقطة</button><button data-theme-choice="blue">الأزرق السماوي · 30 نقطة</button><button data-theme-choice="copper">الليالي النحاسية · 20 نقطة</button></div></section>
+  <section class="panel theme-panel"><div class="sectionhead"><h2>ثيمات التطبيق</h2><span class="muted">كلمة مرور مطلوبة عند كل محاولة</span></div><div class="theme-grid">
+<button data-theme-choice="ivory"><img src="./andalusian-garden.png" alt=""><b>العاجي الأندلسي</b><small>مجاني</small></button>
+<button data-theme-choice="purple"><img src="./purple-crown.jpg" alt=""><b>البنفسجي الملكي</b><small>10 نقاط</small></button>
+<button data-theme-choice="green"><img src="./green.jpg" alt=""><b>الأخضر الراقي</b><small>15 نقطة</small></button>
+<button data-theme-choice="blue"><img src="./blue-gradient.jpg" alt=""><b>الأزرق السماوي</b><small>30 نقطة</small></button>
+<button data-theme-choice="copper"><img src="./copper.jpg" alt=""><b>الليالي النحاسية</b><small>20 نقطة</small></button>
+</div></section>
   <section class="panel history"><div class="sectionhead"><h2>الأيام والأسابيع السابقة</h2><button id="refresh" class="textbtn">تحديث</button></div><div id="historyList" class="historylist"><p class="muted">لا توجد سجلات بعد.</p></div></section>
 </section>
 </main>
