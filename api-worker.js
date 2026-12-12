@@ -14,7 +14,17 @@ if(p==="/api/login"&&req.method==="POST"){const b=await body(req),row=await env.
 const me=await auth(req,env);if(p==="/api/me")return me?json({user:me}):json({error:"يلزم تسجيل الدخول"},401);if(!me)return json({error:"يلزم تسجيل الدخول"},401);
 if(p==="/api/prayer"&&req.method==="POST"){const b=await body(req);if(!pts.hasOwnProperty(b.kind)||!/^\d{4}-\d{2}-\d{2}$/.test(b.date||""))return json({error:"بيانات التسجيل غير صحيحة"},400);const id=uid();await env.DB.prepare("INSERT INTO prayer_logs(id,user_id,prayer_date,kind,points,created_at) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id,prayer_date) DO UPDATE SET kind=excluded.kind,points=excluded.points,created_at=excluded.created_at").bind(id,me.id,b.date,b.kind,pts[b.kind],new Date().toISOString()).run();return json({ok:true,points:pts[b.kind]})}
 if(p==="/api/stats"){const scope=u.searchParams.get("scope")==="batch";const where=scope?" AND u.batch=?":"";const args=scope?[me.batch]:[];const rows=await env.DB.prepare("SELECT l.kind,COUNT(*) n FROM prayer_logs l JOIN users u ON u.id=l.user_id WHERE l.prayer_date=?"+where+" GROUP BY l.kind").bind(new Date().toISOString().slice(0,10),...args).all();const counts={mosque:0,group:0,alone:0,qada:0};for(const r of rows.results)counts[r.kind]=r.n;return json({counts,total:Object.values(counts).reduce((a,b)=>a+b,0)})}
-if(p==="/api/leaderboard"){const scope=u.searchParams.get("scope")==="batch";const start=weekStart();const sql=`SELECT u.id,u.name,u.batch,u.photo,SUM(CASE WHEN l.kind='mosque' THEN 1 ELSE 0 END) mosque,SUM(CASE WHEN l.kind='group' THEN 1 ELSE 0 END) \`group\`,SUM(CASE WHEN l.kind='alone' THEN 1 ELSE 0 END) alone,SUM(CASE WHEN l.kind='qada' THEN 1 ELSE 0 END) qada,SUM(l.points) score FROM users u LEFT JOIN prayer_logs l ON l.user_id=u.id AND l.prayer_date>=? WHERE 1=1 ${scope?"AND u.batch=?":""} GROUP BY u.id ORDER BY mosque DESC,\`group\` DESC,alone DESC,qada ASC,score DESC LIMIT 50`;const rows=await env.DB.prepare(sql).bind(...(scope?[start,me.batch]:[start])).all();return json({rows:rows.results})}
+if(p==="/api/leaderboard"){
+ const scope=u.searchParams.get("scope")==="alltime"?"alltime":"week";
+ const current=weekStart();
+ const d=new Date(current+"T00:00:00.000Z");d.setUTCDate(d.getUTCDate()-7);const previous=d.toISOString().slice(0,10);
+ // لا يُكشف ترتيب الأسبوع الجاري؛ يظهر ترتيب الأسبوع المكتمل فقط.
+ const start=scope==="week"?previous:"0001-01-01";
+ const end=scope==="week"?current:null;
+ const sql=`SELECT SUM(l.points) score,SUM(CASE WHEN l.kind='mosque' THEN 1 ELSE 0 END) mosque FROM users u JOIN prayer_logs l ON l.user_id=u.id WHERE l.prayer_date>=? ${end?"AND l.prayer_date<?":""} GROUP BY u.id ORDER BY score DESC,mosque DESC LIMIT 3`;
+ const rows=await env.DB.prepare(sql).bind(...(end?[start,end]:[start])).all();
+ return json({scope,rows:rows.results.map((r,i)=>({rank:i+1,score:r.score||0,mosque:r.mosque||0}))});
+}
 if(p==="/api/history"){const rows=await env.DB.prepare("SELECT prayer_date date,kind,points FROM prayer_logs WHERE user_id=? ORDER BY prayer_date DESC LIMIT 60").bind(me.id).all();return json({rows:rows.results})}
 return json({error:"Not found"},404)
 }catch(e){return json({error:"حدث خطأ في الخادم",detail:String(e)},500)}}};

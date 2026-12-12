@@ -36,8 +36,8 @@
     <button id="enableAlarms" class="gold wide">تفعيل منبهات الفجر</button>
     <small class="hint">تحتاج منبهات Android إلى السماح بالإشعارات والمنبهات الدقيقة من إعدادات الجهاز.</small>
   </section>
-  <section class="sectionhead"><h2>سجّل صلاة الفجر</h2><span class="muted">بعد الصلاة اختر ما حدث</span></section>
-  <section class="prayer-options">
+  <section class="sectionhead"><h2>سجّل صلاة الفجر</h2><span class="muted">اضغط «أنا صليت فين؟» ثم اختر</span></section><button class="primary wide" type="button" id="showPrayerChoices">أنا صليت فين؟</button>
+  <section class="prayer-options hidden" id="prayerChoices">
     <button class="choice" data-prayer="mosque"><span>المسجد</span><b>+5</b></button>
     <button class="choice" data-prayer="group"><span>جماعة</span><b>+4</b></button>
     <button class="choice" data-prayer="alone"><span>منفرد</span><b>+2</b></button>
@@ -48,7 +48,7 @@
     <div class="statgrid"><div><strong id="totalCount">0</strong><small>تسجيل اليوم</small></div><div><strong id="mosqueCount">0</strong><small>في المسجد</small></div><div><strong id="groupCount">0</strong><small>جماعة</small></div><div><strong id="aloneCount">0</strong><small>منفرد</small></div><div><strong id="qadaCount">0</strong><small>قضاء</small></div></div>
     <div id="bars" class="bars"></div>
   </section>
-  <section class="panel ranking"><div class="sectionhead"><h2>أبطال الأسبوع</h2><span class="muted">الأولوية للمسجد</span></div><div class="rank-tabs"><button class="active" data-rank="all">الترتيب العام</button><button data-rank="batch">ترتيب الدفعة</button></div><div id="leaders" class="leaders"><p class="muted">تظهر النتائج بعد ربط قاعدة البيانات.</p></div></section>
+  <section class="panel ranking"><div class="sectionhead"><h2>المراكز الثلاثة الأولى</h2><span class="muted">دون إظهار الأسماء</span></div><div class="rank-tabs"><button class="active" data-rank="week">نقاط الأسبوع</button><button data-rank="alltime">أعلى نقاط عامة</button></div><div id="leaders" class="leaders"><p class="muted">تظهر النتائج بعد ربط قاعدة البيانات.</p></div></section>
   <section class="panel history"><div class="sectionhead"><h2>الأيام والأسابيع السابقة</h2><button id="refresh" class="textbtn">تحديث</button></div><div id="historyList" class="historylist"><p class="muted">لا توجد سجلات بعد.</p></div></section>
 </section>
 </main>
