@@ -7,15 +7,21 @@
 <section class="panel ranking"><div class="sectionhead"><h2>المراكز الثلاثة الأولى</h2><span class="muted">أول ثلاثة مراكز</span></div><div class="rank-tabs"><button class="active" data-rank="week">نقاط الأسبوع</button><button data-rank="alltime">أعلى نقاط عامة</button></div><div id="leaders" class="leaders"><p class="muted">تظهر النتائج بعد ربط قاعدة البيانات.</p></div></section>
 <section class="panel theme-panel"><div class="sectionhead"><h2>ثيمات التطبيق</h2><span class="muted">كلمة مرور مطلوبة عند كل محاولة</span></div><div class="theme-grid"><button data-theme-choice="ivory"><img src="./andalusian-garden.png" alt=""><b>العاجي الأندلسي</b><small>مجاني</small></button><button data-theme-choice="purple"><img src="./purple-crown.jpg" alt=""><b>البنفسجي الملكي</b><small>10 نقاط</small></button><button data-theme-choice="green"><img src="./green.jpg" alt=""><b>الأخضر الراقي</b><small>15 نقطة</small></button><button data-theme-choice="blue"><img src="./blue-gradient.jpg" alt=""><b>الأزرق السماوي</b><small>30 نقطة</small></button><button data-theme-choice="copper"><img src="./copper.jpg" alt=""><b>الليالي النحاسية</b><small>20 نقطة</small></button></div></section>
 <section class="panel history"><div class="sectionhead"><h2>الأيام والأسابيع السابقة</h2><button id="refresh" class="textbtn">تحديث</button></div><div id="historyList" class="historylist"><p class="muted">لا توجد سجلات بعد.</p></div></section></section>
-<section id="creatorAdminPanel" class="panel creator-admin hidden" aria-label="لوحة تحكم الصانع">
-  <div class="sectionhead"><h2>لوحة تحكم الصانع</h2><button id="creatorAdminClose" class="textbtn" type="button">إغلاق</button></div>
-  <p class="muted">فحص الحسابات المتكررة بالاسم وكلمة المرور. سيُحتفظ بالحساب الأقدم، ويمكنك اختيار الحسابات الزائدة لحذفها.</p>
-  <label>كلمة مرور الصانع<input id="creatorAdminSecret" type="password" autocomplete="off" placeholder="كلمة مرور الإدارة"></label>
-  <label>اسم الحساب المكرر<input id="duplicateName" type="text" autocomplete="off" placeholder="الاسم المستخدم في الحسابات"></label>
-  <label>كلمة مرور الحساب<input id="duplicatePassword" type="password" autocomplete="off" placeholder="كلمة مرور الحساب المراد فحصه"></label>
-  <button id="duplicateScan" class="primary wide" type="button">فحص الحسابات</button>
-  <p id="creatorAdminMsg" class="msg" role="status"></p>
-  <div id="duplicateResults" class="duplicate-results"></div>
-  <button id="duplicateDelete" class="gold wide hidden" type="button">حذف الحسابات المحددة</button>
+<section id="creatorAdminPanel" class="creator-admin hidden" aria-label="صفحة إدارة الصانع">
+  <section id="creatorAdminGate" class="panel creator-admin-card">
+    <div class="sectionhead"><h2>إدارة الصانع</h2><button id="creatorAdminClose" class="textbtn" type="button">رجوع للتطبيق</button></div>
+    <p class="muted">أدخل كلمة مرور الصانع لعرض جميع الحسابات المسجلة وإدارتها.</p>
+    <label>كلمة مرور الصانع<input id="creatorAdminSecret" type="password" autocomplete="current-password" placeholder="كلمة مرور الإدارة"></label>
+    <button id="creatorAdminUnlock" class="primary wide" type="button">دخول لوحة الصانع</button>
+    <p id="creatorAdminMsg" class="msg" role="status"></p>
+  </section>
+  <section id="creatorAdminUsers" class="panel creator-admin-card hidden">
+    <div class="sectionhead"><h2>الأشخاص المسجلون</h2><button id="creatorAdminBack" class="textbtn" type="button">رجوع</button></div>
+    <p id="creatorUsersCount" class="muted">جارٍ تحميل الحسابات…</p>
+    <input id="creatorUserSearch" class="creator-search" type="search" placeholder="ابحث بالاسم أو نوع الحساب">
+    <div id="creatorUsersList" class="creator-users-list"></div>
+    <p id="creatorUsersMsg" class="msg" role="status"></p>
+    <button id="creatorUsersRefresh" class="gold wide" type="button">تحديث قائمة الأشخاص</button>
+  </section>
 </section>
 </main><footer>رِجَالُ الْفَجْر · صحبةٌ على الطاعة</footer><script src="./app.js"></script></body></html>

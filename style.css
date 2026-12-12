@@ -25,3 +25,19 @@ body{background-repeat:no-repeat;background-position:center center;background-si
 .duplicate-account.keeper{border:1px solid var(--accent)}
 .duplicate-account input{width:18px;height:18px;margin:0}
 @media(max-width:560px){.top-actions{gap:4px}.top-actions button{font-size:11px;padding:7px}}
+
+/* صفحة مستقلة لإدارة الصانع وقائمة الحسابات */
+.creator-admin{max-width:850px;margin:22px auto;min-height:65vh}
+.creator-admin-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 35px #00000012}
+.creator-admin-card label{display:block;margin:12px 0;color:var(--green);font-size:13px;font-weight:700}
+.creator-admin-card input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit}
+.creator-search{margin:12px 0 16px}
+.creator-users-list{display:grid;gap:10px}
+.creator-user{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.creator-user-info{display:flex;align-items:center;gap:11px;min-width:0}
+.creator-user-info img{width:46px;height:46px;flex:0 0 46px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.creator-user-info div{min-width:0}
+.creator-user-info b{display:block;color:var(--green);overflow-wrap:anywhere}
+.creator-user-info small{display:block;color:var(--ink);opacity:.72;font-size:11px;overflow-wrap:anywhere}
+.danger-btn{flex:0 0 auto;border:0;border-radius:10px;padding:9px 13px;background:#a83f3f;color:white;font:inherit;font-weight:800;cursor:pointer}
+@media(max-width:560px){.creator-user{align-items:flex-start;flex-direction:column}.danger-btn{width:100%}.creator-admin-card{padding:15px}}
