@@ -25,6 +25,7 @@ if(p==="/api/leaderboard"){
  const rows=await env.DB.prepare(sql).bind(...(end?[start,end]:[start])).all();
  return json({scope,rows:rows.results.map((r,i)=>({rank:i+1,score:r.score||0,mosque:r.mosque||0}))});
 }
+if(p==="/api/my-points"){const row=await env.DB.prepare("SELECT COALESCE(SUM(points),0) total FROM prayer_logs WHERE user_id=?").bind(me.id).first();return json({points:row?.total||0})}
 if(p==="/api/history"){const rows=await env.DB.prepare("SELECT prayer_date date,kind,points FROM prayer_logs WHERE user_id=? ORDER BY prayer_date DESC LIMIT 60").bind(me.id).all();return json({rows:rows.results})}
 return json({error:"Not found"},404)
 }catch(e){return json({error:"حدث خطأ في الخادم",detail:String(e)},500)}}};

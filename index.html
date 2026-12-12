@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#294b38"><meta name="description" content="رجال الفجر - رفقة على صلاة الفجر">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./app-icon.png">
+<link rel="manifest" href="./manifest.webmanifest?v=3"><link rel="icon" type="image/png" sizes="192x192" href="./app-icon-v3-192.png"><link rel="apple-touch-icon" href="./app-icon-v3-512.png">
 <link rel="stylesheet" href="./style.css"><title>رجال الفجر</title>
 </head>
 <body>
@@ -25,7 +25,7 @@
 </section>
 <section id="app" class="hidden">
   <section class="welcome panel">
-    <div class="profile"><img id="avatar" src="./app-icon.png"><div><small class="muted">حياك الله</small><h1 id="hello">يا بطل الفجر</h1><span id="batchLabel" class="tag"></span></div></div>
+    <div class="profile"><img id="avatar" src="./app-icon-v3-192.png"><div><small class="muted">حياك الله</small><h1 id="hello">يا بطل الفجر</h1><span id="batchLabel" class="tag"></span></div></div>
     <div class="verse">«وَقُرْآنَ الْفَجْرِ ۖ إِنَّ قُرْآنَ الْفَجْرِ كَانَ مَشْهُودًا»</div>
     <div class="prayerbox"><div><small>موعد أذان الفجر اليوم</small><strong id="fajrTime">جارٍ تحديد الموعد…</strong></div><div class="count" id="countdown">--:--:--</div></div>
     <div class="alarm-list">
@@ -35,6 +35,18 @@
     </div>
     <button id="enableAlarms" class="gold wide">تفعيل منبهات الفجر</button>
     <small class="hint">تحتاج منبهات Android إلى السماح بالإشعارات والمنبهات الدقيقة من إعدادات الجهاز.</small>
+  </section>
+  <section class="panel themes-panel">
+    <div class="sectionhead"><h2>ثيمات التطبيق</h2><span class="theme-balance">رصيدك: <b id="themePoints">0</b> نقطة</span></div>
+    <p class="muted theme-note">افتح الثيمات بنقاطك، واختر المظهر الذي تحبه. لا تُخصم النقاط عند التفعيل.</p>
+    <div class="theme-grid">
+      <button class="theme-card" data-theme="ivory"><span class="theme-preview ivory-preview"></span><b>العاجي الأندلسي</b><small>مجاني · الافتراضي</small><em>مُفعّل</em></button>
+      <button class="theme-card" data-theme="purple"><span class="theme-preview purple-preview"></span><b>البنفسجي الملكي</b><small>100 نقطة</small><em>مقفل</em></button>
+      <button class="theme-card" data-theme="green"><span class="theme-preview green-preview"></span><b>الأخضر الراقي</b><small>15 نقطة</small><em>مقفل</em></button>
+      <button class="theme-card" data-theme="blue"><span class="theme-preview blue-preview"></span><b>الأزرق السماوي</b><small>400 نقطة</small><em>مقفل</em></button>
+      <button class="theme-card" data-theme="copper"><span class="theme-preview copper-preview"></span><b>الليالي النحاسية</b><small>600 نقطة</small><em>مقفل</em></button>
+    </div>
+    <p id="themeMessage" class="msg" aria-live="polite"></p>
   </section>
   <section class="sectionhead"><h2>سجّل صلاة الفجر</h2><span class="muted">اضغط «أنا صليت فين؟» ثم اختر</span></section><button class="primary wide" type="button" id="showPrayerChoices">أنا صليت فين؟</button>
   <section class="prayer-options hidden" id="prayerChoices">
