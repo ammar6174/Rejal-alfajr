@@ -43,30 +43,11 @@ body{background-repeat:no-repeat;background-position:center center;background-si
 @media(max-width:560px){.creator-user{align-items:flex-start;flex-direction:column}.danger-btn{width:100%}.creator-admin-card{padding:15px}}
 
 
-/* مشغل التلاوات - متين */
-.recitation-panel{position:relative;overflow:hidden;background:var(--panel,rgba(250,247,237,.94))}
-.recitation-heading{text-align:center;padding:8px 8px 15px}
-.recitation-eyebrow{display:inline-block;color:var(--gold);font-weight:900;font-size:13px;letter-spacing:.4px}
-.recitation-heading h2{margin:5px 0;color:var(--green);font-size:27px;font-weight:900}
-.recitation-heading p{margin:0;color:var(--muted,#718071);font-size:12px}
-.recitation-panel h3{margin:0;color:var(--green);font-size:15px}
-.recitation-label{display:grid;gap:6px;margin:12px 0;color:var(--green);font-size:13px;font-weight:800}
-.recitation-label select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.86);color:var(--ink);font:inherit}
-.quran-audio{display:block;width:100%;margin-top:13px;accent-color:var(--green)}
-.recitation-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;margin-top:10px}
-.repeat-toggle{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--green);font-weight:800;font-size:13px}
-.repeat-toggle input{width:18px;height:18px;accent-color:var(--green)}
-@media(max-width:560px){.recitation-controls{grid-template-columns:1fr}}
-
 /* إدارة الصانع: أزرار التحكم في الحسابات */
 .creator-user-actions{display:flex;gap:7px;flex:0 0 auto;align-items:center}
 .admin-reset-btn{border:1px solid var(--accent);border-radius:10px;padding:9px 11px;background:var(--surface);color:var(--green);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
 @media(max-width:560px){.creator-user-actions{width:100%}.creator-user-actions button{flex:1}}
 
-
-/* زر التلاوة: تظهر المكتبة عند الطلب فقط */
-.matin-toggle{margin:14px 0 0}
-#matinSection{margin-top:12px}
 
 .points-wallet{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:16px 18px}.points-wallet>div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.points-total{font-size:2rem;font-weight:800;color:var(--accent,#b28a43);font-variant-numeric:tabular-nums}
 
