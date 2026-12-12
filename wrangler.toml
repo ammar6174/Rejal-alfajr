@@ -6,3 +6,8 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "rejal-alfajr-db"
 database_id = "c399ad77-2f86-4d4a-b2b3-25759bd3f751"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]

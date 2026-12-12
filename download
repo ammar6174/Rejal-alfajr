@@ -1,0 +1,10 @@
+api-worker.js
+wrangler.toml
+schema.sql
+*.java
+*.xml
+package.json
+capacitor.config.json
+README.md
+DEPLOY.md
+.assetsignore
