@@ -57,3 +57,8 @@ body{background-repeat:no-repeat;background-position:center center;background-si
 .repeat-toggle{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--green);font-weight:800;font-size:13px}
 .repeat-toggle input{width:18px;height:18px;accent-color:var(--green)}
 @media(max-width:560px){.recitation-controls{grid-template-columns:1fr}}
+
+/* إدارة الصانع: أزرار التحكم في الحسابات */
+.creator-user-actions{display:flex;gap:7px;flex:0 0 auto;align-items:center}
+.admin-reset-btn{border:1px solid var(--accent);border-radius:10px;padding:9px 11px;background:var(--surface);color:var(--green);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+@media(max-width:560px){.creator-user-actions{width:100%}.creator-user-actions button{flex:1}}
