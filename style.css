@@ -62,3 +62,8 @@ body{background-repeat:no-repeat;background-position:center center;background-si
 .creator-user-actions{display:flex;gap:7px;flex:0 0 auto;align-items:center}
 .admin-reset-btn{border:1px solid var(--accent);border-radius:10px;padding:9px 11px;background:var(--surface);color:var(--green);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
 @media(max-width:560px){.creator-user-actions{width:100%}.creator-user-actions button{flex:1}}
+
+
+/* زر التلاوة: تظهر المكتبة عند الطلب فقط */
+.matin-toggle{margin:14px 0 0}
+#matinSection{margin-top:12px}
