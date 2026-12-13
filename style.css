@@ -55,10 +55,19 @@ body{background-repeat:no-repeat;background-position:center center;background-si
 #myAccountPanel{max-width:650px}#myAccountForm label{display:block;margin:12px 0;color:var(--green);font-size:13px;font-weight:800}#myAccountForm input:not([type=checkbox]),#myAccountForm select{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit}#myAccountForm input[type=file]{font-size:12px}.creator-user-actions{flex-wrap:wrap}.creator-user-actions .admin-reset-btn{font-size:11px}.danger-btn.wide{width:100%;margin-top:12px}#myAccountPanel hr{border:0;border-top:1px solid var(--line);margin:20px 0}
 
 /* مخطط الأسبوع: سبعة أعمدة مرتبة من السبت إلى الجمعة */
-#bars{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:12px}
-#bars .column-track{width:min(38px,75%);height:115px}
-#bars .column span{font-size:10px;white-space:nowrap}
-.column-fill.weekly{background:linear-gradient(0deg,var(--chart-group),var(--mid))}
+.weekly-summary{display:flex;justify-content:center;margin:12px 0 8px}
+.weekly-summary>div{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:100%;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--soft)}
+.weekly-summary small{font-size:12px;color:var(--ink);opacity:.75}
+.weekly-summary strong{font-size:30px;line-height:1;color:var(--green);font-variant-numeric:tabular-nums}
+.weekly-line-chart{width:100%;margin-top:8px;overflow:hidden}
+.weekly-line-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.weekly-grid{stroke:var(--line);stroke-width:1;stroke-dasharray:4 5}
+.weekly-axis-label{fill:var(--ink);font-size:11px;opacity:.65}
+.weekly-line{stroke:var(--chart-group);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.weekly-dot{fill:var(--surface);stroke:var(--chart-group);stroke-width:3}
+.weekly-value{fill:var(--green);font-size:14px;font-weight:800}
+.weekly-day{fill:var(--green);font-size:12px;font-weight:700}
+@media(max-width:420px){.weekly-day{font-size:11px}.weekly-value{font-size:13px}}
 .chart-heading{font-size:13px;color:var(--green);margin:20px 2px 0}
 @media(max-width:420px){#bars{gap:3px}#bars .column span{font-size:9px}#bars .column-track{height:95px}}
 
