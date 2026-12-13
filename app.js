@@ -1,5 +1,5 @@
 const API_BASE="";const $=id=>document.getElementById(id);let mode="register",user=null,prayerScope="all",rankScope="week",fajrDate=null,tick=null;
-const names={mosque:"المسجد",group:"جماعة",alone:"منفرد",qada:"قضاء"},points={mosque:10,group:5,alone:2,qada:-2};
+const names={mosque:"المسجد",group:"جماعة",alone:"منفرد",qada:"قضاء"},points={mosque:10,group:5,alone:2,qada:-1};
 const batchName=b=>b==="other"?"دفعة أخرى":`الدفعة ${b}`;
 function setMode(m){mode=m;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.mode===m));["batchLabelInput","typeLabel","hideLabel"].forEach(id=>$(id).classList.toggle("hidden",m==="login"));$("photoLabel").classList.toggle("hidden",m==="login");$("authSubmit").textContent=m==="login"?"دخول":"إنشاء حساب"}
 document.querySelectorAll(".tab").forEach(x=>x.onclick=()=>setMode(x.dataset.mode));
