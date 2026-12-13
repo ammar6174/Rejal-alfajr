@@ -98,3 +98,24 @@ body{background-repeat:no-repeat;background-position:center center;background-si
 .history-day-grid strong{font-size:20px;color:var(--green);font-weight:900}
 .history-day-grid small{font-size:11px;color:var(--muted)}
 @media(max-width:420px){.history-day-grid{gap:5px}.history-day-grid>div{padding:10px 3px}.history-day-grid strong{font-size:18px}}
+
+/* افتتاحية التطبيق: تتبع ألوان وخلفية الثيم المحفوظ على هذا الجهاز */
+.intro-screen{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;padding:24px;background:linear-gradient(145deg,color-mix(in srgb,var(--ivory) 90%,transparent),color-mix(in srgb,var(--soft) 82%,transparent)),url('./andalusian-garden.png') center/cover;color:var(--green);opacity:1;visibility:visible;transition:opacity .8s ease,visibility .8s ease}
+.intro-screen::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--ivory) 18%,transparent),color-mix(in srgb,var(--green) 24%,transparent));pointer-events:none}
+.intro-screen.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+body[data-theme="purple"] .intro-screen{background:linear-gradient(145deg,rgba(39,24,59,.83),rgba(69,46,94,.72)),url('./purple-crown.jpg') center/cover;color:#f4eff9}
+body[data-theme="green"] .intro-screen{background:linear-gradient(145deg,rgba(12,54,38,.82),rgba(36,88,68,.68)),url('./green.jpg') center/cover;color:#edf7ef}
+body[data-theme="blue"] .intro-screen{background:linear-gradient(145deg,rgba(18,48,75,.82),rgba(36,76,114,.68)),url('./blue-gradient.jpg') center/cover;color:#edf5fb}
+body[data-theme="copper"] .intro-screen{background:linear-gradient(145deg,rgba(57,35,25,.84),rgba(101,67,52,.7)),url('./copper.jpg') center/cover;color:#f8efe8}
+.intro-content{position:relative;z-index:1;width:min(100%,440px);display:flex;flex-direction:column;align-items:center;text-align:center;animation:intro-rise 1.1s cubic-bezier(.2,.75,.25,1) both}
+.intro-bismillah{font-size:clamp(19px,4vw,27px);font-weight:800;letter-spacing:.2px;text-shadow:0 2px 20px #00000012}
+.intro-divider{display:flex;align-items:center;gap:12px;width:min(72%,220px);margin:24px 0}
+.intro-divider span{height:1px;flex:1;background:currentColor;opacity:.48}
+.intro-divider i{width:9px;height:9px;border:1px solid currentColor;transform:rotate(45deg)}
+.intro-logo{width:clamp(112px,25vw,158px);height:clamp(112px,25vw,158px);object-fit:cover;border-radius:32px;border:2px solid color-mix(in srgb,currentColor 55%,transparent);box-shadow:0 16px 48px #00000035;animation:intro-glow 2.4s ease-in-out infinite alternate}
+.intro-content h1{font-size:clamp(29px,7vw,42px);font-weight:900;margin:20px 0 0;letter-spacing:.4px}
+.intro-content p{font-size:14px;font-weight:600;opacity:.82;margin:4px 0 0}
+.intro-bottom-line{width:46px;height:3px;border-radius:4px;background:currentColor;opacity:.62;margin-top:28px}
+@keyframes intro-rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes intro-glow{from{box-shadow:0 12px 34px #00000025}to{box-shadow:0 18px 54px #00000050}}
+@media(prefers-reduced-motion:reduce){.intro-content,.intro-logo{animation:none}.intro-screen{transition:none}}
