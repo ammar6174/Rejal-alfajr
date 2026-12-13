@@ -120,3 +120,15 @@ body[data-theme="copper"] .intro-screen{background:linear-gradient(145deg,rgba(5
 .intro-hadith-source{font-size:13px;font-weight:700;opacity:.8;margin-top:18px}
 .intro-bottom-line{position:absolute;bottom:0;width:46px;height:3px;border-radius:4px;background:currentColor;opacity:.62}
 @media(prefers-reduced-motion:reduce){.intro-step{transition:none}.intro-screen{transition:none}}
+
+/* الرسم الخطي لإجمالي الصلوات حسب أيام الأسبوع */
+.weekly-line-chart{width:100%;margin:14px 0 4px;overflow:hidden}
+.weekly-line-chart svg{display:block;width:100%;height:auto;min-height:180px;overflow:visible}
+.weekly-grid-line{stroke:var(--line);stroke-width:1;stroke-dasharray:4 5;opacity:.8}
+.weekly-axis-line{stroke:var(--line);stroke-width:1.4}
+.weekly-axis-label{fill:var(--ink);font:11px Cairo,Arial,sans-serif;opacity:.7}
+.weekly-day-label{fill:var(--green);font:700 12px Cairo,Arial,sans-serif}
+.weekly-line{fill:none;stroke:var(--green);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.weekly-point{fill:var(--gold);stroke:var(--green);stroke-width:2.5}
+.weekly-value-label{fill:var(--green);font:700 12px Cairo,Arial,sans-serif}
+@media(max-width:420px){.weekly-line-chart svg{min-height:155px}.weekly-day-label{font-size:11px}.weekly-axis-label,.weekly-value-label{font-size:10px}}
