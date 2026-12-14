@@ -1,4 +1,4 @@
-const CACHE='rijal-fajr-v12';
+const CACHE='rijal-fajr-v13';
 const ASSETS=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./app-icon-192.png','./app-icon-512.png','./andalusian-garden.png','./purple-crown.jpg','./green.jpg','./blue-gradient.jpg','./blue-sky.jpg','./copper.jpg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));
