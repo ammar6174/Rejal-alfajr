@@ -32,7 +32,7 @@ if(p==="/api/prayer"&&req.method==="POST"){const b=await body(req);if(!Object.ha
 if(p==="/api/challenge"&&(req.method==="GET"||req.method==="POST")){
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_challenges(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,start_date TEXT NOT NULL,created_at TEXT NOT NULL)").run();
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_challenge_plans(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,plan_name TEXT NOT NULL,days_count INTEGER NOT NULL,min_kind TEXT NOT NULL,start_date TEXT NOT NULL,created_at TEXT NOT NULL)").run();
- const todayParam=u.searchParams.get("today")||"",today=/^\\d{4}-\\d{2}-\\d{2}$/.test(todayParam)?todayParam:new Date().toISOString().slice(0,10);
+ const todayParam=u.searchParams.get("today")||"",today=/^\d{4}-\d{2}-\d{2}$/.test(todayParam)?todayParam:new Date().toISOString().slice(0,10);
  if(req.method==="POST"){
   const b=await body(req),key=String(b.plan||"").toLowerCase();
   const presets={alone:{name:"منفرد فأعلى",days:40,min:"alone"},group:{name:"جماعة فأعلى",days:40,min:"group"},mosque:{name:"رجل من رجال الفجر",days:40,min:"mosque"}};
