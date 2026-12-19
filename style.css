@@ -150,3 +150,7 @@ body[data-theme="copper"] .intro-screen{background:linear-gradient(145deg,rgba(5
 
 /* مؤشر اتصال هادئ داخل عنوان الإحصائيات */
 .stats-connection-status{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:4px 7px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--muted);font-size:10px;font-weight:600;line-height:1.4}.stats-connection-status.hidden{display:none}.stats-connection-status .offline-dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:currentColor;opacity:.65}
+
+
+/* رقم الإصدار وزر التحديث بجوار بيانات المستخدم في هيدر الترحيب */
+.profile-app-meta{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.profile-app-meta .app-version{font-size:10px;padding:3px 7px;opacity:.78}.profile-app-meta .update-app-button{font-size:10px;padding:5px 8px}
