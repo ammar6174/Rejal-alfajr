@@ -1,4 +1,4 @@
-package com.rijalalfajr.app;
+package com.rejalalfajr.app;
 
 import android.app.*;
 import android.content.*;
