@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent" android:layout_height="match_parent"
+  android:orientation="vertical" android:padding="12dp" android:background="#F7F3E8"
+  android:layoutDirection="rtl">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:gravity="center_vertical" android:orientation="horizontal">
+    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+      android:text="رِجَالُ الْفَجْر" android:textColor="#294B38" android:textStyle="bold" android:textSize="16sp"/>
+    <TextView android:id="@+id/widget_alarm_state" android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:text="المنبّهات متوقفة" android:textColor="#666666" android:textSize="10sp"/>
+  </LinearLayout>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center" android:layout_marginTop="8dp">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+      <TextView android:id="@+id/widget_day0_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="س" android:textColor="#294B38" android:textSize="11sp"/>
+      <TextView android:id="@+id/widget_day0_mark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="·" android:textColor="#888888" android:textStyle="bold" android:textSize="20sp"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center"><TextView android:id="@+id/widget_day1_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ح" android:textColor="#294B38" android:textSize="11sp"/><TextView android:id="@+id/widget_day1_mark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="·" android:textColor="#888888" android:textStyle="bold" android:textSize="20sp"/></LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center"><TextView android:id="@+id/widget_day2_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ن" android:textColor="#294B38" android:textSize="11sp"/><TextView android:id="@+id/widget_day2_mark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="·" android:textColor="#888888" android:textStyle="bold" android:textSize="20sp"/></LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center"><TextView android:id="@+id/widget_day3_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ث" android:textColor="#294B38" android:textSize="11sp"/><TextView android:id="@+id/widget_day3_mark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="·" android:textColor="#888888" android:textStyle="bold" android:textSize="20sp"/></LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center"><TextView android:id="@+id/widget_day4_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ر" android:textColor="#294B38" android:textSize="11sp"/><TextView android:id="@+id/widget_day4_mark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="·" android:textColor="#888888" android:textStyle="bold" android:textSize="20sp"/></LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center"><TextView android:id="@+id/widget_day5_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="خ" android:textColor="#294B38" android:textSize="11sp"/><TextView android:id="@+id/widget_day5_mark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="·" android:textColor="#888888" android:textStyle="bold" android:textSize="20sp"/></LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center"><TextView android:id="@+id/widget_day6_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ج" android:textColor="#294B38" android:textSize="11sp"/><TextView android:id="@+id/widget_day6_mark" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="·" android:textColor="#888888" android:textStyle="bold" android:textSize="20sp"/></LinearLayout>
+  </LinearLayout>
+  <TextView android:id="@+id/widget_streak" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:gravity="center" android:text="سلسلة الالتزام: 0 أيام" android:textColor="#294B38" android:textStyle="bold" android:textSize="11sp" android:layout_marginTop="3dp"/>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginTop="7dp">
+    <TextView android:id="@+id/widget_alarm_toggle" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:gravity="center" android:background="#294B38" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="11sp" android:text="تشغيل المنبّهات"/>
+    <TextView android:id="@+id/widget_settings" android:layout_width="wrap_content" android:layout_height="36dp" android:gravity="center" android:paddingHorizontal="12dp" android:layout_marginStart="7dp" android:background="#E8DFC9" android:textColor="#294B38" android:textStyle="bold" android:textSize="11sp" android:text="النغمات"/>
+  </LinearLayout>
+</LinearLayout>
