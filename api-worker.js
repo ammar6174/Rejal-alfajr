@@ -57,16 +57,42 @@ if(p==="/api/challenge"&&(req.method==="GET"||req.method==="POST")){
 if(p==="/api/groups"&&(req.method==="GET"||req.method==="POST")){
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_groups(id TEXT PRIMARY KEY,name TEXT NOT NULL,code TEXT NOT NULL UNIQUE,creator_id TEXT NOT NULL REFERENCES users(id),created_at TEXT NOT NULL)").run();
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_group_members(group_id TEXT NOT NULL REFERENCES fajr_groups(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,role TEXT NOT NULL DEFAULT 'member',joined_at TEXT NOT NULL,PRIMARY KEY(group_id,user_id))").run();
- await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_group_encouragements(id TEXT PRIMARY KEY,group_id TEXT NOT NULL REFERENCES fajr_groups(id) ON DELETE CASCADE,from_user_id TEXT NOT NULL REFERENCES users(id),to_user_id TEXT NOT NULL REFERENCES users(id),message TEXT NOT NULL,created_at TEXT NOT NULL)").run();
+ await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_group_messages(id TEXT PRIMARY KEY,group_id TEXT NOT NULL REFERENCES fajr_groups(id) ON DELETE CASCADE,sender_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,message TEXT NOT NULL,created_at TEXT NOT NULL)").run();
+ await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_contacts(owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,peer_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,created_at TEXT NOT NULL,PRIMARY KEY(owner_id,peer_id))").run();
  if(req.method==="POST"){
-  const b=await body(req),name=String(b.name||"").trim().slice(0,40);
+  const b=await body(req),name=String(b.name||"").trim().slice(0,40),memberIds=[...new Set((Array.isArray(b.memberIds)?b.memberIds:[]).map(x=>String(x)).filter(x=>x&&x!==me.id))];
   if(name.length<2)return json({error:"اسم المجموعة يجب أن يكون حرفين على الأقل."},400);
+  if(memberIds.length<1)return json({error:"اختر شخصًا واحدًا على الأقل من جهات اتصالك."},400);
+  if(memberIds.length>100)return json({error:"الحد الأقصى للمجموعة 100 عضو."},400);
+  const placeholders=memberIds.map(()=>"?").join(",");
+  const valid=await env.DB.prepare("SELECT peer_id FROM fajr_contacts WHERE owner_id=? AND peer_id IN ("+placeholders+")").bind(me.id,...memberIds).all();
+  if((valid.results||[]).length!==memberIds.length)return json({error:"يمكنك إضافة الأشخاص الذين أضفتهم إلى جهات اتصالك فقط."},403);
   const id=uid(),code=uid().replace(/-/g,"").slice(0,6).toUpperCase(),now=new Date().toISOString();
-  await env.DB.batch([env.DB.prepare("INSERT INTO fajr_groups(id,name,code,creator_id,created_at) VALUES(?,?,?,?,?)").bind(id,name,code,me.id,now),env.DB.prepare("INSERT INTO fajr_group_members(group_id,user_id,role,joined_at) VALUES(?,?,'owner',?)").bind(id,me.id,now)]);
-  return json({ok:true,id,name,code});
+  const statements=[env.DB.prepare("INSERT INTO fajr_groups(id,name,code,creator_id,created_at) VALUES(?,?,?,?,?)").bind(id,name,code,me.id,now),env.DB.prepare("INSERT INTO fajr_group_members(group_id,user_id,role,joined_at) VALUES(?,?,'owner',?)").bind(id,me.id,now),...memberIds.map(memberId=>env.DB.prepare("INSERT INTO fajr_group_members(group_id,user_id,role,joined_at) VALUES(?,?,'member',?)").bind(id,memberId,now))];
+  await env.DB.batch(statements);
+  return json({ok:true,id,name,member_count:memberIds.length+1});
  }
- const rows=await env.DB.prepare("SELECT g.id,g.name,g.code,g.creator_id,gm.role,(SELECT COUNT(*) FROM fajr_group_members x WHERE x.group_id=g.id) member_count FROM fajr_groups g JOIN fajr_group_members gm ON gm.group_id=g.id WHERE gm.user_id=? ORDER BY g.created_at DESC").bind(me.id).all();
+ const rows=await env.DB.prepare("SELECT g.id,g.name,g.creator_id,gm.role,(SELECT COUNT(*) FROM fajr_group_members x WHERE x.group_id=g.id) member_count,(SELECT m.message FROM fajr_group_messages m WHERE m.group_id=g.id ORDER BY m.created_at DESC LIMIT 1) last_message,(SELECT m.created_at FROM fajr_group_messages m WHERE m.group_id=g.id ORDER BY m.created_at DESC LIMIT 1) last_message_at FROM fajr_groups g JOIN fajr_group_members gm ON gm.group_id=g.id WHERE gm.user_id=? ORDER BY COALESCE(last_message_at,g.created_at) DESC").bind(me.id).all();
  return json({groups:rows.results||[]});
+}
+if(p==="/api/contacts"&&req.method==="GET"){
+ await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_contacts(owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,peer_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,created_at TEXT NOT NULL,PRIMARY KEY(owner_id,peer_id))").run();
+ const rows=await env.DB.prepare("SELECT u.id,u.name,u.photo,c.created_at FROM fajr_contacts c JOIN users u ON u.id=c.peer_id WHERE c.owner_id=? ORDER BY c.created_at DESC").bind(me.id).all();
+ return json({contacts:rows.results||[]});
+}
+if(p==="/api/groups/add-members"&&req.method==="POST"){
+ await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_group_members(group_id TEXT NOT NULL REFERENCES fajr_groups(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,role TEXT NOT NULL DEFAULT 'member',joined_at TEXT NOT NULL,PRIMARY KEY(group_id,user_id))").run();
+ await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_contacts(owner_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,peer_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,created_at TEXT NOT NULL,PRIMARY KEY(owner_id,peer_id))").run();
+ const b=await body(req),groupId=String(b.groupId||""),ids=[...new Set((Array.isArray(b.memberIds)?b.memberIds:[]).map(x=>String(x)).filter(x=>x&&x!==me.id))];
+ const owner=await env.DB.prepare("SELECT 1 ok FROM fajr_group_members WHERE group_id=? AND user_id=? AND role='owner'").bind(groupId,me.id).first();
+ if(!owner)return json({error:"إضافة الأعضاء متاحة لمنشئ المجموعة فقط."},403);
+ if(!ids.length)return json({error:"اختر شخصًا واحدًا على الأقل."},400);
+ const ph=ids.map(()=>"?").join(",");
+ const valid=await env.DB.prepare("SELECT peer_id FROM fajr_contacts WHERE owner_id=? AND peer_id IN ("+ph+")").bind(me.id,...ids).all();
+ if((valid.results||[]).length!==ids.length)return json({error:"يمكنك إضافة جهات اتصالك فقط."},403);
+ const now=new Date().toISOString();
+ await env.DB.batch(ids.map(id=>env.DB.prepare("INSERT OR IGNORE INTO fajr_group_members(group_id,user_id,role,joined_at) VALUES(?,?,'member',?)").bind(groupId,id,now)));
+ return json({ok:true});
 }
 if(p==="/api/groups/join"&&req.method==="POST"){
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_groups(id TEXT PRIMARY KEY,name TEXT NOT NULL,code TEXT NOT NULL UNIQUE,creator_id TEXT NOT NULL REFERENCES users(id),created_at TEXT NOT NULL)").run();
