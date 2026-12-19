@@ -15,6 +15,10 @@ on:
       - "fajr_widget_info.xml"
       - "prepare-android-widget.sh"
       - "package.json"
+      - "app.js"
+      - "index.html"
+      - "style.css"
+      - "manifest.webmanifest"
       - "capacitor.config.json"
       - ".github/workflows/build-android-apk.yml"
 
