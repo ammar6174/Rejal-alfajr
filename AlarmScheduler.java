@@ -14,9 +14,9 @@ public final class AlarmScheduler {
 
   public static void schedule(Context context, long fajrMillis) {
     SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-    prefs.edit().putLong("fajr_base", fajrMillis).putBoolean("alarms_enabled", true).apply();
     long now = System.currentTimeMillis();
     while (fajrMillis <= now) fajrMillis += 24L * 60L * 60L * 1000L;
+    prefs.edit().putLong("fajr_base", fajrMillis).putBoolean("alarms_enabled", true).apply();
     AlarmManager manager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
     for (int i = 0; i < OFFSETS.length; i++) {
       Intent intent = new Intent(context, FajrAlarmReceiver.class).putExtra("index", i);
