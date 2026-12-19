@@ -132,6 +132,7 @@ async function refreshGroups(){
   target.querySelectorAll("[data-open-group]").forEach(b=>b.onclick=()=>openGroup(b.dataset.openGroup));
  }catch(e){target.innerHTML='<p class="muted">'+escapeHtml(e.message)+'</p>'}
 }
+async function refreshGroupChat(id){if(!id)return;try{const d=await api("/groups/messages?groupId="+encodeURIComponent(id)),box=$("groupChatMessages");if(!box)return;box.innerHTML=(d.messages||[]).map(m=>'<div class="chat-bubble '+(m.sender_id===user.id?"mine":"theirs")+'"><small>'+escapeHtml(m.sender_name||"")+'</small><p>'+escapeHtml(m.message)+'</p><time>'+new Date(m.created_at).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"})+'</time></div>').join("")||'<p class="muted">ابدأوا برسالة تعين على الخير.</p>';box.scrollTop=box.scrollHeight}catch(e){console.warn(e)}}
 async function openGroup(id){
  const panel=$("groupDetails");panel.classList.remove("hidden");panel.innerHTML='<p class="muted">جارٍ تحميل المجموعة…</p>';
  try{
@@ -142,14 +143,18 @@ async function openGroup(id){
    '<div class="group-messages"><b>رسائل التشجيع</b>'+ (messages.map(x=>'<div class="group-message">'+escapeHtml(x.from_name)+' إلى '+escapeHtml(x.to_name)+': '+escapeHtml(x.message)+'</div>').join("")||'<p class="muted">لا توجد رسائل بعد.</p>')+'</div>'+
    '<div class="group-messages"><b>تذكيرات المجموعة</b>'+ (reminders.map(x=>'<div class="group-message">'+escapeHtml(x.from_name)+': '+escapeHtml(x.message)+'</div>').join("")||'<p class="muted">لا توجد تذكيرات بعد.</p>')+'</div>'+
    '<button type="button" class="gold" id="remindGroup">ذكّر المجموعة بالفجر</button> <button type="button" class="textbtn" id="leaveGroup">مغادرة المجموعة</button>';
+  panel.insertAdjacentHTML("beforeend",'<section class="group-live-chat"><div class="sectionhead"><h3>محادثة المجموعة</h3><span class="muted">للخير والتعاون</span></div><div id="groupChatMessages" class="chat-messages"></div><div class="group-quick-cards"><button type="button" data-group-quick="موعدنا الفجر بإذن الله، لا تنسوا الوتر والدعاء.">موعدنا الفجر</button><button type="button" data-group-quick="اللهم أعنّا على ذكرك وشكرك وحسن عبادتك.">دعاء</button><button type="button" data-group-quick="تواصوا بالحق والصبر، واحتسبوا الأجر.">تواصوا بالخير</button></div><form id="groupChatForm" class="chat-send-form"><input id="groupChatInput" maxlength="1000" placeholder="رسالة للمجموعة…" required><button class="primary" type="submit">إرسال</button></form></section>');
+  activeGroupChatId=id;await refreshGroupChat(id);if(groupChatPoll)clearInterval(groupChatPoll);groupChatPoll=setInterval(()=>{if(navigator.onLine&&activeGroupChatId===id)refreshGroupChat(id)},1800);
+  $("groupChatForm").onsubmit=async e=>{e.preventDefault();const message=$("groupChatInput").value.trim();if(!message)return;try{await api("/groups/messages",{method:"POST",body:JSON.stringify({groupId:id,message})});$("groupChatInput").value="";await refreshGroupChat(id)}catch(err){$("groupsMsg").textContent=err.message}};
+  panel.querySelectorAll("[data-group-quick]").forEach(b=>b.onclick=()=>{$("groupChatInput").value=b.dataset.groupQuick;$("groupChatInput").focus()});
   panel.querySelectorAll("[data-encourage]").forEach(b=>b.onclick=async()=>{try{await api("/groups/encourage",{method:"POST",body:JSON.stringify({groupId:id,targetUserId:b.dataset.encourage,message:"أحسنت، ثبتك الله"})});await openGroup(id)}catch(e){$("groupsMsg").textContent=e.message}});
   $("remindGroup").onclick=async()=>{try{const result=await api("/groups/remind",{method:"POST",body:JSON.stringify({groupId:id})});$("groupsMsg").textContent=result.message;await openGroup(id)}catch(e){$("groupsMsg").textContent=e.message}};
-  $("leaveGroup").onclick=async()=>{if(!confirm("هل تريد مغادرة هذه المجموعة؟"))return;try{await api("/groups/leave",{method:"POST",body:JSON.stringify({groupId:id})});panel.classList.add("hidden");await refreshGroups()}catch(e){$("groupsMsg").textContent=e.message}};
+  $("leaveGroup").onclick=async()=>{if(!confirm("هل تريد مغادرة هذه المجموعة؟"))return;try{await api("/groups/leave",{method:"POST",body:JSON.stringify({groupId:id})});panel.classList.add("hidden");activeGroupChatId=null;if(groupChatPoll)clearInterval(groupChatPoll);await refreshGroups()}catch(e){$("groupsMsg").textContent=e.message}};
  }catch(e){panel.innerHTML='<p class="muted">'+escapeHtml(e.message)+'</p>'}
 }
 $("createGroup").onclick=async()=>{const name=$("newGroupName").value.trim();try{const d=await api("/groups",{method:"POST",body:JSON.stringify({name})});$("newGroupName").value="";$("groupsMsg").textContent="تم إنشاء المجموعة. كود الانضمام: "+d.code;await refreshGroups();await openGroup(d.id)}catch(e){$("groupsMsg").textContent=e.message}};
 $("joinGroup").onclick=async()=>{const code=$("joinGroupCode").value.trim();try{const d=await api("/groups/join",{method:"POST",body:JSON.stringify({code})});$("joinGroupCode").value="";$("groupsMsg").textContent="انضممت إلى "+d.group.name;await refreshGroups();const list=await api("/groups");const g=(list.groups||[]).find(x=>x.id===d.group.id);if(g)await openGroup(g.id)}catch(e){$("groupsMsg").textContent=e.message}};
-let activeChatPeer=null,chatPoll=null;
+let activeChatPeer=null,chatPoll=null,activeGroupChatId=null,groupChatPoll=null;
 async function loadContactCode(){if(!user||!$("myContactCode"))return;try{const d=await api("/contact-code");$("myContactCode").textContent=d.code;window.myFajrContactCode=d.code}catch(e){$("myContactCode").textContent="غير متاح الآن"}}
 $("openChatCenter").onclick=async()=>{$("chatCenter").classList.remove("hidden");$("chatCenter").scrollIntoView({behavior:"smooth",block:"start"});await loadContactCode()};
 $("closeChatCenter").onclick=()=>{$("chatCenter").classList.add("hidden");if(chatPoll)clearInterval(chatPoll)};
