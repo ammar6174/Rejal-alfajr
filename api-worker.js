@@ -87,7 +87,17 @@ if(p==="/api/groups/detail"&&req.method==="GET"){
  if(!access)return json({error:"المجموعة غير موجودة أو لم تنضم إليها."},404);
  const members=await env.DB.prepare("SELECT u.id,u.name,u.photo,gm.role,pl.kind,CASE WHEN pl.kind='mosque' THEN 1 ELSE 0 END attended FROM fajr_group_members gm JOIN users u ON u.id=gm.user_id LEFT JOIN prayer_logs pl ON pl.user_id=u.id AND pl.prayer_date=? WHERE gm.group_id=? ORDER BY gm.role DESC,gm.joined_at ASC").bind(today,id).all();
  const messages=await env.DB.prepare("SELECT e.message,e.created_at,f.name from_name,t.name to_name FROM fajr_group_encouragements e JOIN users f ON f.id=e.from_user_id JOIN users t ON t.id=e.to_user_id WHERE e.group_id=? ORDER BY e.created_at DESC LIMIT 8").bind(id).all();
- return json({group:access,members:members.results||[],messages:messages.results||[],today});
+ await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_group_reminders(id TEXT PRIMARY KEY,group_id TEXT NOT NULL REFERENCES fajr_groups(id) ON DELETE CASCADE,from_user_id TEXT NOT NULL REFERENCES users(id),message TEXT NOT NULL,created_at TEXT NOT NULL)").run();
+ const reminders=await env.DB.prepare("SELECT r.message,r.created_at,u.name from_name FROM fajr_group_reminders r JOIN users u ON u.id=r.from_user_id WHERE r.group_id=? ORDER BY r.created_at DESC LIMIT 8").bind(id).all();
+ return json({group:access,members:members.results||[],messages:messages.results||[],reminders:reminders.results||[],today});
+}
+if(p==="/api/groups/remind"&&req.method==="POST"){
+ await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_group_reminders(id TEXT PRIMARY KEY,group_id TEXT NOT NULL REFERENCES fajr_groups(id) ON DELETE CASCADE,from_user_id TEXT NOT NULL REFERENCES users(id),message TEXT NOT NULL,created_at TEXT NOT NULL)").run();
+ const b=await body(req),groupId=String(b.groupId||""),message="تذكير من "+me.name+": لنجتمع على صلاة الفجر في المسجد.";
+ const member=await env.DB.prepare("SELECT 1 ok FROM fajr_group_members WHERE group_id=? AND user_id=?").bind(groupId,me.id).first();
+ if(!member)return json({error:"لا يمكنك تذكير مجموعة لست عضوًا فيها."},403);
+ await env.DB.prepare("INSERT INTO fajr_group_reminders(id,group_id,from_user_id,message,created_at) VALUES(?,?,?,?,?)").bind(uid(),groupId,me.id,message,new Date().toISOString()).run();
+ return json({ok:true,message:"تم نشر تذكير داخل المجموعة."});
 }
 if(p==="/api/groups/encourage"&&req.method==="POST"){
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_group_members(group_id TEXT NOT NULL REFERENCES fajr_groups(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,role TEXT NOT NULL DEFAULT 'member',joined_at TEXT NOT NULL,PRIMARY KEY(group_id,user_id))").run();
