@@ -167,8 +167,8 @@ function hideChatPage(){ $("app").classList.remove("chat-page-open");document.bo
 $("openChatCenter").onclick=async()=>{showChatPage();await loadContactCode()};
 $("openCreateGroup").onclick=async()=>{$("createGroupPanel").classList.remove("hidden");$("chatContactsPanel").classList.add("hidden");try{await loadContacts()}catch(e){$("chatGroupsMsg").textContent=e.message}};
 $("cancelCreateGroup").onclick=()=>$("createGroupPanel").classList.add("hidden");
-$("openAddPeople").onclick=async()=>{$("chatContactsPanel").classList.remove("hidden");$("createGroupPanel").classList.add("hidden");try{await loadContacts()}catch(e){$("contactMsg").textContent=e.message}};
-$("closeAddPeople").onclick=()=>$("chatContactsPanel").classList.add("hidden");
+$("openAddPeople").onclick=async()=>{$("chatContactsPanel").classList.remove("hidden");$("createGroupPanel").classList.add("hidden");document.querySelector(".contact-lookup")?.classList.remove("hidden");try{await loadContacts()}catch(e){$("contactMsg").textContent=e.message}};
+$("closeAddPeople").onclick=()=>{$("chatContactsPanel").classList.add("hidden");document.querySelector(".contact-lookup")?.classList.add("hidden")};
 $("confirmCreateGroup").onclick=async()=>{const name=$("chatNewGroupName").value.trim(),memberIds=[...$("groupContactChoices").querySelectorAll("input:checked")].map(x=>x.value);try{const d=await api("/groups",{method:"POST",body:JSON.stringify({name,memberIds})});$("chatNewGroupName").value="";$("chatGroupsMsg").textContent="تم إنشاء المجموعة وإضافتك مع الأعضاء المحددين."; $("createGroupPanel").classList.add("hidden");await refreshGroups();await openGroup(d.id)}catch(e){$("chatGroupsMsg").textContent=e.message}};
 
 $("closeChatCenter").onclick=hideChatPage;
