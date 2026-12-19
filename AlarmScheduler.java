@@ -9,7 +9,6 @@ import android.os.Build;
 
 public final class AlarmScheduler {
   private static final String PREFS = "fajr_widget";
-  // The app has exactly three alarms: Fajr, +20 minutes, and +40 minutes.
   private static final int[] OFFSETS = {0, 20, 40};
   private AlarmScheduler() {}
 
