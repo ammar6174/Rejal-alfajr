@@ -127,12 +127,14 @@ async function openGroup(id){
  const panel=$("groupDetails");panel.classList.remove("hidden");panel.innerHTML='<p class="muted">جارٍ تحميل المجموعة…</p>';
  try{
   const d=await api("/groups/detail?id="+encodeURIComponent(id)+"&today="+encodeURIComponent(localDateValue()));
-  const members=d.members||[],messages=d.messages||[];
+  const members=d.members||[],messages=d.messages||[],reminders=d.reminders||[];
   panel.innerHTML='<div class="sectionhead"><h3>'+escapeHtml(d.group.name)+'</h3><span class="group-code">'+escapeHtml(d.group.code)+'</span></div><p class="muted">حضور صلاة الفجر اليوم — تظهر الحالة للأعضاء داخل المجموعة.</p>'+
    members.map(m=>'<div class="group-member"><img src="'+(m.photo||"./app-icon-192.png")+'" alt=""><div class="group-member-info"><b>'+escapeHtml(m.name)+'</b><small>'+(m.role==="owner"?"منشئ المجموعة":"عضو")+'</small></div><span class="group-attendance">'+(m.attended?"حضر المسجد":m.kind?"سجّل الصلاة":"لم يسجل بعد")+'</span>'+(m.id!==user.id?'<button type="button" data-encourage="'+m.id+'">شجّعه</button>':"")+'</div>').join("")+
    '<div class="group-messages"><b>رسائل التشجيع</b>'+ (messages.map(x=>'<div class="group-message">'+escapeHtml(x.from_name)+' إلى '+escapeHtml(x.to_name)+': '+escapeHtml(x.message)+'</div>').join("")||'<p class="muted">لا توجد رسائل بعد.</p>')+'</div>'+
-   '<button type="button" class="textbtn" id="leaveGroup">مغادرة المجموعة</button>';
+   '<div class="group-messages"><b>تذكيرات المجموعة</b>'+ (reminders.map(x=>'<div class="group-message">'+escapeHtml(x.from_name)+': '+escapeHtml(x.message)+'</div>').join("")||'<p class="muted">لا توجد تذكيرات بعد.</p>')+'</div>'+
+   '<button type="button" class="gold" id="remindGroup">ذكّر المجموعة بالفجر</button> <button type="button" class="textbtn" id="leaveGroup">مغادرة المجموعة</button>';
   panel.querySelectorAll("[data-encourage]").forEach(b=>b.onclick=async()=>{try{await api("/groups/encourage",{method:"POST",body:JSON.stringify({groupId:id,targetUserId:b.dataset.encourage,message:"أحسنت، ثبتك الله"})});await openGroup(id)}catch(e){$("groupsMsg").textContent=e.message}});
+  $("remindGroup").onclick=async()=>{try{const result=await api("/groups/remind",{method:"POST",body:JSON.stringify({groupId:id})});$("groupsMsg").textContent=result.message;await openGroup(id)}catch(e){$("groupsMsg").textContent=e.message}};
   $("leaveGroup").onclick=async()=>{if(!confirm("هل تريد مغادرة هذه المجموعة؟"))return;try{await api("/groups/leave",{method:"POST",body:JSON.stringify({groupId:id})});panel.classList.add("hidden");await refreshGroups()}catch(e){$("groupsMsg").textContent=e.message}};
  }catch(e){panel.innerHTML='<p class="muted">'+escapeHtml(e.message)+'</p>'}
 }
