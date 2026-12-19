@@ -23,6 +23,14 @@ public class AlarmPlugin extends Plugin {
     String iso = call.getString("fajr");
     if (iso == null) { call.reject("Missing fajr time"); return; }
     try {
+      if (Build.VERSION.SDK_INT >= 24) {
+        android.app.NotificationManager notifications = (android.app.NotificationManager) getContext().getSystemService(Context.NOTIFICATION_SERVICE);
+        if (notifications != null && !notifications.areNotificationsEnabled()) {
+          requestNotificationAccess();
+          call.reject("فعّل إشعارات رجال الفجر من إعدادات Android، ثم ارجع واضغط تفعيل المنبّهات مرة أخرى.");
+          return;
+        }
+      }
       long base = java.time.Instant.parse(iso).toEpochMilli();
       AlarmScheduler.schedule(getContext(), base);
       AlarmScheduler.updateWidget(getContext());
@@ -31,6 +39,20 @@ public class AlarmPlugin extends Plugin {
       requestExactAlarmAccess();
       call.reject("اسمح لرجال الفجر بالمنبّهات الدقيقة من إعدادات Android، ثم ارجع واضغط تفعيل منبهات الفجر مرة أخرى.");
     } catch (Exception e) { call.reject(e.getMessage()); }
+  }
+
+  private void requestNotificationAccess() {
+    try {
+      Intent intent;
+      if (Build.VERSION.SDK_INT >= 26) {
+        intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+        intent.putExtra(Settings.EXTRA_APP_PACKAGE, getContext().getPackageName());
+      } else {
+        intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+        intent.setData(Uri.parse("package:" + getContext().getPackageName()));
+      }
+      getActivity().startActivity(intent);
+    } catch (Exception ignored) {}
   }
 
   private void requestExactAlarmAccess() {
