@@ -14,6 +14,17 @@ if [ ! -d android ]; then
 fi
 npx cap sync android
 
+# Keep the native Android package version aligned with the web app version.
+python3 - <<'PY'
+from pathlib import Path
+import re
+gradle = Path("android/app/build.gradle")
+source = gradle.read_text(encoding="utf-8")
+source = re.sub(r"versionCode\\s+\\d+", "versionCode 2", source, count=1)
+source = re.sub(r'versionName\\s+"[^"]+"', 'versionName "1.0.6"', source, count=1)
+gradle.write_text(source, encoding="utf-8")
+PY
+
 JAVA_DIR="android/app/src/main/java/com/rejalalfajr/app"
 RES_DIR="android/app/src/main/res"
 mkdir -p "$JAVA_DIR" "$RES_DIR/layout" "$RES_DIR/xml"
