@@ -31,25 +31,28 @@ if(p==="/api/prayer"&&req.method==="POST"){const b=await body(req);if(!Object.ha
 
 if(p==="/api/challenge"&&(req.method==="GET"||req.method==="POST")){
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_challenges(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,start_date TEXT NOT NULL,created_at TEXT NOT NULL)").run();
- const todayParam=u.searchParams.get("today")||"";
- const today=(todayParam.length===10&&todayParam[4]==="-"&&todayParam[7]==="-")?todayParam:new Date().toISOString().slice(0,10);
+ await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_challenge_plans(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,plan_name TEXT NOT NULL,days_count INTEGER NOT NULL,min_kind TEXT NOT NULL,start_date TEXT NOT NULL,created_at TEXT NOT NULL)").run();
+ const todayParam=u.searchParams.get("today")||"",today=/^\\d{4}-\\d{2}-\\d{2}$/.test(todayParam)?todayParam:new Date().toISOString().slice(0,10);
  if(req.method==="POST"){
-  const requestBody=await body(req);
-  if(requestBody.restart){
-   await env.DB.prepare("INSERT INTO fajr_challenges(user_id,start_date,created_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET start_date=excluded.start_date,created_at=excluded.created_at").bind(me.id,today,new Date().toISOString()).run();
-  }else{
-   await env.DB.prepare("INSERT OR IGNORE INTO fajr_challenges(user_id,start_date,created_at) VALUES(?,?,?)").bind(me.id,today,new Date().toISOString()).run();
-  }
+  const b=await body(req),key=String(b.plan||"").toLowerCase();
+  const presets={alone:{name:"منفرد فأعلى",days:40,min:"alone"},group:{name:"جماعة فأعلى",days:40,min:"group"},mosque:{name:"رجل من رجال الفجر",days:40,min:"mosque"}};
+  const selected=presets[key]||(b.custom?{name:String(b.planName||"خطة خاصة").slice(0,35),days:Math.max(1,Math.min(120,Number(b.daysCount)||40)),min:["alone","group","mosque"].includes(b.minKind)?b.minKind:"mosque"}:null);
+  if(selected){
+   const old=await env.DB.prepare("SELECT start_date FROM fajr_challenge_plans WHERE user_id=?").bind(me.id).first();
+   const startDate=(b.restart||!old)?today:old.start_date;
+   await env.DB.prepare("INSERT INTO fajr_challenge_plans(user_id,plan_name,days_count,min_kind,start_date,created_at) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET plan_name=excluded.plan_name,days_count=excluded.days_count,min_kind=excluded.min_kind,start_date=excluded.start_date,created_at=excluded.created_at").bind(me.id,selected.name,selected.days,selected.min,startDate,new Date().toISOString()).run();
+  }else if(b.restart){await env.DB.prepare("UPDATE fajr_challenge_plans SET start_date=?,created_at=? WHERE user_id=?").bind(today,new Date().toISOString(),me.id).run();}
  }
- let challenge=await env.DB.prepare("SELECT start_date FROM fajr_challenges WHERE user_id=?").bind(me.id).first();
- if(!challenge){await env.DB.prepare("INSERT INTO fajr_challenges(user_id,start_date,created_at) VALUES(?,?,?)").bind(me.id,today,new Date().toISOString()).run();challenge={start_date:today};}
- const start=new Date(challenge.start_date+"T00:00:00.000Z"),rows=await env.DB.prepare("SELECT prayer_date FROM prayer_logs WHERE user_id=? AND kind='mosque' AND prayer_date>=? AND prayer_date<?").bind(me.id,challenge.start_date,new Date(start.getTime()+40*86400000).toISOString().slice(0,10)).all();
- const doneSet=new Set((rows.results||[]).map(x=>x.prayer_date));
- const days=Array.from({length:40},(_,i)=>{const d=new Date(start);d.setUTCDate(d.getUTCDate()+i);const date=d.toISOString().slice(0,10);return {day:i+1,date,done:doneSet.has(date)}});
- let streak=0;for(let i=days.length-1;i>=0;i--){if(days[i].date>today)continue;if(days[i].date===today&&!days[i].done)continue;if(days[i].done)streak++;else break;}
+ let plan=await env.DB.prepare("SELECT plan_name,days_count,min_kind,start_date FROM fajr_challenge_plans WHERE user_id=?").bind(me.id).first();
+ if(!plan){const old=await env.DB.prepare("SELECT start_date FROM fajr_challenges WHERE user_id=?").bind(me.id).first();const startDate=old?.start_date||today;plan={plan_name:"رجل من رجال الفجر",days_count:40,min_kind:"mosque",start_date:startDate};await env.DB.prepare("INSERT INTO fajr_challenge_plans(user_id,plan_name,days_count,min_kind,start_date,created_at) VALUES(?,?,?,?,?,?)").bind(me.id,plan.plan_name,plan.days_count,plan.min_kind,plan.start_date,new Date().toISOString()).run();}
+ const startDate=plan.start_date,daysCount=Math.max(1,Math.min(120,Number(plan.days_count)||40)),startDay=new Date(startDate+"T00:00:00.000Z"),endDate=new Date(startDay.getTime()+daysCount*86400000).toISOString().slice(0,10);
+ const rows=await env.DB.prepare("SELECT prayer_date,kind FROM prayer_logs WHERE user_id=? AND prayer_date>=? AND prayer_date<?").bind(me.id,startDate,endDate).all(),kindMap=Object.fromEntries((rows.results||[]).map(x=>[x.prayer_date,x.kind]));
+ const allowed=plan.min_kind==="mosque"?["mosque"]:plan.min_kind==="group"?["group","mosque"]:["alone","group","mosque"];
+ const days=Array.from({length:daysCount},(_,i)=>{const d=new Date(startDay);d.setUTCDate(d.getUTCDate()+i);const date=d.toISOString().slice(0,10),kind=kindMap[date]||null;return {day:i+1,date,kind,done:!!kind&&allowed.includes(kind)}});
+ const done=days.filter(x=>x.done).length;let streak=0;for(let i=days.length-1;i>=0;i--){if(days[i].date>today)continue;if(days[i].date===today&&!days[i].done)continue;if(days[i].done)streak++;else break;}
  let best=0,current=0;for(const d of days){if(d.done){current++;best=Math.max(best,current)}else current=0;}
- const completed=days.every(d=>d.done),failed=days.some(d=>d.date<today&&!d.done),elapsed=Math.max(0,Math.min(40,Math.floor((new Date(today+"T00:00:00.000Z")-start)/86400000)+1));
- return json({startDate:challenge.start_date,today,days,done:doneSet.size,elapsed,streak,best,completed,failed,remaining:Math.max(0,40-doneSet.size),badge:completed?"وسام الملتزم الفجري":null});
+ const completed=days.every(d=>d.done),failed=days.some(d=>d.date<today&&!d.done),elapsed=Math.max(0,Math.min(daysCount,Math.floor((new Date(today+"T00:00:00.000Z")-startDay)/86400000)+1));
+ return json({startDate,today,planName:plan.plan_name,minKind:plan.min_kind,daysCount,days,done,elapsed,streak,best,completed,failed,remaining:Math.max(0,daysCount-done),badge:completed?"وسام الملتزم الفجري":null});
 }
 if(p==="/api/groups"&&(req.method==="GET"||req.method==="POST")){
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_groups(id TEXT PRIMARY KEY,name TEXT NOT NULL,code TEXT NOT NULL UNIQUE,creator_id TEXT NOT NULL REFERENCES users(id),created_at TEXT NOT NULL)").run();
