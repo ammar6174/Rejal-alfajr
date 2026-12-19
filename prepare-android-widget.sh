@@ -28,7 +28,7 @@ JAVA_DIR="android/app/src/main/java/com/rejalalfajr/app"
 RES_DIR="android/app/src/main/res"
 mkdir -p "$JAVA_DIR" "$RES_DIR/layout" "$RES_DIR/xml"
 
-for file in AlarmPlugin.java AlarmScheduler.java FajrAlarmReceiver.java BootReceiver.java FajrWidgetProvider.java FajrWidgetActionReceiver.java; do
+for file in AlarmPlugin.java AlarmScheduler.java FajrAlarmReceiver.java FajrAlarmActionReceiver.java BootReceiver.java FajrWidgetProvider.java FajrWidgetActionReceiver.java; do
   cp "$ROOT/$file" "$JAVA_DIR/$file"
 done
 cp "$ROOT/fajr_widget.xml" "$RES_DIR/layout/fajr_widget.xml"
@@ -54,6 +54,7 @@ for item in permissions:
             text = text.replace("</manifest>", item + "\n</manifest>")
 receivers = '''
         <receiver android:name="com.rejalalfajr.app.FajrAlarmReceiver" android:exported="false" />
+        <receiver android:name="com.rejalalfajr.app.FajrAlarmActionReceiver" android:exported="false" />
         <receiver android:name="com.rejalalfajr.app.BootReceiver" android:enabled="true" android:exported="false">
             <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
         </receiver>
