@@ -3,11 +3,12 @@ name: Build Android APK with Fajr Home Widget
 on:
   workflow_dispatch:
   push:
-    branches: [main, android-home-widget]
+    branches: [main, android-home-widget, alarm-wake-confirmation]
     paths:
       - "AlarmPlugin.java"
       - "AlarmScheduler.java"
       - "FajrAlarmReceiver.java"
+      - "FajrAlarmActionReceiver.java"
       - "BootReceiver.java"
       - "FajrWidgetProvider.java"
       - "FajrWidgetActionReceiver.java"
