@@ -155,6 +155,12 @@ async function openGroup(id){
 $("createGroup").onclick=async()=>{const name=$("newGroupName").value.trim();try{const d=await api("/groups",{method:"POST",body:JSON.stringify({name})});$("newGroupName").value="";$("groupsMsg").textContent="تم إنشاء المجموعة. كود الانضمام: "+d.code;await refreshGroups();await openGroup(d.id)}catch(e){$("groupsMsg").textContent=e.message}};
 $("joinGroup").onclick=async()=>{const code=$("joinGroupCode").value.trim();try{const d=await api("/groups/join",{method:"POST",body:JSON.stringify({code})});$("joinGroupCode").value="";$("groupsMsg").textContent="انضممت إلى "+d.group.name;await refreshGroups();const list=await api("/groups");const g=(list.groups||[]).find(x=>x.id===d.group.id);if(g)await openGroup(g.id)}catch(e){$("groupsMsg").textContent=e.message}};
 let activeChatPeer=null,chatPoll=null,activeGroupChatId=null,groupChatPoll=null;
+
+$("openChallengePanel").onclick=()=>{$("challengePanel").classList.remove("hidden");$("challengePanel").scrollIntoView({behavior:"smooth",block:"start"})};
+$("closeChallengePanel").onclick=()=>$("challengePanel").classList.add("hidden");
+$("openGroupsPanel").onclick=()=>{$("groupsPanel").classList.remove("hidden");$("groupsPanel").scrollIntoView({behavior:"smooth",block:"start"})};
+$("closeGroupsPanel").onclick=()=>{$("groupsPanel").classList.add("hidden");activeGroupChatId=null;if(groupChatPoll)clearInterval(groupChatPoll)};
+
 async function loadContactCode(){if(!user||!$("myContactCode"))return;try{const d=await api("/contact-code");$("myContactCode").textContent=d.code;window.myFajrContactCode=d.code}catch(e){$("myContactCode").textContent="غير متاح الآن"}}
 $("openChatCenter").onclick=async()=>{$("chatCenter").classList.remove("hidden");$("chatCenter").scrollIntoView({behavior:"smooth",block:"start"});await loadContactCode()};
 $("closeChatCenter").onclick=()=>{$("chatCenter").classList.add("hidden");if(chatPoll)clearInterval(chatPoll)};
