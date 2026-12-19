@@ -7,11 +7,7 @@ cd "$ROOT"
 # Capacitor requires a dedicated web asset directory; keep the PWA source files at the repository root.
 WEB_DIR="$ROOT/www"
 mkdir -p "$WEB_DIR"
-find "$ROOT" -maxdepth 1 -type f \\
-  \\( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' -o -name '*.webmanifest' \\
-     -o -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.svg' -o -name '*.webp' \\
-     -o -name '*.mp3' -o -name '*.ogg' -o -name '*.wav' -o -name '*.woff' -o -name '*.woff2' \\) \\
-  -exec cp -f {} "$WEB_DIR/" \\;
+find "$ROOT" -maxdepth 1 -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' -o -name '*.webmanifest' -o -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.svg' -o -name '*.webp' -o -name '*.mp3' -o -name '*.ogg' -o -name '*.wav' -o -name '*.woff' -o -name '*.woff2' \) -exec cp -f {} "$WEB_DIR/" \;
 
 if [ ! -d android ]; then
   npx cap add android
