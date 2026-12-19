@@ -1,4 +1,4 @@
-package com.rijalalfajr.app;
+package com.rejalalfajr.app;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
