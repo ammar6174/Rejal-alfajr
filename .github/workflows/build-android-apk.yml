@@ -19,6 +19,8 @@ on:
       - "index.html"
       - "style.css"
       - "manifest.webmanifest"
+      - "version.json"
+      - "sw.js"
       - "capacitor.config.json"
       - ".github/workflows/build-android-apk.yml"
 
