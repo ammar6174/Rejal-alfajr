@@ -164,3 +164,7 @@ body[data-theme="copper"] .intro-screen{background:linear-gradient(145deg,rgba(5
 .alarm-tone-row small{font-size:10px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .alarm-tone-row button{font-size:10px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 @media(max-width:390px){.alarm-tone-row{grid-template-columns:1fr 1fr}.alarm-tone-row small{grid-column:1/-1}}
+
+
+/* إجمالي الإحصائية للفترة المختارة */
+.history-period-total{display:flex;align-items:baseline;gap:7px;margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--green)}.history-period-total strong{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}.history-period-total span{font-size:12px;color:var(--muted)}
