@@ -1,13 +1,114 @@
 package com.rijalalfajr.app;
-import android.app.*;import android.content.*;import android.os.*;import com.getcapacitor.*;import com.getcapacitor.annotation.*;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.media.MediaPlayer;
+import android.net.Uri;
+import android.provider.OpenableColumns;
+import android.database.Cursor;
+import android.content.SharedPreferences;
+import com.getcapacitor.*;
+import com.getcapacitor.annotation.*;
+
 @CapacitorPlugin(name="Alarm")
 public class AlarmPlugin extends Plugin {
- @PluginMethod public void schedule(PluginCall call){
-  String iso=call.getString("fajr");if(iso==null){call.reject("Missing fajr time");return;}
-  try{long base=java.time.Instant.parse(iso).toEpochMilli();int[] mins={0,15,20,40};
-   for(int i=0;i<4;i++){Intent in=new Intent(getContext(),FajrAlarmReceiver.class);in.putExtra("index",i);PendingIntent pi=PendingIntent.getBroadcast(getContext(),700+i,in,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);AlarmManager am=(AlarmManager)getContext().getSystemService(Context.ALARM_SERVICE);am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,base+mins[i]*60000L,pi);}
-   JSObject ret=new JSObject();ret.put("scheduled",true);call.resolve(ret);
-  }catch(Exception e){call.reject(e.getMessage());}
- }
- @PluginMethod public void cancelToday(PluginCall call){AlarmManager am=(AlarmManager)getContext().getSystemService(Context.ALARM_SERVICE);for(int i=0;i<4;i++){Intent in=new Intent(getContext(),FajrAlarmReceiver.class);PendingIntent pi=PendingIntent.getBroadcast(getContext(),700+i,in,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);am.cancel(pi);}call.resolve();}
+  private static final String PREFS = "fajr_widget";
+
+  @PluginMethod public void schedule(PluginCall call) {
+    String iso = call.getString("fajr");
+    if (iso == null) { call.reject("Missing fajr time"); return; }
+    try {
+      long base = java.time.Instant.parse(iso).toEpochMilli();
+      AlarmScheduler.schedule(getContext(), base);
+      JSObject ret = new JSObject(); ret.put("scheduled", true); call.resolve(ret);
+    } catch (Exception e) { call.reject(e.getMessage()); }
+  }
+
+  @PluginMethod public void cancelToday(PluginCall call) {
+    AlarmScheduler.cancel(getContext());
+    getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("alarms_enabled", false).apply();
+    AlarmScheduler.updateWidget(getContext());
+    call.resolve();
+  }
+
+  @PluginMethod public void setWidgetData(PluginCall call) {
+    String days = call.getString("daysJson", "[]");
+    String streak = call.getString("streak", "0");
+    getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+      .putString("days_json", days).putString("streak", streak).apply();
+    FajrWidgetProvider.refreshAll(getContext());
+    call.resolve();
+  }
+
+  @PluginMethod public void setAlarmsEnabled(PluginCall call) {
+    boolean enabled = call.getBoolean("enabled", false);
+    SharedPreferences prefs = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    if (enabled) {
+      long base = prefs.getLong("fajr_base", 0L);
+      if (base == 0L) { call.reject("فعّل المنبّهات من التطبيق أولًا لتحديد موعد الفجر."); return; }
+      AlarmScheduler.schedule(getContext(), base);
+    } else {
+      prefs.edit().putBoolean("alarms_enabled", false).apply();
+      AlarmScheduler.cancel(getContext());
+    }
+    AlarmScheduler.updateWidget(getContext());
+    JSObject result = new JSObject(); result.put("enabled", enabled); call.resolve(result);
+  }
+
+  @PluginMethod public void getAlarmTones(PluginCall call) {
+    SharedPreferences prefs = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    JSObject result = new JSObject();
+    for (int i=0;i<3;i++) result.put("tone"+i, prefs.getString("tone"+i, ""));
+    result.put("enabled", prefs.getBoolean("alarms_enabled", false));
+    call.resolve(result);
+  }
+
+  @PluginMethod public void pickAlarmTone(PluginCall call) {
+    int index = call.getInt("index", 0);
+    if (index < 0 || index > 2) { call.reject("Invalid alarm index"); return; }
+    Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+    intent.addCategory(Intent.CATEGORY_OPENABLE);
+    intent.setType("audio/*");
+    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+    startActivityForResult(call, intent, "handleTonePickerResult");
+  }
+
+  @ActivityCallback private void handleTonePickerResult(PluginCall call, ActivityResult result) {
+    if (call == null) return;
+    if (result.getResultCode() != Activity.RESULT_OK || result.getData() == null || result.getData().getData() == null) {
+      call.reject("لم يتم اختيار ملف صوتي."); return;
+    }
+    Uri uri = result.getData().getData();
+    int index = call.getInt("index", 0);
+    try {
+      getContext().getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+    } catch (Exception ignored) {}
+    getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("tone"+index, uri.toString()).apply();
+    JSObject ret = new JSObject(); ret.put("uri", uri.toString()); ret.put("index", index);
+    ret.put("name", displayName(uri)); call.resolve(ret);
+  }
+
+  private String displayName(Uri uri) {
+    Cursor cursor = getContext().getContentResolver().query(uri, null, null, null, null);
+    if (cursor != null) {
+      try { int column = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME); if (cursor.moveToFirst() && column >= 0) return cursor.getString(column); }
+      finally { cursor.close(); }
+    }
+    return "نغمة من الهاتف";
+  }
+
+  @PluginMethod public void previewAlarmTone(PluginCall call) {
+    int index = call.getInt("index", 0);
+    String raw = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("tone"+index, "");
+    if (raw == null || raw.isEmpty()) { call.reject("اختر نغمة لهذا المنبّه أولًا."); return; }
+    try {
+      MediaPlayer player = MediaPlayer.create(getContext(), Uri.parse(raw));
+      if (player == null) { call.reject("تعذر تشغيل الملف الصوتي."); return; }
+      player.setOnCompletionListener(p -> p.release());
+      player.setOnErrorListener((p, what, extra) -> { p.release(); return true; });
+      player.start();
+      call.resolve();
+    } catch (Exception e) { call.reject(e.getMessage()); }
+  }
 }
