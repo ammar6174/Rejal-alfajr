@@ -9,7 +9,7 @@ import android.os.Build;
 
 public final class AlarmScheduler {
   private static final String PREFS = "fajr_widget";
-  private static final int[] OFFSETS = {0, 20, 40};
+  private static final int[] OFFSETS = {0, 15, 20, 40};
   private AlarmScheduler() {}
 
   public static void schedule(Context context, long fajrMillis) {
