@@ -32,7 +32,12 @@ if(p==="/api/challenge"&&(req.method==="GET"||req.method==="POST")){
  const todayParam=u.searchParams.get("today")||"";
  const today=(todayParam.length===10&&todayParam[4]==="-"&&todayParam[7]==="-")?todayParam:new Date().toISOString().slice(0,10);
  if(req.method==="POST"){
-  await env.DB.prepare("INSERT OR IGNORE INTO fajr_challenges(user_id,start_date,created_at) VALUES(?,?,?)").bind(me.id,today,new Date().toISOString()).run();
+  const requestBody=await body(req);
+  if(requestBody.restart){
+   await env.DB.prepare("INSERT INTO fajr_challenges(user_id,start_date,created_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET start_date=excluded.start_date,created_at=excluded.created_at").bind(me.id,today,new Date().toISOString()).run();
+  }else{
+   await env.DB.prepare("INSERT OR IGNORE INTO fajr_challenges(user_id,start_date,created_at) VALUES(?,?,?)").bind(me.id,today,new Date().toISOString()).run();
+  }
  }
  let challenge=await env.DB.prepare("SELECT start_date FROM fajr_challenges WHERE user_id=?").bind(me.id).first();
  if(!challenge){await env.DB.prepare("INSERT INTO fajr_challenges(user_id,start_date,created_at) VALUES(?,?,?)").bind(me.id,today,new Date().toISOString()).run();challenge={start_date:today};}
@@ -41,8 +46,8 @@ if(p==="/api/challenge"&&(req.method==="GET"||req.method==="POST")){
  const days=Array.from({length:40},(_,i)=>{const d=new Date(start);d.setUTCDate(d.getUTCDate()+i);const date=d.toISOString().slice(0,10);return {day:i+1,date,done:doneSet.has(date)}});
  let streak=0;for(let i=days.length-1;i>=0;i--){if(days[i].date>today)continue;if(days[i].date===today&&!days[i].done)continue;if(days[i].done)streak++;else break;}
  let best=0,current=0;for(const d of days){if(d.done){current++;best=Math.max(best,current)}else current=0;}
- const completed=days.every(d=>d.done),elapsed=Math.max(0,Math.min(40,Math.floor((new Date(today+"T00:00:00.000Z")-start)/86400000)+1));
- return json({startDate:challenge.start_date,today,days,done:doneSet.size,elapsed,streak,best,completed,remaining:Math.max(0,40-doneSet.size),badge:completed?"وسام الملتزم الفجري":null});
+ const completed=days.every(d=>d.done),failed=days.some(d=>d.date<today&&!d.done),elapsed=Math.max(0,Math.min(40,Math.floor((new Date(today+"T00:00:00.000Z")-start)/86400000)+1));
+ return json({startDate:challenge.start_date,today,days,done:doneSet.size,elapsed,streak,best,completed,failed,remaining:Math.max(0,40-doneSet.size),badge:completed?"وسام الملتزم الفجري":null});
 }
 if(p==="/api/groups"&&(req.method==="GET"||req.method==="POST")){
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_groups(id TEXT PRIMARY KEY,name TEXT NOT NULL,code TEXT NOT NULL UNIQUE,creator_id TEXT NOT NULL REFERENCES users(id),created_at TEXT NOT NULL)").run();
