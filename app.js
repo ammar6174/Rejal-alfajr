@@ -107,16 +107,23 @@ $("deleteMyAccount").onclick=async()=>{if(!confirm("هل أنت متأكد من 
 async function refreshChallenge(){
  const target=$("challengeDays");if(!target||!user)return;
  try{
-  const d=await api("/challenge?today="+encodeURIComponent(localDateValue()));
-  $("challengeCount").textContent=d.done+" / 40";
+  const d=await api("/challenge?today="+encodeURIComponent(localDateValue())),count=Number(d.daysCount)||40;
+  $("challengeCount").textContent=d.done+" / "+count;
   $("challengeStreak").textContent="سلسلة الالتزام: "+d.streak+" يوم · أفضل سلسلة: "+d.best;
-  $("challengeFill").style.width=(Math.min(40,d.done)/40*100)+"%";
-  $("challengeDays").innerHTML=d.days.map(x=>'<span class="challenge-day '+(x.done?"done ":"")+(x.date===d.today?"today":"")+'" title="'+x.date+'">'+(x.done?"✓":x.day)+'</span>').join("");
+  $("challengeFill").style.width=(Math.min(count,d.done)/count*100)+"%";
+  const placeNames={mosque:"المسجد",group:"جماعة",alone:"منفرد",qada:"قضاء"};
+  $("challengeDays").innerHTML=d.days.map(x=>'<span class="challenge-day place-'+(x.kind||"none")+' '+(x.done?"done ":"")+(x.date===d.today?"today":"")+'" title="اليوم '+x.day+' · '+x.date+' · '+(placeNames[x.kind]||"لم تسجل")+'"><span class="mosque-mark">▥</span><b>'+x.day+'</b><small>'+(placeNames[x.kind]||"—")+'</small></span>').join("");
   $("challengeBadge").classList.toggle("hidden",!d.completed);
-  $("challengeMsg").textContent=d.completed?"ما شاء الله، أتممت أربعين يومًا من صلاة الفجر في المسجد.":d.failed?"انقطعت سلسلة الأربعين يومًا. يمكنك بدء تحدٍ جديد.":("بدأ التحدي في "+d.startDate+" · المتبقي "+d.remaining+" يوم نجاح.");$("restartChallenge").classList.toggle("hidden",!d.failed||d.completed);
+  $("challengeMsg").textContent=d.completed?"ما شاء الله، أتممت الخطة كاملة.":d.failed?"فاتك يوم من شروط الخطة. يمكنك اعتماد خطة جديدة أو البدء من جديد.":("الخطة: "+d.planName+" · بدأت في "+d.startDate+" · المتبقي "+d.remaining+" يوم نجاح.");
+  $("restartChallenge").classList.toggle("hidden",!d.failed||d.completed);
+  const standard=d.planName==="منفرد فأعلى"?"alone":d.planName==="جماعة فأعلى"?"group":d.planName==="رجل من رجال الفجر"?"mosque":"custom";
+  $("challengePlan").value=standard;$("customChallengePlan").classList.toggle("hidden",standard!=="custom");
+  if(standard==="custom"){$("customPlanName").value=d.planName;$("customPlanDays").value=count;$("customPlanKind").value=d.minKind}
  }catch(e){$("challengeMsg").textContent=e.message}
 }
-$("restartChallenge").onclick=async()=>{if(!confirm("سيبدأ تحدٍ جديد من اليوم، مع الاحتفاظ بسجلات صلواتك القديمة. هل تريد المتابعة؟"))return;try{await api("/challenge?today="+encodeURIComponent(localDateValue()),{method:"POST",body:JSON.stringify({restart:true})});await refreshChallenge()}catch(e){$("challengeMsg").textContent=e.message}};
+$("challengePlan").onchange=()=>{$("customChallengePlan").classList.toggle("hidden",$("challengePlan").value!=="custom")};
+$("saveChallengePlan").onclick=async()=>{try{const key=$("challengePlan").value;let payload={plan:key};if(key==="custom"){const days=Number($("customPlanDays").value),name=$("customPlanName").value.trim();if(!name||!Number.isInteger(days)||days<1||days>120)throw Error("أدخل اسمًا صحيحًا للخطة وعدد أيام من 1 إلى 120.");payload={custom:true,planName:name,daysCount:days,minKind:$("customPlanKind").value}}if(!confirm("اعتماد هذه الخطة سيبدأ العد من اليوم. هل تريد المتابعة؟"))return;await api("/challenge?today="+encodeURIComponent(localDateValue()),{method:"POST",body:JSON.stringify(payload)});await refreshChallenge()}catch(e){$("challengeMsg").textContent=e.message}};
+$("restartChallenge").onclick=async()=>{if(!confirm("سيبدأ التحدي الحالي من اليوم، مع الاحتفاظ بسجلات صلواتك القديمة. هل تريد المتابعة؟"))return;try{await api("/challenge?today="+encodeURIComponent(localDateValue()),{method:"POST",body:JSON.stringify({restart:true})});await refreshChallenge()}catch(e){$("challengeMsg").textContent=e.message}};
 async function refreshGroups(){
  const target=$("groupsList");if(!target||!user)return;
  try{
