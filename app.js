@@ -112,9 +112,10 @@ async function refreshChallenge(){
   $("challengeFill").style.width=(Math.min(40,d.done)/40*100)+"%";
   $("challengeDays").innerHTML=d.days.map(x=>'<span class="challenge-day '+(x.done?"done ":"")+(x.date===d.today?"today":"")+'" title="'+x.date+'">'+(x.done?"✓":x.day)+'</span>').join("");
   $("challengeBadge").classList.toggle("hidden",!d.completed);
-  $("challengeMsg").textContent=d.completed?"ما شاء الله، أتممت أربعين يومًا من صلاة الفجر في المسجد.":("بدأ التحدي في "+d.startDate+" · المتبقي "+d.remaining+" يوم نجاح.");
+  $("challengeMsg").textContent=d.completed?"ما شاء الله، أتممت أربعين يومًا من صلاة الفجر في المسجد.":d.failed?"انقطعت سلسلة الأربعين يومًا. يمكنك بدء تحدٍ جديد.":("بدأ التحدي في "+d.startDate+" · المتبقي "+d.remaining+" يوم نجاح.");$("restartChallenge").classList.toggle("hidden",!d.failed||d.completed);
  }catch(e){$("challengeMsg").textContent=e.message}
 }
+$("restartChallenge").onclick=async()=>{if(!confirm("سيبدأ تحدٍ جديد من اليوم، مع الاحتفاظ بسجلات صلواتك القديمة. هل تريد المتابعة؟"))return;try{await api("/challenge?today="+encodeURIComponent(localDateValue()),{method:"POST",body:JSON.stringify({restart:true})});await refreshChallenge()}catch(e){$("challengeMsg").textContent=e.message}};
 async function refreshGroups(){
  const target=$("groupsList");if(!target||!user)return;
  try{
