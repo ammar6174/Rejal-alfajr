@@ -9,7 +9,7 @@ if [ ! -d android ]; then
 fi
 npx cap sync android
 
-JAVA_DIR="android/app/src/main/java/com/rijalalfajr/app"
+JAVA_DIR="android/app/src/main/java/com/rejalalfajr/app"
 RES_DIR="android/app/src/main/res"
 mkdir -p "$JAVA_DIR" "$RES_DIR/layout" "$RES_DIR/xml"
 
@@ -35,26 +35,26 @@ for item in permissions:
     if name not in text:
         text = text.replace("</manifest>", item + "\n</manifest>")
 receivers = '''
-        <receiver android:name="com.rijalalfajr.app.FajrAlarmReceiver" android:exported="false" />
-        <receiver android:name="com.rijalalfajr.app.BootReceiver" android:enabled="true" android:exported="false">
+        <receiver android:name="com.rejalalfajr.app.FajrAlarmReceiver" android:exported="false" />
+        <receiver android:name="com.rejalalfajr.app.BootReceiver" android:enabled="true" android:exported="false">
             <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
         </receiver>
-        <receiver android:name="com.rijalalfajr.app.FajrWidgetProvider" android:label="رجال الفجر" android:exported="true">
+        <receiver android:name="com.rejalalfajr.app.FajrWidgetProvider" android:label="رجال الفجر" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/fajr_widget_info" />
         </receiver>
-        <receiver android:name="com.rijalalfajr.app.FajrWidgetActionReceiver" android:exported="false" />
+        <receiver android:name="com.rejalalfajr.app.FajrWidgetActionReceiver" android:exported="false" />
 '''
-if "com.rijalalfajr.app.FajrWidgetProvider" not in text:
+if "com.rejalalfajr.app.FajrWidgetProvider" not in text:
     text = text.replace("</application>", receivers + "\n    </application>")
 manifest.write_text(text, encoding="utf-8")
 
-main = Path("android/app/src/main/java/com/rijalalfajr/app/MainActivity.java")
+main = Path("android/app/src/main/java/com/rejalalfajr/app/MainActivity.java")
 if main.exists():
     source = main.read_text(encoding="utf-8")
     if "registerPlugin(AlarmPlugin.class)" not in source:
-        if "import com.rijalalfajr.app.AlarmPlugin;" not in source:
-            source = re.sub(r'(package [^;]+;)', r'\1\n\nimport com.rijalalfajr.app.AlarmPlugin;', source, count=1)
+        if "import com.rejalalfajr.app.AlarmPlugin;" not in source:
+            source = re.sub(r'(package [^;]+;)', r'\1\n\nimport com.rejalalfajr.app.AlarmPlugin;', source, count=1)
         source = source.replace("super.onCreate(savedInstanceState);", "registerPlugin(AlarmPlugin.class);\n        super.onCreate(savedInstanceState);")
         main.write_text(source, encoding="utf-8")
 else:
