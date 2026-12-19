@@ -83,7 +83,11 @@ public class AlarmPlugin extends Plugin {
   @PluginMethod public void getAlarmTones(PluginCall call) {
     SharedPreferences prefs = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     JSObject result = new JSObject();
-    for (int i=0;i<3;i++) result.put("tone"+i, prefs.getString("tone"+i, ""));
+    for (int i=0;i<3;i++) {
+      String tone = prefs.getString("tone"+i, "");
+      result.put("tone"+i, tone);
+      result.put("toneName"+i, tone == null || tone.isEmpty() ? "" : displayName(Uri.parse(tone)));
+    }
     result.put("enabled", prefs.getBoolean("alarms_enabled", false));
     call.resolve(result);
   }
