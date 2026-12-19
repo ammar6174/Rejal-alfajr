@@ -63,7 +63,7 @@ if(p==="/api/groups"&&(req.method==="GET"||req.method==="POST")){
   const b=await body(req),name=String(b.name||"").trim().slice(0,40),memberIds=[...new Set((Array.isArray(b.memberIds)?b.memberIds:[]).map(x=>String(x)).filter(x=>x&&x!==me.id))];
   if(name.length<2)return json({error:"اسم المجموعة يجب أن يكون حرفين على الأقل."},400);
   if(memberIds.length<1)return json({error:"اختر شخصًا واحدًا على الأقل من جهات اتصالك."},400);
-  if(memberIds.length>100)return json({error:"الحد الأقصى للمجموعة 100 عضو."},400);
+  if(memberIds.length>49)return json({error:"الحد الأقصى للمجموعة 50 عضوًا شاملًا المنشئ."},400);
   const placeholders=memberIds.map(()=>"?").join(",");
   const valid=await env.DB.prepare("SELECT peer_id FROM fajr_contacts WHERE owner_id=? AND peer_id IN ("+placeholders+")").bind(me.id,...memberIds).all();
   if((valid.results||[]).length!==memberIds.length)return json({error:"يمكنك إضافة الأشخاص الذين أضفتهم إلى جهات اتصالك فقط."},403);
@@ -87,6 +87,7 @@ if(p==="/api/groups/add-members"&&req.method==="POST"){
  const owner=await env.DB.prepare("SELECT 1 ok FROM fajr_group_members WHERE group_id=? AND user_id=? AND role='owner'").bind(groupId,me.id).first();
  if(!owner)return json({error:"إضافة الأعضاء متاحة لمنشئ المجموعة فقط."},403);
  if(!ids.length)return json({error:"اختر شخصًا واحدًا على الأقل."},400);
+ if(ids.length>50)return json({error:"يمكنك إضافة 50 شخصًا في المرة الواحدة كحد أقصى."},400);
  const ph=ids.map(()=>"?").join(",");
  const valid=await env.DB.prepare("SELECT peer_id FROM fajr_contacts WHERE owner_id=? AND peer_id IN ("+ph+")").bind(me.id,...ids).all();
  if((valid.results||[]).length!==ids.length)return json({error:"يمكنك إضافة جهات اتصالك فقط."},403);
@@ -108,11 +109,11 @@ if(p==="/api/groups/leave"&&req.method==="POST"){
  if(!member)return json({error:"أنت لست عضوًا في هذه المجموعة."},404);
  if(member.role==="owner"){
   const successor=await env.DB.prepare("SELECT user_id FROM fajr_group_members WHERE group_id=? AND user_id<>? ORDER BY joined_at LIMIT 1").bind(id,me.id).first();
-  if(successor){await env.DB.prepare("UPDATE fajr_group_members SET role='owner' WHERE group_id=? AND user_id=?").bind(id,successor.user_id).run();}
-  else{await env.DB.prepare("DELETE FROM fajr_groups WHERE id=?").bind(id).run();}
+  if(!successor)return json({error:"لا يمكن مغادرة المجموعة وأنت آخر أعضائها؛ ستظل المجموعة محفوظة."},409);
+  await env.DB.prepare("UPDATE fajr_group_members SET role='owner' WHERE group_id=? AND user_id=?").bind(id,successor.user_id).run();
  }
  await env.DB.prepare("DELETE FROM fajr_group_members WHERE group_id=? AND user_id=?").bind(id,me.id).run();
- return json({ok:true});
+ return json({ok:true,group_preserved:true});
 }
 if(p==="/api/groups/detail"&&req.method==="GET"){
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_groups(id TEXT PRIMARY KEY,name TEXT NOT NULL,code TEXT NOT NULL UNIQUE,creator_id TEXT NOT NULL REFERENCES users(id),created_at TEXT NOT NULL)").run();
