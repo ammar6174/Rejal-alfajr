@@ -44,3 +44,10 @@ CREATE TABLE IF NOT EXISTS fajr_group_encouragements(
  message TEXT NOT NULL,
  created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS fajr_group_reminders(
+ id TEXT PRIMARY KEY,
+ group_id TEXT NOT NULL REFERENCES fajr_groups(id) ON DELETE CASCADE,
+ from_user_id TEXT NOT NULL REFERENCES users(id),
+ message TEXT NOT NULL,
+ created_at TEXT NOT NULL
+);
