@@ -203,3 +203,28 @@ body.chat-page-mode>.top{display:none!important}
 .chat-center .chat-quick-cards button{min-height:58px;border-radius:14px;box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 45%,transparent)}
 .chat-center .chat-quick-cards button:active{transform:scale(.96)!important;box-shadow:none}
 @media(max-width:600px){#app.chat-page-open>.chat-center{min-height:calc(100dvh - 16px);margin:8px;padding:13px;border-radius:18px}.chat-center .chat-messages{height:min(42dvh,390px)}}
+
+/* أزرار إنشاء المجموعات وإضافة الأشخاص داخل مركز المحادثات */
+.chat-group-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.chat-group-actions button,.confirm-group-button{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;padding:13px 12px;border-radius:18px;font:inherit;font-weight:900;letter-spacing:.1px;overflow:hidden;touch-action:manipulation;transform:translateZ(0);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,filter .18s}
+.group-create-button{color:#fff!important;background:linear-gradient(145deg,#0b5b3d 0%,#08784c 52%,#0b5139 100%)!important;border:1px solid rgba(221,190,112,.72)!important;box-shadow:inset 0 2px 1px rgba(255,255,255,.24),inset 0 -4px 8px rgba(0,0,0,.18),0 6px 0 #063e2c,0 12px 20px rgba(0,0,0,.16)!important}
+.group-create-button:before{content:"";position:absolute;inset:1px 2px 48%;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.19),transparent);pointer-events:none;z-index:-1}
+.group-add-button{color:var(--green)!important;background:linear-gradient(145deg,#fffdf4,#eee7d4)!important;border:1px solid rgba(180,145,70,.75)!important;box-shadow:inset 0 2px 1px #fff,inset 0 -4px 8px rgba(65,89,62,.08),0 6px 0 #c8b98e,0 12px 20px rgba(0,0,0,.12)!important}
+.group-button-icon{font-size:22px;line-height:1}
+.chat-group-actions .group-create-button{animation:groupButtonBreath 4.8s ease-in-out infinite}
+@keyframes groupButtonBreath{0%,100%{transform:translateY(0) scale(1,1)}25%{transform:translateY(-1px) scale(1.012,.99)}50%{transform:translateY(0) scale(.995,1.012)}75%{transform:translateY(1px) scale(1.008,.994)}}
+.chat-group-actions button:active,.confirm-group-button:active{animation:none!important;transform:translateY(4px) scale(.965,.94)!important;filter:brightness(.96);box-shadow:inset 0 3px 8px rgba(0,0,0,.22),0 1px 0 rgba(0,0,0,.12)!important}
+.chat-subpanel{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 5px 18px rgba(0,0,0,.07)}
+.group-name-label{display:block;color:var(--green);font-weight:800;font-size:13px}
+.group-name-label input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--ink);font:inherit}
+.group-contact-choices,.chat-contacts-list{display:grid;gap:7px;margin:10px 0}
+.group-contact-option,.chat-contact-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.group-contact-option input{width:18px;height:18px;accent-color:var(--green)}
+.group-contact-option img,.chat-contact-row img{width:36px;height:36px;object-fit:cover;border-radius:50%}
+.group-contact-option span,.chat-contact-row span{flex:1;min-width:0;font-weight:800}
+.chat-contact-row button{padding:7px 10px;border-radius:9px;border:1px solid var(--accent);background:var(--surface);color:var(--green);font:inherit;font-weight:800}
+.chat-groups-section{margin-top:18px}
+.chat-groups-section .group-card{background:linear-gradient(145deg,var(--surface),var(--soft))}
+#chatGroupDetails .group-live-chat{margin-top:12px}
+@media(prefers-reduced-motion:reduce){.chat-group-actions .group-create-button{animation:none}.chat-group-actions button{transition:none}}
+@media(max-width:390px){.chat-group-actions{gap:8px}.chat-group-actions button{min-height:54px;padding:10px 6px;font-size:12px}}
