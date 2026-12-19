@@ -154,3 +154,13 @@ body[data-theme="copper"] .intro-screen{background:linear-gradient(145deg,rgba(5
 
 /* رقم الإصدار وزر التحديث بجوار بيانات المستخدم في هيدر الترحيب */
 .profile-app-meta{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.profile-app-meta .app-version{font-size:10px;padding:3px 7px;opacity:.78}.profile-app-meta .update-app-button{font-size:10px;padding:5px 8px}
+
+/* إعدادات نغمات مستقلة لمنبّهات الفجر */
+.alarm-tone-settings{margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.alarm-tone-settings h3{margin:0 0 9px;color:var(--green);font-size:14px}
+.alarm-tone-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:7px;padding:9px 0;border-top:1px solid var(--line)}
+.alarm-tone-row:first-of-type{border-top:0}
+.alarm-tone-row span{grid-column:1/-1;color:var(--green);font-size:12px;font-weight:800}
+.alarm-tone-row small{font-size:10px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alarm-tone-row button{font-size:10px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+@media(max-width:390px){.alarm-tone-row{grid-template-columns:1fr 1fr}.alarm-tone-row small{grid-column:1/-1}}
