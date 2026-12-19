@@ -26,8 +26,14 @@ public class AlarmPlugin extends Plugin {
   }
 
   @PluginMethod public void cancelToday(PluginCall call) {
+    SharedPreferences prefs = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    long base = prefs.getLong("fajr_base", 0L);
     AlarmScheduler.cancel(getContext());
-    getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("alarms_enabled", false).apply();
+    if (base > 0L && prefs.getBoolean("alarms_enabled", false)) {
+      AlarmScheduler.schedule(getContext(), base + 24L * 60L * 60L * 1000L);
+    } else {
+      prefs.edit().putBoolean("alarms_enabled", false).apply();
+    }
     AlarmScheduler.updateWidget(getContext());
     call.resolve();
   }
