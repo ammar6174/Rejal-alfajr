@@ -30,5 +30,12 @@ public class FajrAlarmReceiver extends BroadcastReceiver {
       .setAutoCancel(true).setPriority(Notification.PRIORITY_HIGH);
     if (Build.VERSION.SDK_INT < 26 && sound != null) builder.setSound(sound);
     manager.notify(900 + index, builder.build());
+    if (index == 3) {
+      android.content.SharedPreferences prefs = context.getSharedPreferences("fajr_widget", Context.MODE_PRIVATE);
+      if (prefs.getBoolean("alarms_enabled", false)) {
+        long nextFajr = prefs.getLong("fajr_base", 0L) + 24L * 60L * 60L * 1000L;
+        if (nextFajr > 24L * 60L * 60L * 1000L) AlarmScheduler.schedule(context, nextFajr);
+      }
+    }
   }
 }
