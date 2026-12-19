@@ -9,10 +9,19 @@ import android.os.Build;
 
 public final class AlarmScheduler {
   private static final String PREFS = "fajr_widget";
-  private static final int[] OFFSETS = {0, 15, 20, 40};
+  // The app has exactly three alarms: Fajr, +20 minutes, and +40 minutes.
+  private static final int[] OFFSETS = {0, 20, 40};
   private AlarmScheduler() {}
 
+  public static boolean canScheduleExactAlarms(Context context) {
+    AlarmManager manager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+    return manager != null && (Build.VERSION.SDK_INT < 31 || manager.canScheduleExactAlarms());
+  }
+
   public static void schedule(Context context, long fajrMillis) {
+    if (!canScheduleExactAlarms(context)) {
+      throw new SecurityException("اسمح لرجال الفجر بالمنبّهات الدقيقة من إعدادات Android ثم أعد التفعيل.");
+    }
     SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     long now = System.currentTimeMillis();
     while (fajrMillis <= now) fajrMillis += 24L * 60L * 60L * 1000L;

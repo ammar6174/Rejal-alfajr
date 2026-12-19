@@ -4,11 +4,26 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
 
+# Capacitor requires a dedicated web asset directory; keep the PWA source files at the repository root.
+WEB_DIR="$ROOT/www"
+mkdir -p "$WEB_DIR"
+find "$ROOT" -maxdepth 1 -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' -o -name '*.webmanifest' -o -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.svg' -o -name '*.webp' -o -name '*.mp3' -o -name '*.ogg' -o -name '*.wav' -o -name '*.woff' -o -name '*.woff2' \) -exec cp -f {} "$WEB_DIR/" \;
+
 if [ ! -d android ]; then
   npx cap add android
 fi
 npx cap sync android
 
+# Keep the native Android package version aligned with the web app version.
+python3 - <<'PY'
+from pathlib import Path
+import re
+gradle = Path("android/app/build.gradle")
+source = gradle.read_text(encoding="utf-8")
+source = re.sub(r"versionCode\s+\d+", "versionCode 2", source, count=1)
+source = re.sub(r'versionName\s+"[^"]+"', 'versionName "1.0.6"', source, count=1)
+gradle.write_text(source, encoding="utf-8")
+PY
 JAVA_DIR="android/app/src/main/java/com/rejalalfajr/app"
 RES_DIR="android/app/src/main/res"
 mkdir -p "$JAVA_DIR" "$RES_DIR/layout" "$RES_DIR/xml"
@@ -33,7 +48,10 @@ permissions = [
 for item in permissions:
     name = re.search(r'android:name="([^"]+)"', item).group(1)
     if name not in text:
-        text = text.replace("</manifest>", item + "\n</manifest>")
+        if "<application" in text:
+            text = text.replace("<application", item + "\n    <application", 1)
+        else:
+            text = text.replace("</manifest>", item + "\n</manifest>")
 receivers = '''
         <receiver android:name="com.rejalalfajr.app.FajrAlarmReceiver" android:exported="false" />
         <receiver android:name="com.rejalalfajr.app.BootReceiver" android:enabled="true" android:exported="false">
