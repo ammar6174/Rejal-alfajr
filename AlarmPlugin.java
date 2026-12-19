@@ -25,6 +25,7 @@ public class AlarmPlugin extends Plugin {
     try {
       long base = java.time.Instant.parse(iso).toEpochMilli();
       AlarmScheduler.schedule(getContext(), base);
+      AlarmScheduler.updateWidget(getContext());
       JSObject ret = new JSObject(); ret.put("scheduled", true); call.resolve(ret);
     } catch (SecurityException denied) {
       requestExactAlarmAccess();
