@@ -1,4 +1,4 @@
-package com.rijalalfajr.app;
+package com.rejalalfajr.app;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
@@ -13,8 +13,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class FajrWidgetProvider extends AppWidgetProvider {
-  static final String ACTION_TOGGLE = "com.rijalalfajr.app.WIDGET_TOGGLE_ALARMS";
-  static final String ACTION_SETTINGS = "com.rijalalfajr.app.WIDGET_OPEN_SETTINGS";
+  static final String ACTION_TOGGLE = "com.rejalalfajr.app.WIDGET_TOGGLE_ALARMS";
+  static final String ACTION_SETTINGS = "com.rejalalfajr.app.WIDGET_OPEN_SETTINGS";
   private static final String PREFS = "fajr_widget";
 
   @Override public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {
