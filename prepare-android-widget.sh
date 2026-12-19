@@ -33,7 +33,10 @@ permissions = [
 for item in permissions:
     name = re.search(r'android:name="([^"]+)"', item).group(1)
     if name not in text:
-        text = text.replace("</manifest>", item + "\n</manifest>")
+        if "<application" in text:
+            text = text.replace("<application", item + "\n    <application", 1)
+        else:
+            text = text.replace("</manifest>", item + "\n</manifest>")
 receivers = '''
         <receiver android:name="com.rejalalfajr.app.FajrAlarmReceiver" android:exported="false" />
         <receiver android:name="com.rejalalfajr.app.BootReceiver" android:enabled="true" android:exported="false">
