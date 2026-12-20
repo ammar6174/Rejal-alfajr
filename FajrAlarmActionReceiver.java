@@ -38,7 +38,7 @@ public class FajrAlarmActionReceiver extends BroadcastReceiver {
     if (manager != null) {
       String message = woke ? "استيقظت على هذا المنبه" : "لم تستيقظ على هذا المنبه";
       Notification.Builder builder = Build.VERSION.SDK_INT >= 26
-        ? new Notification.Builder(context, "fajr-reminders-" + index + "-" + toneHash(context, index))
+        ? new Notification.Builder(context, "fajr-alarm-v2-" + index + "-" + toneHash(context, index))
         : new Notification.Builder(context);
       builder.setSmallIcon(context.getApplicationInfo().icon)
         .setContentTitle("رجال الفجر")

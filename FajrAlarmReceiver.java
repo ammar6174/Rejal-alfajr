@@ -15,13 +15,13 @@ public class FajrAlarmReceiver extends BroadcastReceiver {
     android.content.SharedPreferences prefs = context.getSharedPreferences("fajr_widget", Context.MODE_PRIVATE);
     String tone = prefs.getString("tone" + index, "");
     Uri sound = tone == null || tone.isEmpty() ? null : Uri.parse(tone);
-    String channel = "fajr-reminders-" + index + "-" + (sound == null ? "default" : Integer.toHexString(sound.toString().hashCode()));
+    String channel = "fajr-alarm-v2-" + index + "-" + (sound == null ? "default" : Integer.toHexString(sound.toString().hashCode()));
     NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
     if (manager == null) return;
     if (Build.VERSION.SDK_INT >= 26) {
       NotificationChannel notificationChannel = new NotificationChannel(channel, "تنبيهات الفجر " + (index+1), NotificationManager.IMPORTANCE_HIGH);
       notificationChannel.setDescription("تنبيهات تطبيق رجال الفجر");
-      if (sound != null) notificationChannel.setSound(sound, new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build());
+      if (sound != null) notificationChannel.setSound(sound, new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
       manager.createNotificationChannel(notificationChannel);
     }
     prefs.edit().putBoolean("wake_pending_" + index, true).putString("wake_result_" + index, "pending").apply();
