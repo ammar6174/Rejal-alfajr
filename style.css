@@ -228,3 +228,86 @@ body.chat-page-mode>.top{display:none!important}
 #chatGroupDetails .group-live-chat{margin-top:12px}
 @media(prefers-reduced-motion:reduce){.chat-group-actions .group-create-button{animation:none}.chat-group-actions button{transition:none}}
 @media(max-width:390px){.chat-group-actions{gap:8px}.chat-group-actions button{min-height:54px;padding:10px 6px;font-size:12px}}
+
+
+/* الثيم السادس: زجاج الهدوء — طبقة بصرية مستقلة لا تغيّر وظائف التطبيق */
+body[data-theme="glass"]{
+ --green:#063d45;--mid:#087b83;--ivory:#e9ffff;--gold:#9be8e4;--ink:#e8fbfb;
+ --line:rgba(169,244,239,.34);--surface:rgba(4,31,39,.56);--soft:rgba(94,209,204,.13);
+ --soft2:rgba(132,231,224,.2);--accent:#8ce5df;--danger:#ffaaa2;
+ --chart-mosque:#b4f4ed;--chart-group:#45c8c3;--chart-alone:#9be8e4;--chart-qada:#d99c9a;
+ background-color:#031a21;
+ background-image:linear-gradient(180deg,rgba(1,20,27,.36),rgba(2,30,38,.62)),url('./wahj-alsuhud.webp');
+ background-position:center center;background-size:cover;background-attachment:fixed;
+ color:var(--ink)
+}
+body[data-theme="glass"] .veil{background:linear-gradient(135deg,rgba(1,22,29,.18),rgba(1,33,40,.44))}
+body[data-theme="glass"] .top,body[data-theme="glass"] main{color:var(--ink)}
+body[data-theme="glass"] .panel,
+body[data-theme="glass"] .creator-admin-card,
+body[data-theme="glass"] .contact-lookup,
+body[data-theme="glass"] .active-chat,
+body[data-theme="glass"] .chat-subpanel{
+ background:rgba(4,29,38,.48);border:1px solid rgba(172,244,239,.28);
+ box-shadow:0 16px 42px rgba(0,10,17,.24),inset 0 1px rgba(255,255,255,.13);
+ backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);
+ color:#eaffff
+}
+body[data-theme="glass"] .primary,
+body[data-theme="glass"] .gold,
+body[data-theme="glass"] .ghost,
+body[data-theme="glass"] .textbtn,
+body[data-theme="glass"] .chat-back-button{
+ border:1px solid rgba(190,255,250,.38);border-radius:14px;
+ background:linear-gradient(135deg,rgba(134,239,229,.25),rgba(12,108,119,.42));
+ color:#efffff;box-shadow:inset 0 1px rgba(255,255,255,.24),0 7px 18px rgba(0,0,0,.16);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)
+}
+body[data-theme="glass"] .gold{background:linear-gradient(135deg,rgba(174,246,233,.38),rgba(31,132,135,.48));color:#fff}
+body[data-theme="glass"] input,body[data-theme="glass"] select,body[data-theme="glass"] textarea{
+ background:rgba(0,21,29,.48);border:1px solid rgba(176,241,237,.32);color:#f0ffff
+}
+body[data-theme="glass"] input::placeholder,body[data-theme="glass"] .muted,
+body[data-theme="glass"] .hint,body[data-theme="glass"] .sectionhead .muted{color:rgba(226,251,249,.74)}
+body[data-theme="glass"] h1,body[data-theme="glass"] h2,body[data-theme="glass"] h3,
+body[data-theme="glass"] b,body[data-theme="glass"] .brand,body[data-theme="glass"] .profile h1,
+body[data-theme="glass"] .sectionhead{color:#eaffff}
+body[data-theme="glass"] .verse,body[data-theme="glass"] .prayerbox,
+body[data-theme="glass"] .my-contact-code,body[data-theme="glass"] .leader,
+body[data-theme="glass"] .historyitem,body[data-theme="glass"] .fajr-widget-day,
+body[data-theme="glass"] .theme-grid button{
+ background:rgba(105,215,209,.12);border:1px solid rgba(179,244,239,.2);color:#edffff
+}
+body[data-theme="glass"] .chat-messages{
+ background:rgba(0,17,25,.38);border:1px solid rgba(175,244,239,.2);
+ backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)
+}
+body[data-theme="glass"] .chat-bubble{background:rgba(7,66,75,.7);border:1px solid rgba(180,245,239,.24);color:#f1ffff}
+body[data-theme="glass"] .chat-bubble.mine{background:rgba(16,129,130,.46)}
+body[data-theme="glass"] .chat-bubble small,body[data-theme="glass"] .chat-bubble time{color:#b9e9e5}
+body[data-theme="glass"] .theme-grid button.active{outline:2px solid #9be8e4;background:rgba(117,231,222,.2)}
+body[data-theme="glass"] .tag{background:rgba(119,224,216,.18);color:#eaffff}
+body[data-theme="glass"] .mark{background:rgba(8,105,116,.6);border-color:#a2eee7;color:#fff}
+body[data-theme="glass"] .top-actions button{color:#eaffff}
+body[data-theme="glass"] .intro-screen{background:linear-gradient(145deg,#031b24,#07535b)}
+body[data-theme="glass"] .intro-screen *{color:#eaffff}
+
+/* واجهة المحادثات والمجموعات على كامل مساحة الشاشة */
+body.chat-page-mode{overflow:hidden}
+body.chat-page-mode>.top{display:none!important}
+body.chat-page-mode main{position:fixed;inset:0;z-index:50;width:100%;max-width:none;height:100dvh;margin:0;padding:0;overflow:auto;background:rgba(2,20,27,.34)}
+#app.chat-page-open{width:100%;min-height:100dvh;margin:0}
+#app.chat-page-open>.chat-center{width:100%;max-width:none;min-height:100dvh;height:100dvh;margin:0;padding:clamp(14px,2.4vw,30px);border:0;border-radius:0;overflow:auto}
+#app.chat-page-open .active-chat{min-height:calc(100dvh - 170px)}
+#app.chat-page-open .chat-messages{height:calc(100dvh - 340px);min-height:260px;max-height:none}
+#app.chat-page-open .chat-center>.sectionhead{position:sticky;top:0;z-index:5;padding:10px 0;background:rgba(3,28,36,.78);backdrop-filter:blur(14px)}
+body.chat-page-mode #groupDetails{min-height:70vh}
+@media(min-width:1100px){
+ body[data-theme="glass"]{background-size:cover}
+ body[data-theme="glass"]::before{content:"";position:fixed;inset:-24px;z-index:-2;pointer-events:none;background:url('./wahj-alsuhud.webp') center/cover no-repeat;filter:blur(24px) brightness(.48);transform:scale(1.04)}
+ body[data-theme="glass"]::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(0,13,20,.45),transparent 24%,transparent 76%,rgba(0,13,20,.45))}
+}
+@media(max-width:700px){
+ #app.chat-page-open>.chat-center{padding:12px}
+ #app.chat-page-open .chat-messages{height:calc(100dvh - 390px)}
+}
