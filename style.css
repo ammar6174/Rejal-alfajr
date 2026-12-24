@@ -407,3 +407,61 @@ body.chat-page-mode main{position:static!important;inset:auto!important;width:au
 #chatCenter.chat-fullscreen #chatGroupDetails .group-live-chat{display:flex!important;flex:1 1 0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;flex-direction:column!important}
 @media(max-width:600px){#chatCenter.chat-fullscreen{padding:10px!important;padding-top:calc(10px + env(safe-area-inset-top))!important}#chatCenter.chat-fullscreen>.sectionhead{padding:8px 2px 12px!important}#chatCenter.chat-fullscreen .chat-group-actions{gap:8px!important}#chatCenter.chat-fullscreen .chat-group-actions button{min-height:50px!important}#chatCenter.chat-fullscreen #activeChat .chat-background-picker,#chatCenter.chat-fullscreen #chatGroupDetails .chat-background-picker{gap:5px!important}#chatCenter.chat-fullscreen .chat-quick-cards{max-height:14dvh!important}#chatCenter.chat-fullscreen #chatGroupDetails>.group-member-list{max-height:10dvh!important}}
 @media(min-width:900px){#chatCenter.chat-fullscreen{padding:24px max(28px,calc((100vw - 1050px)/2))!important}}
+
+
+/* إصلاح عزل ألوان المحادثات: الصفحة تتبع الثيم المختار ولا تفرض زجاج الهدوء على بقية الثيمات. */
+#chatCenter.chat-fullscreen{
+ background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 96%,transparent),color-mix(in srgb,var(--soft) 94%,transparent))!important;
+ color:var(--ink)!important;
+ border-color:var(--line)!important;
+ backdrop-filter:blur(22px) saturate(125%)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(125%)!important
+}
+#chatCenter.chat-fullscreen>.sectionhead{border-bottom-color:var(--line)!important}
+#chatCenter.chat-fullscreen>.sectionhead h2,
+#chatCenter.chat-fullscreen h3,
+#chatCenter.chat-fullscreen .sectionhead b{color:var(--green)!important}
+#chatCenter.chat-fullscreen .muted,
+#chatCenter.chat-fullscreen .my-contact-code span,
+#chatCenter.chat-fullscreen .group-card small{color:color-mix(in srgb,var(--ink) 72%,transparent)!important}
+#chatCenter.chat-fullscreen .my-contact-code,
+#chatCenter.chat-fullscreen .chat-subpanel,
+#chatCenter.chat-fullscreen .contact-lookup,
+#chatCenter.chat-fullscreen .group-card,
+#chatCenter.chat-fullscreen .chat-contact-row,
+#chatCenter.chat-fullscreen #activeChat>.sectionhead,
+#chatCenter.chat-fullscreen #chatGroupDetails>.sectionhead{
+ background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important;
+ box-shadow:0 8px 24px color-mix(in srgb,var(--green) 10%,transparent)!important
+}
+#chatCenter.chat-fullscreen .chat-back-button,
+#chatCenter.chat-fullscreen .chat-contact-row button,
+#chatCenter.chat-fullscreen .group-card button,
+#chatCenter.chat-fullscreen .group-add-button{background:var(--soft)!important;color:var(--green)!important;border-color:var(--line)!important}
+#chatCenter.chat-fullscreen .chat-messages{
+ flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
+ background:var(--soft)!important;color:var(--ink)!important;border:1px solid var(--line)!important
+}
+#chatCenter.chat-fullscreen .chat-messages[data-background="ivory"]{background:color-mix(in srgb,var(--ivory) 92%,var(--surface))!important}
+#chatCenter.chat-fullscreen .chat-messages[data-background="green"]{background:color-mix(in srgb,var(--soft) 78%,var(--green))!important}
+#chatCenter.chat-fullscreen .chat-messages[data-background="night"]{background:color-mix(in srgb,var(--ink) 82%,#111)!important;color:var(--ivory)!important}
+#chatCenter.chat-fullscreen .chat-bubble{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+#chatCenter.chat-fullscreen .chat-bubble small,
+#chatCenter.chat-fullscreen .chat-bubble time{color:color-mix(in srgb,var(--ink) 66%,transparent)!important}
+#chatCenter.chat-fullscreen .chat-quick-cards button{background:var(--surface)!important;color:var(--green)!important;border-color:var(--line)!important}
+#chatCenter.chat-fullscreen .chat-send-form{flex:0 0 auto!important}
+#chatCenter.chat-fullscreen .chat-send-form input,
+#chatCenter.chat-fullscreen .chat-background-picker select{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+#chatCenter.chat-fullscreen .chat-send-status{flex:0 0 auto!important;margin:0!important;min-height:0!important;color:var(--danger)!important}
+#chatCenter.chat-fullscreen .group-live-chat{display:flex!important;flex:1 1 auto!important;min-height:0!important;flex-direction:column!important;gap:8px!important}
+#chatCenter.chat-fullscreen .group-live-chat .chat-messages{min-height:0!important}
+@media(max-width:600px){#chatCenter.chat-fullscreen{padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))!important}}
+
+#chatCenter.chat-fullscreen #activeChat .chat-background-picker,
+#chatCenter.chat-fullscreen #chatGroupDetails .chat-background-picker{
+ background:var(--surface)!important;border-color:var(--line)!important;color:var(--ink)!important
+}
+#chatCenter.chat-fullscreen .chat-background-picker label{color:var(--green)!important}
+#chatCenter.chat-fullscreen .chat-background-picker input{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+
+body.women-mode .feature-hub-actions{grid-template-columns:1fr}
