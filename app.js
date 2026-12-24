@@ -3,10 +3,10 @@ const names={mosque:"المسجد",group:"جماعة",alone:"منفرد",qada:"�
 const batchName=b=>b==="other"?"دفعة أخرى":`الدفعة ${b}`;
 function profileIds(prefix=""){const cap=s=>s[0].toUpperCase()+s.slice(1);return n=>$(prefix?"edit"+cap(n):n)}
 function syncProfileFields(prefix=""){
- const el=profileIds(prefix),community=el("community").value,school=el("schoolKind"),stage=el("schoolStage"),role=el("profileRole");
+ const el=profileIds(prefix),community=el("community").value,school=el("schoolKind"),stage=el("schoolStage"),role=el("profileRole"),gender=el("gender"),genderText=el("genderText"),currentGender=gender.value;
  el("schoolKindWrap").classList.toggle("hidden",community!=="school");
  el("schoolStageWrap").classList.toggle("hidden",community!=="school"||school.value==="teachers");
- el("genderWrap").classList.toggle("hidden",community!=="school");
+ el("genderWrap").classList.toggle("hidden",community!=="school");genderText.textContent=community==="school"&&school.value==="teachers"?"الصفة":"النوع";gender.innerHTML=community==="school"&&school.value==="teachers"?'<option value="male">معلم</option><option value="female">معلمة</option>':'<option value="male">ولد</option><option value="female">بنت</option>';gender.value=currentGender;
  el("profileRoleWrap").classList.toggle("hidden",community==="school");
  if(community==="school"){
   const current=stage.value;
