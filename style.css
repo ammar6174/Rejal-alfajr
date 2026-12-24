@@ -502,3 +502,9 @@ body.women-mode .feature-hub-actions{grid-template-columns:1fr}
 #chatCenter.chat-fullscreen .chat-contacts-section,#chatCenter.chat-fullscreen .chat-groups-section{flex:0 1 auto;min-height:0;max-height:34dvh;overflow:auto}
 #chatCenter.chat-fullscreen .chat-contacts-section .sectionhead,#chatCenter.chat-fullscreen .chat-groups-section .sectionhead{position:sticky;top:0;z-index:2;padding:6px 0;background:var(--surface)}
 @media(max-width:600px){#chatCenter.chat-fullscreen .chat-contacts-section,#chatCenter.chat-fullscreen .chat-groups-section{max-height:30dvh}.people-category summary{gap:7px}.people-category summary>b{min-width:75px}}
+
+.chat-contact-meta{display:grid;flex:1;min-width:0;gap:3px}
+.chat-contact-meta>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-contact-meta>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-weight:500}
+.chat-contact-time{flex:0 0 auto;color:var(--muted);font-size:.76em;white-space:nowrap}
+@media(max-width:420px){.chat-contact-time{display:none}.chat-contact-row{gap:8px;padding:8px}.chat-contact-row img{width:36px;height:36px;flex-basis:36px}.chat-contact-row button{padding:6px 10px}}
