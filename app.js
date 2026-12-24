@@ -208,9 +208,9 @@ async function refreshGroups(){
 }
 async function loadContacts(){
  const d=await api("/contacts"),contacts=d.contacts||[];
- const options=contacts.map(c=>'<label class="group-contact-option"><input type="checkbox" value="'+c.id+'"><img src="'+(c.photo||"./app-icon-192.png")+'" alt=""><span>'+escapeHtml(c.name)+'</span></label>').join("")||'<p class="muted">لا توجد جهات اتصال بعد. استخدم «إضافة أشخاص» لإضافة أول شخص.</p>';
+ const options=contacts.map(c=>'<label class="group-contact-option"><input type="checkbox" value="'+c.id+'"><img src="'+(c.photo||"./app-icon-192.png")+'" alt=""><span>'+escapeHtml(c.name)+'</span></label>').join("")||'<p class="muted">لا توجد جهات اتصال بعد. أضف شخصًا باستخدام كود التواصل أولًا.</p>';
  if($("groupContactChoices"))$("groupContactChoices").innerHTML=options;
- if($("chatContactsList"))$("chatContactsList").innerHTML=contacts.map(c=>'<div class="chat-contact-row"><img src="'+(c.photo||"./app-icon-192.png")+'" alt=""><span>'+escapeHtml(c.name)+'</span><button type="button" data-open-contact="'+c.id+'" data-contact-name="'+escapeHtml(c.name)+'">محادثة</button></div>').join("")||'<p class="muted">لم تضف أشخاصًا بعد.</p>';
+ if($("chatContactsList"))$("chatContactsList").innerHTML=contacts.map(c=>'<div class="chat-contact-row"><img src="'+(c.photo||"./app-icon-192.png")+'" alt=""><span class="chat-contact-meta"><b>'+escapeHtml(c.name)+'</b><small>'+escapeHtml(c.last_message||"اضغط لبدء المحادثة")+'</small></span><time class="chat-contact-time">'+(c.last_message_at?new Date(c.last_message_at).toLocaleDateString("ar-EG",{day:"numeric",month:"short"}):"")+'</time><button type="button" data-open-contact="'+c.id+'" data-contact-name="'+escapeHtml(c.name)+'">فتح</button></div>').join("")||'<p class="muted">لا توجد محادثات فردية بعد. استخدم «إضافة أشخاص» للبدء.</p>';
  $("chatContactsList")?.querySelectorAll("[data-open-contact]").forEach(b=>b.onclick=()=>openDirectChat({id:b.dataset.openContact,name:b.dataset.contactName}));
  return contacts;
 }
