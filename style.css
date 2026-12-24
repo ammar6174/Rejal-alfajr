@@ -456,3 +456,10 @@ body.chat-page-mode main{position:static!important;inset:auto!important;width:au
 #chatCenter.chat-fullscreen .group-live-chat{display:flex!important;flex:1 1 auto!important;min-height:0!important;flex-direction:column!important;gap:8px!important}
 #chatCenter.chat-fullscreen .group-live-chat .chat-messages{min-height:0!important}
 @media(max-width:600px){#chatCenter.chat-fullscreen{padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))!important}}
+
+#chatCenter.chat-fullscreen #activeChat .chat-background-picker,
+#chatCenter.chat-fullscreen #chatGroupDetails .chat-background-picker{
+ background:var(--surface)!important;border-color:var(--line)!important;color:var(--ink)!important
+}
+#chatCenter.chat-fullscreen .chat-background-picker label{color:var(--green)!important}
+#chatCenter.chat-fullscreen .chat-background-picker input{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
