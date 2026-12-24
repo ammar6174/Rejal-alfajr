@@ -479,11 +479,11 @@ body.women-mode .feature-hub-actions{grid-template-columns:1fr}
 
 /* الإصدار 1.2.0: تنظيم الفئات وقائمة المحادثات */
 .people-category{margin:9px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.people-category summary{display:grid;grid-template-columns:minmax(92px,1fr) minmax(60px,2fr) auto;align-items:center;gap:10px;cursor:pointer;list-style:none}
+.people-category summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
 .people-category summary::-webkit-details-marker{display:none}
-.people-category summary::after{content:"⌄";grid-column:1;grid-row:1;opacity:.55;justify-self:start}
-.people-category summary>b{grid-column:1;grid-row:1;padding-inline-start:18px}
-.people-category .people-track{height:10px;border-radius:20px;background:var(--soft);overflow:hidden}
+.people-category summary::after{content:"⌄";opacity:.55}
+.people-category summary>b{flex:1;min-width:85px}
+.people-category .people-track{flex:2;height:10px;border-radius:20px;background:var(--soft);overflow:hidden}
 .people-category .people-track i{display:block;height:100%;border-radius:20px;background:var(--green)}
 .people-category .people-count{font-variant-numeric:tabular-nums}
 .people-subrows{display:grid;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
@@ -501,4 +501,4 @@ body.women-mode .feature-hub-actions{grid-template-columns:1fr}
 #chatContactsPanel .contact-lookup input{width:100%;min-width:0}
 #chatCenter.chat-fullscreen .chat-contacts-section,#chatCenter.chat-fullscreen .chat-groups-section{flex:0 1 auto;min-height:0;max-height:34dvh;overflow:auto}
 #chatCenter.chat-fullscreen .chat-contacts-section .sectionhead,#chatCenter.chat-fullscreen .chat-groups-section .sectionhead{position:sticky;top:0;z-index:2;padding:6px 0;background:var(--surface)}
-@media(max-width:600px){#chatCenter.chat-fullscreen .chat-contacts-section,#chatCenter.chat-fullscreen .chat-groups-section{max-height:30dvh}.people-category summary{grid-template-columns:minmax(85px,1fr) minmax(45px,1.3fr) auto;gap:7px}}
+@media(max-width:600px){#chatCenter.chat-fullscreen .chat-contacts-section,#chatCenter.chat-fullscreen .chat-groups-section{max-height:30dvh}.people-category summary{gap:7px}.people-category summary>b{min-width:75px}}
