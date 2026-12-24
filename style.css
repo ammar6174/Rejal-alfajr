@@ -475,3 +475,36 @@ body.women-mode .feature-hub-actions{grid-template-columns:1fr}
 .people-breakdown .people-count{font-weight:800;font-variant-numeric:tabular-nums}
 .creator-user small{display:block;line-height:1.6}
 @media(max-width:520px){.profile-fields{grid-template-columns:1fr}.people-breakdown .people-row{grid-template-columns:90px 1fr auto;gap:7px}}
+
+
+/* الإصدار 1.2.0: تنظيم الفئات وقائمة المحادثات */
+.people-category{margin:9px 0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.people-category summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
+.people-category summary::-webkit-details-marker{display:none}
+.people-category summary::after{content:"⌄";opacity:.55}
+.people-category summary>b{flex:1;min-width:85px}
+.people-category .people-track{flex:2;height:10px;border-radius:20px;background:var(--soft);overflow:hidden}
+.people-category .people-track i{display:block;height:100%;border-radius:20px;background:var(--green)}
+.people-category .people-count{font-variant-numeric:tabular-nums}
+.people-subrows{display:grid;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.people-subrow{display:flex;justify-content:space-between;gap:12px;padding:5px 3px;color:var(--muted);font-size:.9em}
+.people-subrow b{color:var(--ink);font-variant-numeric:tabular-nums}
+.chat-contacts-section,.chat-groups-section{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.chat-contacts-section>.sectionhead,.chat-groups-section>.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.chat-contacts-list{display:grid;gap:8px}
+.chat-contact-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.chat-contact-row img{width:42px;height:42px;flex:0 0 42px;object-fit:cover;border-radius:50%}
+.chat-contact-row>span{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+.chat-contact-row button{min-height:40px;padding:7px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--green);font-weight:800}
+#chatContactsPanel .contact-lookup{display:grid;gap:10px;margin-top:10px}
+#chatContactsPanel .contact-lookup label{display:grid;gap:6px}
+#chatContactsPanel .contact-lookup input{width:100%;min-width:0}
+#chatCenter.chat-fullscreen .chat-contacts-section,#chatCenter.chat-fullscreen .chat-groups-section{flex:0 1 auto;min-height:0;max-height:34dvh;overflow:auto}
+#chatCenter.chat-fullscreen .chat-contacts-section .sectionhead,#chatCenter.chat-fullscreen .chat-groups-section .sectionhead{position:sticky;top:0;z-index:2;padding:6px 0;background:var(--surface)}
+@media(max-width:600px){#chatCenter.chat-fullscreen .chat-contacts-section,#chatCenter.chat-fullscreen .chat-groups-section{max-height:30dvh}.people-category summary{gap:7px}.people-category summary>b{min-width:75px}}
+
+.chat-contact-meta{display:grid;flex:1;min-width:0;gap:3px}
+.chat-contact-meta>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-contact-meta>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-weight:500}
+.chat-contact-time{flex:0 0 auto;color:var(--muted);font-size:.76em;white-space:nowrap}
+@media(max-width:420px){.chat-contact-time{display:none}.chat-contact-row{gap:8px;padding:8px}.chat-contact-row img{width:36px;height:36px;flex-basis:36px}.chat-contact-row button{padding:6px 10px}}
