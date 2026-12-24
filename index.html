@@ -20,7 +20,7 @@
 <label id="schoolKindWrap">المدرسة / الفئة<select id="schoolKind"><option value="first">مدرسة أولى</option><option value="zero">مدرسة صفر</option><option value="teachers">معلمون / معلمات</option></select></label>
 <label id="schoolStageWrap">المرحلة / الدفعة<select id="schoolStage"><option value="young">صغار</option><option value="middle">أواسط</option><option value="older">كبار</option></select></label>
 <label id="profileRoleWrap" class="hidden">الصفة<select id="profileRole"></select></label>
-<label id="genderWrap">النوع<select id="gender"><option value="male">ولد</option><option value="female">بنت</option></select></label>
+<label id="genderWrap"><span id="genderText">النوع</span><select id="gender"><option value="male">ولد</option><option value="female">بنت</option></select></label>
 <label>السن بالسنوات<input id="age" type="number" min="5" max="100" step="1" inputmode="numeric" placeholder="مثال: 16" required></label>
 </div><label id="photoLabel">صورة الملف الشخصي<input id="photo" type="file" accept="image/*"></label><label id="hideLabel" class="checkline"><input id="hideName" type="checkbox"> إخفاء اسمي في الترتيب</label><button class="primary wide" type="submit" id="authSubmit">إنشاء حساب</button><p id="authMsg" class="msg"></p></form></div></section>
 <section id="savedAccountsPanel" class="panel saved-accounts-panel hidden"><div class="sectionhead"><h2>حساباتي</h2><button id="savedAccountsClose" class="textbtn" type="button">رجوع</button></div><p class="muted">اختَر حسابًا محفوظًا للدخول مباشرة. حسابات الدخول من نَفَحَات تظهر هنا تحت «حساباتك على نفحات».</p><h3 class="saved-provider-heading">حساباتك على نفحات</h3><div id="savedAccountsList" class="saved-accounts-list"></div><p id="savedAccountsMsg" class="msg" role="status"></p><button id="manageCurrentAccount" class="ghost wide hidden" type="button">إدارة الحساب الحالي</button></section>
@@ -96,7 +96,7 @@
 <label id="editSchoolKindWrap">المدرسة / الفئة<select id="editSchoolKind"><option value="first">مدرسة أولى</option><option value="zero">مدرسة صفر</option><option value="teachers">معلمون / معلمات</option></select></label>
 <label id="editSchoolStageWrap">المرحلة / الدفعة<select id="editSchoolStage"><option value="young">صغار</option><option value="middle">أواسط</option><option value="older">كبار</option></select></label>
 <label id="editProfileRoleWrap" class="hidden">الصفة<select id="editProfileRole"></select></label>
-<label id="editGenderWrap">النوع<select id="editGender"><option value="male">ولد</option><option value="female">بنت</option></select></label>
+<label id="editGenderWrap"><span id="editGenderText">النوع</span><select id="editGender"><option value="male">ولد</option><option value="female">بنت</option></select></label>
 <label>السن بالسنوات<input id="editAge" type="number" min="5" max="100" step="1" inputmode="numeric" placeholder="مثال: 16" required></label>
 </div><label>الصورة الشخصية<input id="editPhoto" type="file" accept="image/*"></label><label class="checkline"><input id="editHideName" type="checkbox"> إخفاء اسمي في الترتيب</label><button class="primary wide" type="submit">حفظ التعديلات</button><p id="myAccountMsg" class="msg" role="status"></p></form><hr><button id="deleteMyAccount" class="danger-btn wide" type="button">حذف حسابي نهائيًا</button></section></section>
 </main><footer>رِجَالُ الْفَجْر · صحبةٌ على الطاعة</footer><script src="./capacitor.js"></script><script src="./app.js"></script></body></html>
