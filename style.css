@@ -463,3 +463,5 @@ body.chat-page-mode main{position:static!important;inset:auto!important;width:au
 }
 #chatCenter.chat-fullscreen .chat-background-picker label{color:var(--green)!important}
 #chatCenter.chat-fullscreen .chat-background-picker input{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
+
+body.women-mode .feature-hub-actions{grid-template-columns:1fr}
