@@ -465,3 +465,13 @@ body.chat-page-mode main{position:static!important;inset:auto!important;width:au
 #chatCenter.chat-fullscreen .chat-background-picker input{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}
 
 body.women-mode .feature-hub-actions{grid-template-columns:1fr}
+
+.profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.profile-fields label{min-width:0}
+.people-breakdown{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.people-breakdown .people-row{display:grid;grid-template-columns:minmax(105px,1fr) 2fr auto;align-items:center;gap:10px;margin:10px 0}
+.people-breakdown .people-track{height:12px;border-radius:20px;background:var(--soft);overflow:hidden}
+.people-breakdown .people-fill{height:100%;border-radius:20px;background:var(--green)}
+.people-breakdown .people-count{font-weight:800;font-variant-numeric:tabular-nums}
+.creator-user small{display:block;line-height:1.6}
+@media(max-width:520px){.profile-fields{grid-template-columns:1fr}.people-breakdown .people-row{grid-template-columns:90px 1fr auto;gap:7px}}
