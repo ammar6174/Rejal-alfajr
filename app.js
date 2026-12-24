@@ -1,6 +1,40 @@
 const API_BASE="";const $=id=>document.getElementById(id);let mode="register",user=null,prayerScope="all",rankScope="week",fajrDate=null,tick=null,dashboardPoll=null,dashboardBusy=false;
 const names={mosque:"المسجد",group:"جماعة",alone:"منفرد",qada:"قضاء"},points={mosque:5,group:5,alone:2,qada:-1};function updatePrayerChoices(){const women=user?.account_type==="women";document.querySelectorAll(".choice").forEach(b=>{const kind=b.dataset.prayer;b.classList.toggle("hidden",women&&kind==="mosque");const value=women?({group:10,alone:5,qada:-1}[kind]??0):(points[kind]??0);const score=b.querySelector("b");if(score)score.textContent=(value>0?"+":"")+value})}
 const batchName=b=>b==="other"?"دفعة أخرى":`الدفعة ${b}`;
+function profileIds(prefix=""){const cap=s=>s[0].toUpperCase()+s.slice(1);return n=>$(prefix?"edit"+cap(n):n)}
+function syncProfileFields(prefix=""){
+ const el=profileIds(prefix),community=el("community").value,school=el("schoolKind"),stage=el("schoolStage"),role=el("profileRole");
+ el("schoolKindWrap").classList.toggle("hidden",community!=="school");
+ el("schoolStageWrap").classList.toggle("hidden",community!=="school"||school.value==="teachers");
+ el("genderWrap").classList.toggle("hidden",community!=="school");
+ el("profileRoleWrap").classList.toggle("hidden",community==="school");
+ if(community==="school"){
+  const current=stage.value;
+  stage.innerHTML=school.value==="zero"?'<option value="batch1">الدفعة 1</option><option value="batch2">الدفعة 2</option><option value="batch3">الدفعة 3</option><option value="batch4">الدفعة 4</option><option value="batch5">الدفعة 5</option>':'<option value="young">صغار</option><option value="middle">أواسط</option><option value="older">كبار</option>';
+  if([...stage.options].some(o=>o.value===current))stage.value=current;
+ }else{
+  const opts=community==="family"?[['father','أب'],['mother','أم']]:[['boy','ولد'],['girl','بنت'],['father','أب'],['mother','أم']];
+  role.innerHTML=opts.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join("");
+ }
+}
+function readProfile(prefix=""){
+ const el=profileIds(prefix),community=el("community").value,school=community==="school"?el("schoolKind").value:"",stage=community==="school"&&school!=="teachers"?el("schoolStage").value:"",role=community==="school"?(school==="teachers"?"teacher":"student"):el("profileRole").value,gender=community==="school"?el("gender").value:(["mother","girl"].includes(role)?"female":"male"),age=Number(el("age").value);
+ if(!Number.isInteger(age)||age<5||age>100)throw Error("أدخل السن بالسنوات من 5 إلى 100.");
+ return {community,school,stage,role,gender,age};
+}
+function setProfileFields(prefix,p={}){
+ const el=profileIds(prefix);el("community").value=p.community||"school";el("schoolKind").value=p.school||"first";syncProfileFields(prefix);if(p.stage)el("schoolStage").value=p.stage;if(p.role&&!["student","teacher"].includes(p.role))el("profileRole").value=p.role;if(p.gender)el("gender").value=p.gender;if(p.age)el("age").value=p.age;
+}
+function profileLabel(p){
+ if(!p||!p.community)return "حساب مرتبط";
+ if(p.community==="school"){
+  if(p.school==="teachers")return p.gender==="female"?"معلمة":"معلم";
+  if(p.school==="first")return "مدرسة أولى · "+({young:"صغار",middle:"أواسط",older:"كبار"}[p.stage]||"مرحلة غير محددة")+" · "+(p.gender==="female"?"بنت":"ولد");
+  if(p.school==="zero")return "مدرسة صفر · "+(p.stage||"").replace("batch","الدفعة ")+" · "+(p.gender==="female"?"بنت":"ولد");
+ }
+ return ({father:"أب",mother:"أم",boy:"ولد",girl:"بنت"}[p.role]||"")+(p.community==="family"?" · من الأهل":" · من خارج المدرسة");
+}
+["","edit"].forEach(prefix=>{const el=profileIds(prefix);el("community").addEventListener("change",()=>syncProfileFields(prefix));el("schoolKind").addEventListener("change",()=>syncProfileFields(prefix));syncProfileFields(prefix)});
 function setMode(m){mode=m;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.mode===m));$("typeLabel").classList.remove("hidden");$("batchLabelInput").classList.toggle("hidden",m==="login"||$("accountType").value!=="batch");$("hideLabel").classList.toggle("hidden",m==="login");$("photoLabel").classList.toggle("hidden",m==="login");$("authSubmit").textContent=m==="login"?"دخول":"إنشاء حساب"}
 document.querySelectorAll(".tab").forEach(x=>x.onclick=()=>setMode(x.dataset.mode));
 $("nafahatEntry").onclick=()=>{$("normalAuthPanel").classList.add("hidden");$("nafahatEntry").classList.add("hidden");$("nafahatAuthPanel").classList.remove("hidden");$("nafahatMsg").textContent="";$("nafahatName").focus()};$("nafahatBack").onclick=()=>{$("nafahatAuthPanel").classList.add("hidden");$("normalAuthPanel").classList.remove("hidden");$("nafahatEntry").classList.remove("hidden")};$("nafahatLogin").onclick=async()=>{const name=$("nafahatName").value.trim(),password=$("nafahatPassword").value;const button=$("nafahatLogin");$("nafahatMsg").textContent="";button.disabled=true;$("accountTransfer").classList.remove("hidden");$("transferStatus").textContent="نتحقق من بيانات الدخول في نَفَحَات…";try{if(!name||!password)throw Error("أدخل اسم الحساب وكلمة المرور.");const response=await fetch("https://nafahat-0.ammarhaitham13atg-063.workers.dev/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,password})});const external=await response.json().catch(()=>({}));if(!response.ok||!external.token)throw Error(external.error||"اسم الحساب أو كلمة المرور غير صحيحين.");$("transferStatus").textContent="تم التحقق… جارٍ نقل بيانات الحساب إلى رجال الفجر";const linked=await api("/auth/nafahat",{method:"POST",headers:{"Authorization":"Bearer "+external.token},body:"{}"});if(!linked.token||!linked.user)throw Error(linked.error||"تعذر إكمال ربط الحساب.");localStorage.token=linked.token;user={...linked.user,provider:"nafahat"};saveCurrentAccount();$("nafahatPassword").value="";$("transferStatus").textContent="اكتمل نقل بيانات الحساب.";await new Promise(resolve=>setTimeout(resolve,650));$("accountTransfer").classList.add("hidden");showApp()}catch(e){$("accountTransfer").classList.add("hidden");$("nafahatMsg").textContent=e.message}finally{button.disabled=false}};
