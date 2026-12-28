@@ -544,3 +544,28 @@ body[data-theme="wave"] .chat-bubble.theirs{background:rgba(53,48,91,.84)}
 .chat-send-form input{min-height:48px;border-radius:15px}.chat-send-form button{min-width:52px;border-radius:15px}
 .chat-quick-cards button{border-radius:13px;transition:transform .16s ease,box-shadow .16s ease}
 .chat-quick-cards button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+
+
+/* 1.2.3 — إصلاح انزياح الصفحة والقص الأفقي على الهواتف */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+#app,main,.panel,.intro-screen,.intro-content,.admin-distribution,.admin-distribution-grid{min-width:0;max-width:100%}
+main,#app{box-sizing:border-box}
+img,svg,canvas,video{max-width:100%}
+.admin-distribution-grid{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+.admin-distribution-grid>div{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.admin-distribution-grid span{overflow-wrap:anywhere;word-break:normal}
+.intro-screen{width:auto;max-width:100%;box-sizing:border-box;overflow:hidden;overflow:clip}
+.intro-content{width:min(100%,480px);max-width:100%;padding-inline:0;box-sizing:border-box}
+.intro-step{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+@media(max-width:600px){
+ html,body{overscroll-behavior-x:none}
+ body[data-theme="wave"]{background-attachment:scroll}
+ .intro-screen,body[data-theme="wave"] .intro-screen{background-attachment:scroll!important}
+ .intro-screen{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+ .admin-distribution{padding:10px}
+ .admin-distribution-grid{gap:5px}
+ .admin-distribution-grid>div{padding:9px 3px}
+ .admin-distribution-grid b{font-size:clamp(17px,5vw,21px)}
+ .admin-distribution-grid span{font-size:clamp(9px,2.7vw,11px);line-height:1.4}
+ .panel,.personal-period,.chat-center{min-width:0}
+}
