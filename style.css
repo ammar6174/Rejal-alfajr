@@ -1261,7 +1261,6 @@ button:focus-visible,.button:focus-visible,[role="button"]:focus-visible{
   outline-offset:3px;
 }
 /* طبقة ألوان محيطية تتحرك ببطء خلف الواجهة دون إزعاج القراءة */
-body:not([data-theme="wave"])::after,
 body[data-theme="wave"]::after{
   content:"";
   position:fixed;
@@ -1285,18 +1284,19 @@ body[data-theme="wave"]::after{
   100%{transform:translate3d(2.5%,-1%,0) scale(1);filter:hue-rotate(68deg)}
 }
 /* أزرار الإجراءات الرئيسية تتنقل بين البنفسجي والأزرق والأحمر والأخضر والذهبي */
-.primary,.gold,.dashboard-emblem,.chat-send-button,
-#chatCenter.chat-fullscreen .chat-group-actions button,
-#chatCenter.chat-fullscreen .chat-send-form .chat-send-button{
+body[data-theme="wave"] .primary,body[data-theme="wave"] .gold,
+body[data-theme="wave"] .dashboard-emblem,body[data-theme="wave"] .chat-send-button,
+body[data-theme="wave"] #chatCenter.chat-fullscreen .chat-group-actions button,
+body[data-theme="wave"] #chatCenter.chat-fullscreen .chat-send-form .chat-send-button{
   background-image:var(--spectrum-flow)!important;
   background-size:320% 320%!important;
   animation:spectrumButtonFlow 24s ease-in-out infinite!important;
   border:1px solid rgba(255,255,255,.28)!important;
   box-shadow:0 7px 22px rgba(70,75,140,.13),inset 0 1px rgba(255,255,255,.22);
 }
-.primary,.gold,.chat-send-button,
-#chatCenter.chat-fullscreen .chat-group-actions button,
-#chatCenter.chat-fullscreen .chat-send-form .chat-send-button{color:#fff!important}
+body[data-theme="wave"] .primary,body[data-theme="wave"] .gold,body[data-theme="wave"] .chat-send-button,
+body[data-theme="wave"] #chatCenter.chat-fullscreen .chat-group-actions button,
+body[data-theme="wave"] #chatCenter.chat-fullscreen .chat-send-form .chat-send-button{color:#fff!important}
 @keyframes spectrumButtonFlow{
   0%,100%{background-position:0% 50%;filter:saturate(.94)}
   50%{background-position:100% 50%;filter:saturate(1.12)}
@@ -1309,7 +1309,7 @@ body[data-theme="wave"]::after{
   transition:border-color .9s ease,background-color .9s ease,
     box-shadow .9s ease,color .9s ease,transform .35s ease!important;
 }
-.dashboard-tile:hover,.choice:hover,.theme-grid button:hover{
+body[data-theme="wave"] .dashboard-tile:hover,body[data-theme="wave"] .choice:hover,body[data-theme="wave"] .theme-grid button:hover{
   border-color:color-mix(in srgb,var(--spectrum-violet) 35%,var(--spectrum-green))!important;
   box-shadow:0 10px 28px rgba(93,95,180,.12);
 }
@@ -1346,7 +1346,7 @@ body{
   background-size:cover!important;
   isolation:isolate;
 }
-body::before,body::after{
+body[data-theme="wave"]::before,body[data-theme="wave"]::after{
   content:"";
   position:fixed!important;
   z-index:0!important;
@@ -1359,7 +1359,7 @@ body::before,body::after{
   transform-origin:50% 50%!important;
   will-change:transform,background-position,filter;
 }
-body::before{
+body[data-theme="wave"]::before{
   background:
    radial-gradient(ellipse at 18% 28%,rgba(255,190,72,.62) 0%,transparent 27%),
    radial-gradient(ellipse at 76% 22%,rgba(239,65,92,.52) 0%,transparent 29%),
@@ -1368,7 +1368,7 @@ body::before{
    radial-gradient(ellipse at 50% 48%,rgba(54,142,231,.42) 0%,transparent 31%);
   animation:chromaticOrbitA 42s ease-in-out infinite alternate!important;
 }
-body::after{
+body[data-theme="wave"]::after{
   background:
    radial-gradient(ellipse at 20% 70%,rgba(239,70,96,.38) 0%,transparent 30%),
    radial-gradient(ellipse at 80% 30%,rgba(255,197,82,.42) 0%,transparent 30%),
@@ -1428,5 +1428,5 @@ body::after{
   border:1px solid color-mix(in srgb,var(--accent) 52%,transparent)!important;
 }
 @media(prefers-reduced-motion:reduce){
- body::before,body::after{animation:none!important}
+ body[data-theme="wave"]::before,body[data-theme="wave"]::after{animation:none!important}
 }
