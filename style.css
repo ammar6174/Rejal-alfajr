@@ -940,3 +940,99 @@ body[data-theme="wave"] #chatCenter.chat-fullscreen .chat-send-form input{backgr
   #chatCenter.chat-fullscreen .group-member-list{max-height:68px!important}
   #chatCenter.chat-fullscreen .group-live-chat{min-height:0!important}
 }
+
+
+/* 1.3.0 — Full-viewport chat canvas on phones */
+@media(max-width:600px){
+  #chatCenter.chat-fullscreen.chat-direct-open,
+  #chatCenter.chat-fullscreen.chat-group-open{
+    padding:0!important;
+    gap:0!important;
+    border-radius:0!important;
+    width:100vw!important;
+    max-width:100vw!important;
+    height:100dvh!important;
+    min-height:100dvh!important;
+    overflow:hidden!important;
+  }
+  #chatCenter.chat-fullscreen.chat-direct-open #activeChat,
+  #chatCenter.chat-fullscreen.chat-group-open #chatGroupDetails{
+    position:absolute!important;
+    inset:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:calc(7px + env(safe-area-inset-top)) 9px calc(7px + env(safe-area-inset-bottom))!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+    gap:8px!important;
+  }
+  #chatCenter.chat-fullscreen.chat-direct-open #activeChat>.sectionhead,
+  #chatCenter.chat-fullscreen.chat-group-open #chatGroupDetails>.sectionhead{
+    flex:0 0 auto!important;
+    position:relative!important;
+    top:auto!important;
+    min-height:52px!important;
+    margin:0!important;
+    padding:7px 10px!important;
+    border-radius:15px!important;
+  }
+  #chatCenter.chat-fullscreen.chat-direct-open #activeChat .chat-background-picker,
+  #chatCenter.chat-fullscreen.chat-direct-open #activeChat .chat-quick-cards,
+  #chatCenter.chat-fullscreen.chat-direct-open #activeChat .chat-send-status{
+    display:none!important;
+  }
+  #chatCenter.chat-fullscreen.chat-direct-open #activeChat .chat-messages,
+  #chatCenter.chat-fullscreen.chat-group-open #chatGroupDetails .chat-messages{
+    display:flex!important;
+    flex:1 1 0!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:12px 9px!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    border-radius:14px!important;
+  }
+  #chatCenter.chat-fullscreen.chat-direct-open #activeChat .chat-send-form,
+  #chatCenter.chat-fullscreen.chat-group-open #chatGroupDetails .chat-send-form{
+    flex:0 0 auto!important;
+    width:100%!important;
+    margin:0!important;
+    padding:5px!important;
+    padding-bottom:calc(5px + env(safe-area-inset-bottom))!important;
+    border-radius:22px!important;
+  }
+  #chatCenter.chat-fullscreen.chat-group-open #chatGroupDetails .group-member-list{
+    flex:0 0 auto!important;
+    max-height:54px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    margin:0!important;
+  }
+  #chatCenter.chat-fullscreen.chat-group-open #chatGroupDetails>p.muted,
+  #chatCenter.chat-fullscreen.chat-group-open #chatGroupDetails>#showAddGroupMembers,
+  #chatCenter.chat-fullscreen.chat-group-open #chatGroupDetails>#addGroupMembersPanel,
+  #chatCenter.chat-fullscreen.chat-group-open #chatGroupDetails>.group-chat-background-picker{
+    display:none!important;
+  }
+  #chatCenter.chat-fullscreen.chat-group-open #chatGroupDetails .group-live-chat{
+    display:flex!important;
+    flex:1 1 0!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    flex-direction:column!important;
+    gap:7px!important;
+  }
+  #chatCenter.chat-fullscreen.chat-group-open #chatGroupDetails #groupChatStatus{
+    display:none!important;
+  }
+}
