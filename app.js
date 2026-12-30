@@ -310,3 +310,6 @@ if($("clearChatBackgroundImage"))$("clearChatBackgroundImage").onclick=()=>{if(!
 async function openTopChat(userId,scope){try{await api("/dm/top",{method:"POST",body:JSON.stringify({userId,scope})});const leader=window.lastLeaders?.find(x=>x.id===userId);showChatPage();await openDirectChat({id:userId,name:leader?.name||"أحد المتصدرين"})}catch(e){alert(e.message)}}
 function closeIntro(){const intro=$("introScreen");if(!intro)return;intro.classList.add("is-leaving");intro.setAttribute("aria-hidden","true");setTimeout(()=>intro.remove(),850)}
 window.addEventListener("load",()=>{const intro=$("introScreen");if(!intro)return;intro.dataset.stage="bismillah";setTimeout(()=>{if(intro.isConnected)intro.dataset.stage="brand"},1700);setTimeout(()=>{if(intro.isConnected)intro.dataset.stage="hadith"},4000);setTimeout(closeIntro,7200)},{once:true});
+
+/* APP VERSION CHECK 2.1.0 */
+const APP_VERSION="2.1.0";
