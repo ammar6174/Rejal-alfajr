@@ -1430,3 +1430,144 @@ body[data-theme="wave"]::after{
 @media(prefers-reduced-motion:reduce){
  body[data-theme="wave"]::before,body[data-theme="wave"]::after{animation:none!important}
 }
+
+
+/* 1.3.7 — تهذيب بطاقة الترحيب ونغمات المنبّهات، وتعزيز حركة ثيم الموجة فقط */
+/* بطاقة الحساب العلوية تعود إلى مظهرها الطبيعي بدل التدرج الأخضر الداكن */
+#app>.welcome{
+  background:var(--surface)!important;
+  color:var(--ink)!important;
+  border:1px solid var(--line)!important;
+  box-shadow:0 12px 32px rgba(10,25,35,.09)!important;
+}
+#app>.welcome:after{display:none!important}
+#app>.welcome .profile h1,
+#app>.welcome .profile .muted,
+#app>.welcome .profile-app-meta,
+#app>.welcome .profile .tag{color:var(--ink)!important}
+#app>.welcome .profile .tag{
+  background:var(--soft)!important;
+  border:1px solid var(--line)!important;
+}
+#app>.welcome .verse{
+  background:var(--soft)!important;
+  color:var(--ink)!important;
+  border:1px solid var(--line)!important;
+}
+#app>.welcome .prayerbox{
+  background:var(--surface)!important;
+  color:var(--ink)!important;
+  border-color:var(--line)!important;
+  box-shadow:0 5px 18px rgba(10,25,35,.06)!important;
+}
+/* عنوان إعدادات النغمات شريط داكن مستقل، مع نصوص بيضاء واضحة */
+#app>.welcome .alarm-tone-settings{
+  padding:12px!important;
+  background:color-mix(in srgb,#071321 94%,var(--surface))!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  border-radius:16px!important;
+  color:#fff!important;
+}
+#app>.welcome .alarm-tone-settings h3{
+  display:block!important;
+  margin:-12px -12px 10px!important;
+  padding:12px 14px!important;
+  border-radius:15px 15px 10px 10px!important;
+  background:linear-gradient(110deg,#020912,#101d2b)!important;
+  color:#fff!important;
+  font-size:14px!important;
+  font-weight:900!important;
+  border-bottom:1px solid rgba(255,255,255,.13)!important;
+}
+#app>.welcome .alarm-tone-row{
+  background:rgba(255,255,255,.055)!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  border-radius:12px!important;
+  padding:10px!important;
+  margin-top:7px!important;
+}
+#app>.welcome .alarm-tone-row span,
+#app>.welcome .alarm-tone-row small,
+#app>.welcome .alarm-tone-settings .hint{
+  color:#fff!important;
+}
+#app>.welcome .alarm-tone-row small{opacity:.82!important}
+#app>.welcome .alarm-tone-row button{
+  color:#fff!important;
+  background:rgba(255,255,255,.10)!important;
+  border:1px solid rgba(255,255,255,.25)!important;
+  border-radius:10px!important;
+}
+#app>.welcome .alarm-tone-row button:active{transform:scale(.96)!important}
+
+/* الموجة فقط: حركة ألوان أوسع وأسرع تتبادل مواقعها عبر كامل الخلفية */
+body[data-theme="wave"]{
+  background-size:190% 190%,185% 185%,175% 175%,100% 100%!important;
+  animation:waveAtmosphere 18s ease-in-out infinite alternate!important;
+}
+@keyframes waveAtmosphere{
+  0%{background-position:0% 5%,100% 95%,42% 20%,0 0}
+  25%{background-position:72% 12%,18% 72%,95% 58%,0 0}
+  50%{background-position:100% 82%,0% 18%,22% 100%,0 0}
+  75%{background-position:28% 100%,82% 5%,0% 34%,0 0}
+  100%{background-position:8% 35%,100% 65%,75% 0%,0 0}
+}
+body[data-theme="wave"]::before{
+  opacity:.36!important;
+  inset:-34vmax!important;
+  animation:chromaticOrbitA 21s cubic-bezier(.45,0,.35,1) infinite!important;
+}
+body[data-theme="wave"]::after{
+  opacity:.29!important;
+  inset:-38vmax!important;
+  animation:chromaticOrbitB 28s cubic-bezier(.45,0,.35,1) infinite!important;
+}
+@keyframes chromaticOrbitA{
+  0%{transform:translate3d(-9vw,-7vh,0) rotate(0deg) scale(1);filter:blur(54px) hue-rotate(-18deg) saturate(1.25)}
+  20%{transform:translate3d(8vw,-11vh,0) rotate(78deg) scale(1.2);filter:blur(68px) hue-rotate(55deg) saturate(1.45)}
+  45%{transform:translate3d(12vw,8vh,0) rotate(172deg) scale(1.08);filter:blur(58px) hue-rotate(130deg) saturate(1.3)}
+  70%{transform:translate3d(-10vw,12vh,0) rotate(268deg) scale(1.24);filter:blur(72px) hue-rotate(220deg) saturate(1.5)}
+  100%{transform:translate3d(-9vw,-7vh,0) rotate(360deg) scale(1);filter:blur(54px) hue-rotate(342deg) saturate(1.25)}
+}
+@keyframes chromaticOrbitB{
+  0%{transform:translate3d(10vw,8vh,0) rotate(360deg) scale(1.12);filter:blur(72px) hue-rotate(28deg) saturate(1.3)}
+  25%{transform:translate3d(-12vw,7vh,0) rotate(265deg) scale(1.25);filter:blur(58px) hue-rotate(112deg) saturate(1.48)}
+  50%{transform:translate3d(-7vw,-12vh,0) rotate(170deg) scale(1.08);filter:blur(78px) hue-rotate(196deg) saturate(1.35)}
+  75%{transform:translate3d(12vw,-8vh,0) rotate(72deg) scale(1.22);filter:blur(62px) hue-rotate(278deg) saturate(1.5)}
+  100%{transform:translate3d(10vw,8vh,0) rotate(0deg) scale(1.12);filter:blur(72px) hue-rotate(388deg) saturate(1.3)}
+}
+/* أزرار الموجة: تدرج أنعم، وضوح أعلى، وحركة أكثر اتزانًا */
+body[data-theme="wave"] .primary,
+body[data-theme="wave"] .gold,
+body[data-theme="wave"] .dashboard-emblem,
+body[data-theme="wave"] .chat-send-button,
+body[data-theme="wave"] #chatCenter.chat-fullscreen .chat-group-actions button{
+  background-image:linear-gradient(118deg,#d8b56e 0%,#4e9eb7 36%,#7565bb 68%,#d8b56e 100%)!important;
+  background-size:260% 260%!important;
+  animation:spectrumButtonFlow 13s ease-in-out infinite!important;
+  color:#fff!important;
+  border:1px solid rgba(231,225,255,.48)!important;
+  border-radius:16px!important;
+  box-shadow:0 8px 22px rgba(2,12,30,.28),inset 0 1px rgba(255,255,255,.24)!important;
+}
+body[data-theme="wave"] .primary:hover,
+body[data-theme="wave"] .gold:hover,
+body[data-theme="wave"] .chat-send-button:hover{
+  filter:brightness(1.12) saturate(1.12)!important;
+  transform:translateY(-2px)!important;
+}
+body[data-theme="wave"] .ghost,
+body[data-theme="wave"] .textbtn{
+  border-radius:14px!important;
+  border:1px solid rgba(174,211,242,.36)!important;
+  background:rgba(17,48,83,.72)!important;
+  color:#f4e7c5!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.12)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-theme="wave"],body[data-theme="wave"]::before,body[data-theme="wave"]::after,
+  body[data-theme="wave"] .primary,body[data-theme="wave"] .gold,
+  body[data-theme="wave"] .dashboard-emblem,body[data-theme="wave"] .chat-send-button{
+    animation:none!important;
+  }
+}
