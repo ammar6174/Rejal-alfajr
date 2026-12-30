@@ -189,7 +189,7 @@ async function refreshChallenge(){
   $("challengeFill").style.width=(Math.min(count,d.done)/count*100)+"%";
   const placeNames={mosque:"المسجد",group:"جماعة",alone:"منفرد",qada:"قضاء"};
   const dayRows=Array.isArray(d.days)?d.days:[];
-  const daySlots=Array.from({length:count},(_,i)=>dayRows.find(x=>Number(x.day)===i+1)||dayRows[i]||null);
+  const daySlots=Array.from({length:count},(_,i)=>dayRows.find(x=>Number(x.day)===i+1)||null);
   $("challengeDays").innerHTML=daySlots.map((x,i)=>{
    const day=i+1,kind=x?.kind||"none",done=!!x?.done,date=x?.date||"";
    const title="اليوم "+day+(date?" · "+date:"")+" · "+(placeNames[kind]||"لم تسجل");
