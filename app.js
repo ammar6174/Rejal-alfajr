@@ -316,7 +316,7 @@ function closeIntro(){const intro=$("introScreen");if(!intro)return;intro.classL
 window.addEventListener("load",()=>{const intro=$("introScreen");if(!intro)return;intro.dataset.stage="bismillah";setTimeout(()=>{if(intro.isConnected)intro.dataset.stage="brand"},1700);setTimeout(()=>{if(intro.isConnected)intro.dataset.stage="hadith"},4000);setTimeout(closeIntro,7200)},{once:true});
 
 /* APP VERSION CHECK 2.1.0 */
-const APP_VERSION="2.1.2";
+const APP_VERSION="2.1.3";
 
 (function setupApplicationUpdates(){
  const versionLabel=document.getElementById("appVersion");
