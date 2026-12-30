@@ -1924,3 +1924,15 @@ body[data-theme="wave"] #chatInboxScreen .chat-inbox-header h2,body[data-theme="
 body[data-theme="wave"] #chatInboxScreen .chat-inbox-header,body[data-theme="wave"] #chatInboxScreen .chat-unified-row{border-color:rgba(220,235,255,.18)!important}
 body[data-theme="wave"] #chatInboxScreen .chat-unified-copy small,body[data-theme="wave"] #chatInboxScreen .chat-unified-meta time{color:#d2dfef!important}
 @media(max-width:420px){#chatInboxScreen{gap:11px!important;padding-inline:10px!important}#chatInboxScreen .chat-filter-row{gap:5px!important}#chatInboxScreen .chat-filter-row button{font-size:11px!important}#chatInboxScreen .chat-unified-open{grid-template-columns:47px minmax(0,1fr) auto!important;gap:0 9px!important}#chatInboxScreen .chat-avatar-wrap{width:47px!important;height:47px!important}#chatInboxScreen .chat-unified-copy b{font-size:14px!important}}
+
+
+/* 2.2.1 — تعميق لون شريط موعد أذان الفجر في الثيم العاجي فقط */
+body[data-theme="ivory"] #app>.welcome .prayerbox{
+  background:linear-gradient(120deg,#173b2b 0%,#0d2b20 58%,#092319 100%)!important;
+  color:#fffaf0!important;
+  border:1px solid rgba(215,190,125,.42)!important;
+  box-shadow:0 8px 22px rgba(8,35,24,.2),inset 0 1px rgba(255,255,255,.12)!important;
+}
+body[data-theme="ivory"] #app>.welcome .prayerbox small{color:#fffaf0!important;opacity:.92!important}
+body[data-theme="ivory"] #app>.welcome .prayerbox strong,
+body[data-theme="ivory"] #app>.welcome .prayerbox .count{color:#f0d58d!important}
