@@ -1685,3 +1685,26 @@ body[data-theme="wave"] .challenge-day{background:rgba(7,28,49,.76)!important;bo
 body[data-theme="wave"] .challenge-day b{color:#eafcff!important}
 body[data-theme="wave"] .challenge-day small{color:#b9d8e4!important}
 @media(max-width:420px){.challenge-days{gap:4px!important}.challenge-day{min-height:55px!important;grid-template-rows:23px 12px 10px!important;padding:4px 1px!important}.challenge-day .mosque-mark,.challenge-day .mosque-mark svg{width:21px!important;height:21px!important}.challenge-day b{font-size:10px!important}.challenge-day small{font-size:7px!important}}
+
+
+/* 1.3.10 — ألوان خلفية الموجة أكثر صراحة مع الحفاظ على بقية التصميم */
+body[data-theme="wave"]::before{
+  opacity:.76!important;
+  filter:blur(38px) saturate(1.85) contrast(1.08)!important;
+  background:
+    radial-gradient(ellipse at 18% 28%,rgba(255,190,35,.96) 0%,transparent 27%),
+    radial-gradient(ellipse at 76% 22%,rgba(255,48,83,.92) 0%,transparent 29%),
+    radial-gradient(ellipse at 72% 78%,rgba(20,220,112,.92) 0%,transparent 28%),
+    radial-gradient(ellipse at 28% 76%,rgba(145,65,255,.92) 0%,transparent 29%),
+    radial-gradient(ellipse at 50% 48%,rgba(20,155,255,.88) 0%,transparent 31%)!important;
+}
+body[data-theme="wave"]::after{
+  opacity:.62!important;
+  filter:blur(46px) saturate(1.9) contrast(1.08)!important;
+  background:
+    radial-gradient(ellipse at 20% 70%,rgba(255,45,75,.82) 0%,transparent 30%),
+    radial-gradient(ellipse at 80% 30%,rgba(255,210,35,.86) 0%,transparent 30%),
+    radial-gradient(ellipse at 70% 80%,rgba(25,230,125,.82) 0%,transparent 29%),
+    radial-gradient(ellipse at 32% 20%,rgba(40,115,255,.86) 0%,transparent 32%),
+    radial-gradient(ellipse at 50% 50%,rgba(190,65,255,.78) 0%,transparent 34%)!important;
+}
