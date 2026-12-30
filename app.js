@@ -313,3 +313,66 @@ window.addEventListener("load",()=>{const intro=$("introScreen");if(!intro)retur
 
 /* APP VERSION CHECK 2.1.0 */
 const APP_VERSION="2.1.0";
+
+(function setupApplicationUpdates(){
+ const versionLabel=document.getElementById("appVersion");
+ const updateButton=document.getElementById("updateAppButton");
+ let registration=null;
+ let reloadRequested=false;
+ const showUpdate=()=>{if(updateButton){updateButton.classList.remove("hidden");updateButton.disabled=false;updateButton.textContent="تحديث التطبيق";}};
+ const activateWaiting=()=>{
+  if(registration&&registration.waiting){
+   reloadRequested=true;
+   registration.waiting.postMessage({type:"SKIP_WAITING"});
+   return true;
+  }
+  return false;
+ };
+ if(versionLabel)versionLabel.textContent="الإصدار "+APP_VERSION;
+ fetch("./version.json?check="+Date.now(),{cache:"no-store"})
+  .then(response=>{if(!response.ok)throw new Error("version check failed");return response.json()})
+  .then(data=>{if(data&&data.version&&data.version!==APP_VERSION)showUpdate();})
+  .catch(()=>{});
+ if(!("serviceWorker" in navigator))return;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(reloadRequested){reloadRequested=false;window.location.reload();}
+ });
+ navigator.serviceWorker.register("./sw.js?release="+APP_VERSION,{updateViaCache:"none"})
+  .then(async reg=>{
+   registration=reg;
+   await reg.update().catch(()=>{});
+   if(reg.waiting&&navigator.serviceWorker.controller)showUpdate();
+   reg.addEventListener("updatefound",()=>{
+    const worker=reg.installing;
+    if(!worker)return;
+    worker.addEventListener("statechange",()=>{
+     if(worker.state==="installed"&&navigator.serviceWorker.controller)showUpdate();
+    });
+   });
+  })
+  .catch(error=>console.warn("تعذر تهيئة تحديث التطبيق",error));
+ if(updateButton)updateButton.addEventListener("click",async()=>{
+  updateButton.disabled=true;
+  updateButton.textContent="جارٍ تجهيز التحديث…";
+  try{
+   if(!registration)registration=await navigator.serviceWorker.getRegistration();
+   if(registration){
+    await registration.update().catch(()=>{});
+    if(activateWaiting())return;
+    const worker=registration.installing;
+    if(worker){
+     worker.addEventListener("statechange",()=>{
+      if(worker.state==="installed"&&activateWaiting())return;
+     });
+     return;
+    }
+   }
+   updateButton.textContent="جارٍ إعادة تحميل التطبيق…";
+   window.location.reload();
+  }catch(error){
+   updateButton.disabled=false;
+   updateButton.textContent="إعادة المحاولة";
+   console.warn("تعذر تطبيق التحديث",error);
+  }
+ });
+})();
