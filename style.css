@@ -1882,3 +1882,5 @@ body[data-theme="wave"].chat-page-mode main,body[data-theme="wave"] #app.chat-pa
 /* 2.1.8 — تكبير صورة الليالي النحاسية داخل بطاقة الثيمات */
 .theme-grid button[data-theme-choice="copper"] img{height:132px;min-height:132px;object-fit:cover;object-position:center 48%;border-radius:10px}
 @media(max-width:560px){.theme-grid button[data-theme-choice="copper"] img{height:150px;min-height:150px}}
+
+.admin-points-mark{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin:0 0 10px;padding:6px 12px;border-radius:999px;background:rgba(197,155,75,.14);border:1px solid rgba(197,155,75,.38);color:var(--text);font-size:.82rem}.admin-points-mark strong{font-variant-numeric:tabular-nums;color:var(--accent,#b88a3b)}
