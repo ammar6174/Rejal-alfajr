@@ -22,6 +22,14 @@ CREATE TABLE IF NOT EXISTS fajr_challenges(
  start_date TEXT NOT NULL,
  created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS fajr_challenge_plans(
+ user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+ plan_name TEXT NOT NULL,
+ days_count INTEGER NOT NULL,
+ min_kind TEXT NOT NULL,
+ start_date TEXT NOT NULL,
+ created_at TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS fajr_groups(
  id TEXT PRIMARY KEY,
  name TEXT NOT NULL,
