@@ -265,6 +265,13 @@ $("joinGroup").onclick=async()=>{const code=$("joinGroupCode").value.trim();try{
 let activeChatPeer=null,chatPoll=null,activeGroupChatId=null,groupChatPoll=null,directChatRequest=0,groupChatRequest=0;
 
 $("openChallengePanel").onclick=()=>{$("challengePanel").classList.remove("hidden");$("challengePanel").scrollIntoView({behavior:"smooth",block:"start"})};
+function jumpToAppSection(id){const el=$(id);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.add("dashboard-section-focus");setTimeout(()=>el.classList.remove("dashboard-section-focus"),900)}
+$("openChatsDashboard").onclick=async()=>{showChatPage();await Promise.all([loadContactCode(),loadAdminInbox()])};
+$("openGroupsDashboard").onclick=async()=>{showChatPage();await Promise.all([loadContactCode(),loadAdminInbox()]);const groupFilter=document.querySelector('[data-chat-filter="groups"]');if(groupFilter)groupFilter.click();$("chatGroupActions")?.scrollIntoView({behavior:"smooth",block:"start"})};
+$("openPrayerDashboard").onclick=()=>{jumpToAppSection("prayerRecordSection");$("prayerChoices").classList.remove("hidden")};
+$("openStatsDashboard").onclick=()=>jumpToAppSection("statsPanel");
+$("openThemesDashboard").onclick=()=>jumpToAppSection("themePanel");
+$("openChallengeDashboard").onclick=()=>$("openChallengePanel").click();
 $("closeChallengePanel").onclick=()=>$("challengePanel").classList.add("hidden");
 
 async function loadContactCode(){if(!user||!$("myContactCode"))return;try{const d=await api("/contact-code");$("myContactCode").textContent=d.code;window.myFajrContactCode=d.code}catch(e){$("myContactCode").textContent="غير متاح الآن"}}
@@ -272,7 +279,7 @@ function showChatPage(){if(chatPoll)clearInterval(chatPoll);if(groupChatPoll)cle
 function hideChatPage(){ $("chatCenter").classList.remove("chat-direct-open","chat-group-open","chat-fullscreen");$("app").classList.remove("chat-page-open");document.body.classList.remove("chat-page-mode");document.body.style.overflow="";$("chatCenter").classList.add("hidden");if(chatPoll)clearInterval(chatPoll);if(groupChatPoll)clearInterval(groupChatPoll);activeChatPeer=null;activeGroupChatId=null;directChatRequest++;groupChatRequest++;window.scrollTo({top:0,behavior:"smooth"}); }
 async function loadAdminInbox(){const box=$("adminInboxList");if(!box||!user)return;try{const d=await api("/admin-messages"),messages=d.messages||[];box.innerHTML=messages.map(m=>`<article class="admin-inbox-message ${m.read_at?"read":""}"><p>${escapeHtml(m.message)}</p><time>${new Date(m.created_at).toLocaleString("ar-EG")}</time>${m.read_at?"":"<button type=\"button\" data-read-admin-message=\""+escapeHtml(m.id)+"\">تمت القراءة</button>"}</article>`).join("")||"<p class=\"muted\">لا توجد رسائل من الإدارة.</p>";box.querySelectorAll("[data-read-admin-message]").forEach(b=>b.onclick=async()=>{try{await api("/admin-messages",{method:"POST",body:JSON.stringify({id:b.dataset.readAdminMessage})});await loadAdminInbox()}catch(e){box.dataset.error=e.message}})}catch(e){box.textContent="تعذر تحميل رسائل الإدارة: "+e.message}}
 $("openChatCenter").onclick=async()=>{showChatPage();await Promise.all([loadContactCode(),loadAdminInbox()])};
-$("openGroupsPanel").onclick=async()=>{showChatPage();await Promise.all([loadContactCode(),loadAdminInbox()])};
+$("openGroupsPanel").onclick=async()=>{showChatPage();await Promise.all([loadContactCode(),loadAdminInbox()]);const groupFilter=document.querySelector('[data-chat-filter="groups"]');if(groupFilter)groupFilter.click()};
 $("openCreateGroup").onclick=async()=>{$("createGroupPanel").classList.remove("hidden");$("chatContactsPanel").classList.add("hidden");try{await loadContacts()}catch(e){$("chatGroupsMsg").textContent=e.message}};
 $("cancelCreateGroup").onclick=()=>$("createGroupPanel").classList.add("hidden");
 $("openAddPeople").onclick=async()=>{$("chatContactsPanel").classList.remove("hidden");$("createGroupPanel").classList.add("hidden");$("contactName").focus();};
