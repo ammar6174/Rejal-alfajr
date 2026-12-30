@@ -1832,3 +1832,24 @@ body[data-theme="wave"] .chat-unified-copy b{color:#fff1d0!important}
 body[data-theme="wave"] .chat-unified-copy small,body[data-theme="wave"] .chat-unified-meta time{color:#d2dfef!important}
 body[data-theme="wave"] .chat-unified-meta>small{background:rgba(255,255,255,.12)!important;color:#e5edf8!important}
 body[data-theme="wave"] .chat-pin-toggle{background:rgba(224,190,122,.13)!important;color:#f3d596!important;border-color:rgba(238,205,145,.35)!important}
+
+
+/* 2.1.4 — شاشة محادثة هادئة بلا أدوات خلفية أو ظهور لخلفية الصفحة */
+body.chat-page-mode main{background:var(--soft)!important;background-image:none!important}
+#app.chat-page-open,#app.chat-page-open>.chat-center{background:var(--soft)!important;background-image:none!important}
+#app.chat-page-open>.chat-center{display:flex!important;flex-direction:column!important;gap:12px!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:clamp(12px,3vw,22px)!important}
+#app.chat-page-open .chat-background-picker,#app.chat-page-open .group-chat-background-picker{display:none!important}
+#app.chat-page-open #activeChat,#app.chat-page-open #chatGroupDetails{display:flex!important;flex-direction:column!important;gap:12px!important;min-height:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#app.chat-page-open #activeChat>.sectionhead,#app.chat-page-open #chatGroupDetails>.sectionhead{position:sticky!important;top:0!important;z-index:8!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0!important;padding:13px 15px!important;border:1px solid var(--line)!important;border-radius:19px!important;background:var(--surface)!important;color:var(--green)!important;box-shadow:0 5px 18px rgba(0,0,0,.06)!important}
+#app.chat-page-open #activeChatName{font-size:clamp(19px,5vw,25px)!important;font-weight:900!important}
+#app.chat-page-open .chat-messages{flex:1 1 auto!important;height:auto!important;min-height:240px!important;max-height:none!important;overflow-y:auto!important;padding:15px!important;border:1px solid var(--line)!important;border-radius:22px!important;background:var(--surface)!important;overscroll-behavior:contain!important}
+#app.chat-page-open .chat-send-status{margin:0!important;min-height:0!important}
+#app.chat-page-open .chat-send-form{position:sticky!important;bottom:0!important;z-index:7!important;display:flex!important;align-items:center!important;gap:9px!important;margin:0!important;padding:10px!important;border:1px solid var(--line)!important;border-radius:22px!important;background:var(--surface)!important;box-shadow:0 -5px 22px rgba(0,0,0,.06)!important}
+#app.chat-page-open .chat-send-form input{min-width:0!important;min-height:49px!important;margin:0!important;padding:12px 16px!important;border:1px solid var(--line)!important;border-radius:16px!important;background:var(--soft)!important;color:var(--ink)!important;font:inherit!important}
+#app.chat-page-open .chat-send-form button{min-width:52px!important;min-height:49px!important;border-radius:16px!important;font-size:22px!important}
+#app.chat-page-open .chat-empty{display:grid!important;place-items:center!important;gap:10px!important;min-height:180px!important;margin:0!important;padding:24px 18px!important;border:1px dashed var(--line)!important;border-radius:22px!important;background:var(--surface)!important;color:var(--muted)!important;text-align:center!important}
+#app.chat-page-open .chat-empty:before{content:"✦";display:grid;place-items:center;width:52px;height:52px;border-radius:17px;background:var(--soft)!important;color:var(--accent)!important;font-size:26px;font-weight:900}
+#app.chat-page-open .chat-empty p{margin:0!important;max-width:34em;line-height:1.9!important}
+#app.chat-page-open .chat-quick-cards{margin:0!important}
+@media(max-width:600px){#app.chat-page-open>.chat-center{padding:10px!important;gap:10px!important}#app.chat-page-open #activeChat>.sectionhead,#app.chat-page-open #chatGroupDetails>.sectionhead{padding:11px 13px!important;border-radius:17px!important}#app.chat-page-open .chat-messages{min-height:0!important;flex:1 1 34dvh!important;padding:11px!important;border-radius:18px!important}#app.chat-page-open .chat-send-form{padding:8px!important;border-radius:19px!important}#app.chat-page-open .chat-send-form input{min-height:47px!important;font-size:14px!important}#app.chat-page-open .chat-send-form button{min-width:48px!important;min-height:47px!important}}
+body[data-theme="wave"].chat-page-mode main,body[data-theme="wave"] #app.chat-page-open,body[data-theme="wave"] #app.chat-page-open>.chat-center{background:#06182d!important}
