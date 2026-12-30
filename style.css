@@ -1228,3 +1228,113 @@ body[data-theme="wave"] #chatCenter.chat-fullscreen .chat-bubble.theirs{backgrou
 @media(max-width:700px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dashboard-tile{min-height:108px;padding:12px}.dashboard-tile b{font-size:13px}body:not(.chat-page-mode) main{padding-inline:10px}#app>.welcome{padding:16px;border-radius:20px}.dashboard-heading{margin-bottom:12px}}
 @media(min-width:900px){body:not(.chat-page-mode) main{max-width:1060px}#app>.welcome{display:grid;grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.dashboard-tile,.dashboard-section-focus{animation:none!important;transition:none!important}}
+
+
+/* 1.3.4 — حواف موحدة وحركة لونية طيفية هادئة */
+:root{
+  --spectrum-violet:#8b5cf6;
+  --spectrum-blue:#3b82f6;
+  --spectrum-red:#ef5b67;
+  --spectrum-green:#36b878;
+  --spectrum-gold:#e2b85e;
+  --spectrum-flow:linear-gradient(115deg,
+    var(--spectrum-violet) 0%,
+    var(--spectrum-blue) 24%,
+    var(--spectrum-red) 48%,
+    var(--spectrum-green) 72%,
+    var(--spectrum-gold) 88%,
+    var(--spectrum-violet) 100%);
+}
+button,.button,[role="button"]{
+  border-radius:14px!important;
+  transition:
+    color .65s ease,
+    background-color .85s ease,
+    background-image 1.1s ease,
+    border-color .85s ease,
+    box-shadow .85s ease,
+    transform .35s cubic-bezier(.2,.75,.25,1),
+    filter .85s ease!important;
+}
+button:focus-visible,.button:focus-visible,[role="button"]:focus-visible{
+  outline:2px solid color-mix(in srgb,var(--accent) 78%,var(--spectrum-blue))!important;
+  outline-offset:3px;
+}
+/* طبقة ألوان محيطية تتحرك ببطء خلف الواجهة دون إزعاج القراءة */
+body:not([data-theme="wave"])::after,
+body[data-theme="wave"]::after{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:-28%;
+  pointer-events:none;
+  opacity:.20;
+  background:
+    radial-gradient(ellipse at 18% 28%,rgba(139,92,246,.26),transparent 34%),
+    radial-gradient(ellipse at 78% 22%,rgba(59,130,246,.23),transparent 32%),
+    radial-gradient(ellipse at 74% 78%,rgba(239,91,103,.18),transparent 34%),
+    radial-gradient(ellipse at 25% 76%,rgba(54,184,120,.2),transparent 32%),
+    radial-gradient(ellipse at 52% 48%,rgba(226,184,94,.16),transparent 35%);
+  background-size:150% 150%;
+  animation:spectrumAtmosphere 34s ease-in-out infinite alternate;
+}
+@keyframes spectrumAtmosphere{
+  0%{transform:translate3d(-2.5%,-1.5%,0) scale(.98);filter:hue-rotate(-12deg)}
+  35%{transform:translate3d(2%,1%,0) scale(1.025);filter:hue-rotate(18deg)}
+  70%{transform:translate3d(-1%,2.5%,0) scale(1.04);filter:hue-rotate(42deg)}
+  100%{transform:translate3d(2.5%,-1%,0) scale(1);filter:hue-rotate(68deg)}
+}
+/* أزرار الإجراءات الرئيسية تتنقل بين البنفسجي والأزرق والأحمر والأخضر والذهبي */
+.primary,.gold,.dashboard-emblem,.chat-send-button,
+#chatCenter.chat-fullscreen .chat-group-actions button,
+#chatCenter.chat-fullscreen .chat-send-form .chat-send-button{
+  background-image:var(--spectrum-flow)!important;
+  background-size:320% 320%!important;
+  animation:spectrumButtonFlow 24s ease-in-out infinite!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+  box-shadow:0 7px 22px rgba(70,75,140,.13),inset 0 1px rgba(255,255,255,.22);
+}
+.primary,.gold,.chat-send-button,
+#chatCenter.chat-fullscreen .chat-group-actions button,
+#chatCenter.chat-fullscreen .chat-send-form .chat-send-button{color:#fff!important}
+@keyframes spectrumButtonFlow{
+  0%,100%{background-position:0% 50%;filter:saturate(.94)}
+  50%{background-position:100% 50%;filter:saturate(1.12)}
+}
+/* حواف البطاقات والأزرار الثانوية تلتقط ألوان الطيف بهدوء */
+.dashboard-tile,.choice,.theme-grid button,.chat-filter-row button,
+.chat-contact-row button,.group-card button,.chat-back-button,
+.ghost,.textbtn,.alarm button,.tab,.rank-tabs button{
+  border-radius:14px!important;
+  transition:border-color .9s ease,background-color .9s ease,
+    box-shadow .9s ease,color .9s ease,transform .35s ease!important;
+}
+.dashboard-tile:hover,.choice:hover,.theme-grid button:hover{
+  border-color:color-mix(in srgb,var(--spectrum-violet) 35%,var(--spectrum-green))!important;
+  box-shadow:0 10px 28px rgba(93,95,180,.12);
+}
+#app,.app-dashboard,.panel,.chat-conversations-section,
+#chatCenter.chat-fullscreen{
+  transition:background-color 1.2s ease,border-color 1.2s ease,
+    box-shadow 1.2s ease,color 1.2s ease;
+}
+/* دخول سينمائي خفيف ومتدرج للوحة التطبيق */
+@keyframes calmCinematicArrival{
+  from{opacity:0;transform:translateY(12px);filter:blur(3px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+#app>.welcome,.app-dashboard{
+  animation:calmCinematicArrival 1.05s cubic-bezier(.2,.7,.2,1) both;
+}
+.app-dashboard{animation-delay:.12s}
+@media(prefers-reduced-motion:reduce){
+  body::after,.primary,.gold,.dashboard-emblem,.chat-send-button,
+  #chatCenter.chat-fullscreen .chat-group-actions button,
+  #chatCenter.chat-fullscreen .chat-send-form .chat-send-button,
+  #app>.welcome,.app-dashboard{
+    animation:none!important;
+  }
+  button,.button,[role="button"],.panel,#app,.app-dashboard{
+    transition:none!important;
+  }
+}
