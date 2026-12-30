@@ -1708,3 +1708,68 @@ body[data-theme="wave"]::after{
     radial-gradient(ellipse at 32% 20%,rgba(40,115,255,.86) 0%,transparent 32%),
     radial-gradient(ellipse at 50% 50%,rgba(190,65,255,.78) 0%,transparent 34%)!important;
 }
+
+
+/* 2.1.0 — فصل خانات مساجد تحدي الأربعين ومنع تداخل الأيقونات */
+.challenge-days{
+  display:grid!important;
+  grid-template-columns:repeat(10,minmax(0,1fr))!important;
+  column-gap:clamp(5px,1.2vw,10px)!important;
+  row-gap:10px!important;
+  align-items:stretch!important;
+  justify-items:stretch!important;
+  width:100%!important;
+}
+.challenge-day{
+  box-sizing:border-box!important;
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  min-width:0!important;
+  width:100%!important;
+  min-height:58px!important;
+  padding:5px 2px!important;
+  display:grid!important;
+  grid-template-rows:19px 12px 10px!important;
+  align-content:center!important;
+  justify-items:center!important;
+  gap:3px!important;
+}
+.challenge-day .mosque-mark{
+  box-sizing:border-box!important;
+  display:grid!important;
+  place-items:center!important;
+  width:18px!important;
+  height:19px!important;
+  min-width:18px!important;
+  min-height:19px!important;
+  margin:0!important;
+  flex:none!important;
+}
+.challenge-day .mosque-mark svg{
+  display:block!important;
+  width:17px!important;
+  height:17px!important;
+  max-width:17px!important;
+  max-height:17px!important;
+}
+.challenge-day b{
+  display:block!important;
+  position:relative!important;
+  line-height:12px!important;
+  font-size:10px!important;
+}
+.challenge-day small{
+  display:block!important;
+  width:100%!important;
+  line-height:10px!important;
+  font-size:7px!important;
+  text-align:center!important;
+}
+@media(max-width:420px){
+  .challenge-days{column-gap:4px!important;row-gap:7px!important}
+  .challenge-day{min-height:52px!important;padding:4px 1px!important;grid-template-rows:17px 11px 9px!important;gap:2px!important}
+  .challenge-day .mosque-mark,.challenge-day .mosque-mark svg{width:15px!important;height:15px!important;min-width:15px!important;min-height:15px!important}
+  .challenge-day b{font-size:9px!important;line-height:11px!important}
+  .challenge-day small{font-size:6px!important;line-height:9px!important}
+}
