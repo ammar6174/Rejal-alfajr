@@ -267,7 +267,7 @@ let activeChatPeer=null,chatPoll=null,activeGroupChatId=null,groupChatPoll=null,
 $("openChallengePanel").onclick=()=>{$("challengePanel").classList.remove("hidden");$("challengePanel").scrollIntoView({behavior:"smooth",block:"start"})};
 function jumpToAppSection(id){const el=$(id);if(!el)return;el.scrollIntoView({behavior:"smooth",block:"start"});el.classList.add("dashboard-section-focus");setTimeout(()=>el.classList.remove("dashboard-section-focus"),900)}
 $("openChatsDashboard").onclick=async()=>{showChatPage();await Promise.all([loadContactCode(),loadAdminInbox()])};
-$("openGroupsDashboard").onclick=async()=>{showChatPage();await Promise.all([loadContactCode(),loadAdminInbox()]);const groupFilter=document.querySelector('[data-chat-filter="groups"]');if(groupFilter)groupFilter.click();$("chatGroupActions")?.scrollIntoView({behavior:"smooth",block:"start"})};
+$("openGroupsDashboard").onclick=async()=>{showChatPage();await Promise.all([loadContactCode(),loadAdminInbox()]);const groupFilter=document.querySelector('[data-chat-filter="groups"]');if(groupFilter)groupFilter.click();document.querySelector(".chat-group-actions")?.scrollIntoView({behavior:"smooth",block:"start"})};
 $("openPrayerDashboard").onclick=()=>{jumpToAppSection("prayerRecordSection");$("prayerChoices").classList.remove("hidden")};
 $("openStatsDashboard").onclick=()=>jumpToAppSection("statsPanel");
 $("openThemesDashboard").onclick=()=>jumpToAppSection("themePanel");
