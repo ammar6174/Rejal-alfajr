@@ -129,8 +129,9 @@ if(p==="/api/challenge"&&(req.method==="GET"||req.method==="POST")){
   const presets={alone:{name:"منفرد فأعلى",days:40,min:"alone"},group:{name:"جماعة فأعلى",days:40,min:"group"},mosque:{name:"رجل من رجال الفجر",days:40,min:"mosque"}};
   const selected=presets[key]||(b.custom?{name:String(b.planName||"خطة خاصة").slice(0,35),days:Math.max(1,Math.min(120,Number(b.daysCount)||40)),min:["alone","group","mosque"].includes(b.minKind)?b.minKind:"mosque"}:null);
   if(selected){
-   const old=await env.DB.prepare("SELECT start_date FROM fajr_challenge_plans WHERE user_id=?").bind(me.id).first();
-   const startDate=today;
+   const old=await env.DB.prepare("SELECT plan_name,days_count,min_kind,start_date FROM fajr_challenge_plans WHERE user_id=?").bind(me.id).first();
+   const samePlan=!!old&&old.plan_name===selected.name&&Number(old.days_count)===Number(selected.days)&&old.min_kind===selected.min;
+   const startDate=samePlan?old.start_date:today;
    await env.DB.prepare("INSERT INTO fajr_challenge_plans(user_id,plan_name,days_count,min_kind,start_date,created_at) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET plan_name=excluded.plan_name,days_count=excluded.days_count,min_kind=excluded.min_kind,start_date=excluded.start_date,created_at=excluded.created_at").bind(me.id,selected.name,selected.days,selected.min,startDate,new Date().toISOString()).run();
   }else if(b.restart){await env.DB.prepare("UPDATE fajr_challenge_plans SET start_date=?,created_at=? WHERE user_id=?").bind(today,new Date().toISOString(),me.id).run();}
  }
