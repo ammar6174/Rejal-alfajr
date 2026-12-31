@@ -2072,3 +2072,23 @@ body[data-theme="blue"] #chatCenter button:not(.primary):not(.gold):not(.group-c
 body[data-theme="copper"] #chatCenter button:not(.primary):not(.gold):not(.group-create-button):not(.chat-send-button){
   color:var(--ink)!important;
 }
+
+/* Keep chat filter labels readable in light themes, including the selected tab. */
+body[data-theme="ivory"] #chatInboxScreen .chat-filter-row button,
+body[data-theme="purple"] #chatInboxScreen .chat-filter-row button,
+body[data-theme="green"] #chatInboxScreen .chat-filter-row button,
+body[data-theme="blue"] #chatInboxScreen .chat-filter-row button,
+body[data-theme="copper"] #chatInboxScreen .chat-filter-row button{
+  color:var(--ink)!important;
+}
+body[data-theme="ivory"] #chatInboxScreen .chat-filter-row button.active,
+body[data-theme="purple"] #chatInboxScreen .chat-filter-row button.active,
+body[data-theme="green"] #chatInboxScreen .chat-filter-row button.active,
+body[data-theme="blue"] #chatInboxScreen .chat-filter-row button.active,
+body[data-theme="copper"] #chatInboxScreen .chat-filter-row button.active{
+  background:color-mix(in srgb,var(--green) 16%,var(--surface))!important;
+  border-color:var(--green)!important;
+  color:var(--ink)!important;
+  box-shadow:0 3px 10px color-mix(in srgb,var(--green) 12%,transparent)!important;
+}
+
