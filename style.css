@@ -1968,3 +1968,25 @@ body[data-theme="wave"] .admin-emblem .admin-right{fill:url(#adminWaveGradient);
 body[data-theme="wave"] .admin-emblem .admin-right{animation-delay:-2.5s}
 @keyframes admin-wave-hue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
 @media(max-width:420px){.admin-emblem-wrap{width:27px;height:27px;flex-basis:27px}.admin-entry{gap:5px!important}}
+
+
+/* محادثات الآدمن — لوحة مستقلة ومراسلة مباشرة */
+.admin-chat-module,.member-admin-chat{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--soft)}
+.admin-chat-layout{display:grid;grid-template-columns:minmax(170px,.72fr) minmax(0,1.5fr);gap:12px}
+.admin-chat-threads{display:grid;align-content:start;gap:7px;max-height:390px;overflow:auto}
+.admin-chat-thread{position:relative;display:grid;gap:5px;text-align:right;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.admin-chat-thread.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.admin-chat-thread small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.72}
+.admin-chat-thread em{position:absolute;left:9px;top:9px;min-width:20px;padding:2px 6px;border-radius:20px;background:var(--accent);color:white;font-size:11px;font-style:normal;text-align:center}
+.admin-chat-conversation{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:10px}
+.admin-chat-head{font-weight:800;padding:6px 4px 10px;border-bottom:1px solid var(--line)}
+.admin-chat-messages,.member-admin-chat-messages{display:flex;flex-direction:column;gap:8px;min-height:180px;max-height:330px;overflow:auto;padding:12px 4px}
+.admin-chat-bubble,.member-admin-bubble{max-width:88%;padding:9px 12px;border-radius:14px;background:var(--soft);overflow-wrap:anywhere}
+.admin-chat-bubble.mine,.member-admin-bubble.mine{align-self:flex-start;background:color-mix(in srgb,var(--accent) 18%,var(--surface))}
+.admin-chat-bubble.theirs,.member-admin-bubble.theirs{align-self:flex-end}
+.admin-chat-bubble p,.member-admin-bubble p{margin:0;white-space:pre-wrap}
+.admin-chat-bubble time,.member-admin-bubble time{display:block;margin-top:5px;font-size:10px;opacity:.65}
+.admin-chat-compose,.member-admin-chat-compose{display:flex;align-items:end;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.admin-chat-compose textarea,.member-admin-chat-compose textarea{flex:1;min-width:0;resize:vertical;min-height:42px;max-height:120px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit}
+.admin-chat-compose button,.member-admin-chat-compose button{flex:0 0 auto}
+@media(max-width:600px){.admin-chat-layout{grid-template-columns:1fr}.admin-chat-threads{grid-template-columns:1fr;max-height:190px}.admin-chat-messages,.member-admin-chat-messages{min-height:150px}.admin-chat-module,.member-admin-chat{padding:10px}}
