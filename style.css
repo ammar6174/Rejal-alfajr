@@ -1946,3 +1946,25 @@ body[data-theme="ivory"] #app>.welcome .prayerbox .count{color:#f0d58d!important
 .history-mini-column .column-fill{display:block;width:100%;min-height:0;border-radius:5px 5px 2px 2px;}
 .history-day-group>span{font-size:10px;color:var(--green);white-space:nowrap;font-weight:700;}
 @media(max-width:420px){.history-day-group{flex-basis:48px;min-width:48px}.history-day-columns{height:115px;gap:2px}}
+
+
+/* شعار الآدمن — نفس مسارات الدرع المعتمدة، بألوان الثيم النشط */
+.admin-entry{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important}
+.admin-emblem-wrap{display:inline-grid;place-items:center;width:31px;height:31px;flex:0 0 31px}
+.admin-emblem{display:block;width:100%;height:100%;overflow:visible}
+.admin-emblem .admin-outer{fill:var(--admin-outer,#183254)}
+.admin-emblem .admin-left{fill:var(--admin-left,#325075)}
+.admin-emblem .admin-right{fill:var(--admin-right,#1d375a)}
+.admin-emblem .admin-user-color{fill:var(--admin-user,#102542)}
+body[data-theme="ivory"]{--admin-outer:#183254;--admin-left:#325075;--admin-right:#1d375a;--admin-user:#102542}
+body[data-theme="green"]{--admin-outer:#174d35;--admin-left:#43835d;--admin-right:#1c573b;--admin-user:#103b29}
+body[data-theme="blue"]{--admin-outer:#16436d;--admin-left:#4384b8;--admin-right:#1b527f;--admin-user:#102f50}
+body[data-theme="copper"]{--admin-outer:#60351f;--admin-left:#b8794e;--admin-right:#75452b;--admin-user:#432615}
+body[data-theme="purple"]{--admin-outer:#392052;--admin-left:#8056a9;--admin-right:#50306e;--admin-user:#29153e}
+body[data-theme="glass"]{--admin-outer:#315b70;--admin-left:#79a9b8;--admin-right:#426f83;--admin-user:#24485d}
+body[data-theme="wave"]{--admin-outer:#173c75;--admin-user:#102945}
+body[data-theme="wave"] .admin-emblem .admin-left,
+body[data-theme="wave"] .admin-emblem .admin-right{fill:url(#adminWaveGradient);animation:admin-wave-hue 5s linear infinite}
+body[data-theme="wave"] .admin-emblem .admin-right{animation-delay:-2.5s}
+@keyframes admin-wave-hue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+@media(max-width:420px){.admin-emblem-wrap{width:27px;height:27px;flex-basis:27px}.admin-entry{gap:5px!important}}
