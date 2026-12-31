@@ -1,3 +1,4 @@
+import { ADMIN_ASSISTANT_INSTRUCTIONS } from "./admin-assistant.js";
 const cors={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Content-Type,Authorization,X-Admin-Password","Access-Control-Allow-Methods":"GET,POST,OPTIONS"};
 const json=(x,s=200)=>new Response(JSON.stringify(x),{status:s,headers:{...cors,"Content-Type":"application/json; charset=utf-8"}});
 const pts={mosque:10,group:5,alone:2,qada:-1};
@@ -24,6 +25,26 @@ const uid=()=>crypto.randomUUID();
 async function hash(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function passHash(pass,salt){const enc=new TextEncoder();const key=await crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:100000,hash:"SHA-256"},key,256);return [...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 async function body(r){return await r.json()}
+async function generateAdminAssistantReply(env,history){
+ if(!env.OPENAI_API_KEY)return null;
+ try{
+  const response=await fetch("https://api.openai.com/v1/responses",{
+   method:"POST",
+   headers:{"Authorization":"Bearer "+env.OPENAI_API_KEY,"Content-Type":"application/json"},
+   body:JSON.stringify({
+    model:env.OPENAI_MODEL||"gpt-6.3-astra",
+    instructions:ADMIN_ASSISTANT_INSTRUCTIONS,
+    input:history.map(m=>({role:m.sender==="user"?"user":"assistant",content:String(m.message||"")})),
+    max_output_tokens:350,
+    store:false
+   })
+  });
+  if(!response.ok){console.error("Admin assistant API error",response.status,await response.text());return null}
+  const data=await response.json();
+  const answer=(data.output||[]).flatMap(item=>Array.isArray(item.content)?item.content:[]).filter(part=>part.type==="output_text").map(part=>part.text||"").join("\n").trim();
+  return answer.slice(0,2200)||null;
+ }catch(error){console.error("Admin assistant request failed",error);return null}
+}
 function safeEqual(a,b){a=String(a||"");b=String(b||"");let diff=a.length^b.length;const n=Math.max(a.length,b.length);for(let i=0;i<n;i++)diff|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);return diff===0}
 function isAdmin(req,env){let supplied=req.headers.get("X-Admin-Password")||"";try{supplied=decodeURIComponent(supplied)}catch{return false}return !!env.ADMIN_PASSWORD&&safeEqual(supplied,env.ADMIN_PASSWORD)}
 async function auth(req,env){const t=(req.headers.get("Authorization")||"").replace(/^Bearer /,"");if(!t)return null;const h=await hash(t);return await env.DB.prepare("SELECT u.id,u.name,u.batch,u.photo,u.account_type,u.hide_name,p.community,p.school,p.stage,p.role,p.gender,p.age FROM sessions s JOIN users u ON u.id=s.user_id LEFT JOIN user_profiles p ON p.user_id=u.id WHERE s.token_hash=? AND s.expires_at>?").bind(h,Date.now()).first()||null}
@@ -100,6 +121,11 @@ if(p==="/api/admin-chat"&&(req.method==="GET"||req.method==="POST")){
   const b=await body(req),message=String(b.message||"").trim();
   if(!message||message.length>3000)return json({error:"اكتب رسالة لا تتجاوز 3000 حرف."},400);
   await env.DB.prepare("INSERT INTO fajr_admin_chat_messages(id,user_id,sender,message,created_at) VALUES(?,?,'user',?,?)").bind(uid(),me.id,message,new Date().toISOString()).run();
+  if(env.OPENAI_API_KEY){
+   const history=await env.DB.prepare("SELECT sender,message FROM fajr_admin_chat_messages WHERE user_id=? ORDER BY created_at DESC LIMIT 12").bind(me.id).all();
+   const answer=await generateAdminAssistantReply(env,(history.results||[]).reverse());
+   if(answer)await env.DB.prepare("INSERT INTO fajr_admin_chat_messages(id,user_id,sender,message,created_at) VALUES(?,?,'admin',?,?)").bind(uid(),me.id,"مساعد رجال الفجر:\\n"+answer,new Date().toISOString()).run();
+  }
  }else{
   await env.DB.prepare("UPDATE fajr_admin_chat_messages SET read_at=COALESCE(read_at,?) WHERE user_id=? AND sender='admin'").bind(new Date().toISOString(),me.id).run();
  }
