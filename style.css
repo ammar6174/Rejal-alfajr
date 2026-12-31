@@ -1990,3 +1990,9 @@ body[data-theme="wave"] .admin-emblem .admin-right{animation-delay:-2.5s}
 .admin-chat-compose textarea,.member-admin-chat-compose textarea{flex:1;min-width:0;resize:vertical;min-height:42px;max-height:120px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit}
 .admin-chat-compose button,.member-admin-chat-compose button{flex:0 0 auto}
 @media(max-width:600px){.admin-chat-layout{grid-template-columns:1fr}.admin-chat-threads{grid-template-columns:1fr;max-height:190px}.admin-chat-messages,.member-admin-chat-messages{min-height:150px}.admin-chat-module,.member-admin-chat{padding:10px}}
+
+/* زر الآدمن: الدرع فقط دون تسمية نصية */
+.admin-entry{width:42px!important;height:42px!important;min-width:42px!important;padding:5px!important;gap:0!important;border-radius:13px!important}
+.admin-emblem-wrap{width:32px;height:32px;flex:0 0 32px}
+.admin-chat-open{margin:12px 0 16px}
+#adminChatsPanel{margin-top:12px}
