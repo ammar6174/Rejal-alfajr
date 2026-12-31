@@ -2028,3 +2028,47 @@ body[data-theme="ivory"] .panel:not(.welcome) .muted,body[data-theme="purple"] .
 body[data-theme="ivory"] .panel:not(.welcome) h1,body[data-theme="ivory"] .panel:not(.welcome) h2,body[data-theme="ivory"] .panel:not(.welcome) h3,body[data-theme="purple"] .panel:not(.welcome) h1,body[data-theme="purple"] .panel:not(.welcome) h2,body[data-theme="purple"] .panel:not(.welcome) h3,body[data-theme="green"] .panel:not(.welcome) h1,body[data-theme="green"] .panel:not(.welcome) h2,body[data-theme="green"] .panel:not(.welcome) h3,body[data-theme="blue"] .panel:not(.welcome) h1,body[data-theme="blue"] .panel:not(.welcome) h2,body[data-theme="blue"] .panel:not(.welcome) h3,body[data-theme="copper"] .panel:not(.welcome) h1,body[data-theme="copper"] .panel:not(.welcome) h2,body[data-theme="copper"] .panel:not(.welcome) h3{color:var(--green)}
 body[data-theme="ivory"] .panel:not(.welcome) p,body[data-theme="purple"] .panel:not(.welcome) p,body[data-theme="green"] .panel:not(.welcome) p,body[data-theme="blue"] .panel:not(.welcome) p,body[data-theme="copper"] .panel:not(.welcome) p{color:var(--ink)}
 @media(max-width:600px){#memberAdminChatScreen{gap:11px!important;padding-inline:10px!important}#memberAdminChatScreen .member-admin-chat-intro{padding:12px 13px!important}#memberAdminChatScreen .member-admin-chat-messages{border-radius:16px!important}#memberAdminChatScreen .member-admin-chat-compose{border-radius:17px!important}}
+
+
+/* وضوح النصوص في واجهات المحادثات للثيمات الفاتحة */
+body[data-theme="ivory"] #chatCenter,
+body[data-theme="purple"] #chatCenter,
+body[data-theme="green"] #chatCenter,
+body[data-theme="blue"] #chatCenter,
+body[data-theme="copper"] #chatCenter{
+  color:var(--ink)!important;
+}
+body[data-theme="ivory"] #chatCenter p,
+body[data-theme="ivory"] #chatCenter small,
+body[data-theme="ivory"] #chatCenter label,
+body[data-theme="ivory"] #chatCenter .muted,
+body[data-theme="ivory"] #chatCenter summary,
+body[data-theme="purple"] #chatCenter p,
+body[data-theme="purple"] #chatCenter small,
+body[data-theme="purple"] #chatCenter label,
+body[data-theme="purple"] #chatCenter .muted,
+body[data-theme="purple"] #chatCenter summary,
+body[data-theme="green"] #chatCenter p,
+body[data-theme="green"] #chatCenter small,
+body[data-theme="green"] #chatCenter label,
+body[data-theme="green"] #chatCenter .muted,
+body[data-theme="green"] #chatCenter summary,
+body[data-theme="blue"] #chatCenter p,
+body[data-theme="blue"] #chatCenter small,
+body[data-theme="blue"] #chatCenter label,
+body[data-theme="blue"] #chatCenter .muted,
+body[data-theme="blue"] #chatCenter summary,
+body[data-theme="copper"] #chatCenter p,
+body[data-theme="copper"] #chatCenter small,
+body[data-theme="copper"] #chatCenter label,
+body[data-theme="copper"] #chatCenter .muted,
+body[data-theme="copper"] #chatCenter summary{
+  color:var(--ink)!important;
+}
+body[data-theme="ivory"] #chatCenter button:not(.primary):not(.gold):not(.group-create-button):not(.chat-send-button),
+body[data-theme="purple"] #chatCenter button:not(.primary):not(.gold):not(.group-create-button):not(.chat-send-button),
+body[data-theme="green"] #chatCenter button:not(.primary):not(.gold):not(.group-create-button):not(.chat-send-button),
+body[data-theme="blue"] #chatCenter button:not(.primary):not(.gold):not(.group-create-button):not(.chat-send-button),
+body[data-theme="copper"] #chatCenter button:not(.primary):not(.gold):not(.group-create-button):not(.chat-send-button){
+  color:var(--ink)!important;
+}
