@@ -77,7 +77,7 @@ if(p==="/api/admin/themes/bulk"&&req.method==="POST"){if(!isAdmin(req,env))retur
 if(p==="/api/admin/chat/threads"&&req.method==="POST"){
  if(!isAdmin(req,env))return json({error:"كلمة مرور الآدمن غير صحيحة."},403);
  await env.DB.prepare("CREATE TABLE IF NOT EXISTS fajr_admin_chat_messages(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,sender TEXT NOT NULL CHECK(sender IN ('admin','user')),message TEXT NOT NULL,created_at TEXT NOT NULL,read_at TEXT)").run();
- const rows=await env.DB.prepare("SELECT u.id user_id,u.name,u.photo,MAX(m.created_at) last_message_at,(SELECT message FROM fajr_admin_chat_messages x WHERE x.user_id=u.id ORDER BY x.created_at DESC LIMIT 1) last_message,(SELECT sender FROM fajr_admin_chat_messages x WHERE x.user_id=u.id ORDER BY x.created_at DESC LIMIT 1) last_sender,SUM(CASE WHEN m.sender='user' AND m.read_at IS NULL THEN 1 ELSE 0 END) unread FROM fajr_admin_chat_messages m JOIN users u ON u.id=m.user_id GROUP BY u.id ORDER BY last_message_at DESC").all();
+ const rows=await env.DB.prepare("SELECT u.id user_id,u.name,u.photo,MAX(m.created_at) last_message_at,(SELECT message FROM fajr_admin_chat_messages x WHERE x.user_id=u.id ORDER BY x.created_at DESC LIMIT 1) last_message,(SELECT sender FROM fajr_admin_chat_messages x WHERE x.user_id=u.id ORDER BY x.created_at DESC LIMIT 1) last_sender,COALESCE(SUM(CASE WHEN m.sender='user' AND m.read_at IS NULL THEN 1 ELSE 0 END),0) unread FROM users u LEFT JOIN fajr_admin_chat_messages m ON m.user_id=u.id GROUP BY u.id ORDER BY CASE WHEN MAX(m.created_at) IS NULL THEN 1 ELSE 0 END, last_message_at DESC, u.name COLLATE NOCASE ASC").all();
  return json({threads:rows.results||[]});
 }
 if(p==="/api/admin/chat/messages"&&req.method==="POST"){
