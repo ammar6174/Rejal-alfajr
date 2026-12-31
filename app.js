@@ -300,7 +300,7 @@ function hideChatPage(){ $("chatInboxScreen")?.classList.add("hidden");$("chatCe
 let adminChatThreads=[],adminChatUserId="";
 function renderAdminChatThreads(){
  const box=$("adminChatThreads");if(!box)return;
- box.innerHTML=adminChatThreads.map(t=>'<button type="button" class="admin-chat-thread '+(t.user_id===adminChatUserId?'active':'')+'" data-admin-chat-user="'+escapeHtml(t.user_id)+'"><b>'+escapeHtml(t.name||"عضو")+'</b><small>'+escapeHtml(t.last_message||"")+'</small><span>'+((Number(t.unread)||0)>0?'<em>'+Number(t.unread)+'</em>':"")+'</span></button>').join("")||'<p class="muted">لا توجد محادثات حتى الآن.</p>';
+ box.innerHTML=adminChatThreads.map(t=>'<button type="button" class="admin-chat-thread '+(t.user_id===adminChatUserId?'active':'')+'" data-admin-chat-user="'+escapeHtml(t.user_id)+'"><b>'+escapeHtml(t.name||"عضو")+'</b><small>'+escapeHtml(t.last_message||"ابدأ محادثة جديدة")+'</small><span>'+((Number(t.unread)||0)>0?'<em>'+Number(t.unread)+'</em>':"")+'</span></button>').join("")||'<p class="muted">لا توجد حسابات مسجلة.</p>';
  box.querySelectorAll("[data-admin-chat-user]").forEach(b=>b.onclick=()=>openAdminChat(b.dataset.adminChatUser));
 }
 async function loadAdminChatThreads(){
