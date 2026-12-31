@@ -1936,3 +1936,13 @@ body[data-theme="ivory"] #app>.welcome .prayerbox{
 body[data-theme="ivory"] #app>.welcome .prayerbox small{color:#fffaf0!important;opacity:.92!important}
 body[data-theme="ivory"] #app>.welcome .prayerbox strong,
 body[data-theme="ivory"] #app>.welcome .prayerbox .count{color:#f0d58d!important}
+
+/* رسم الفترة السابقة: مجموعة أعمدة لكل يوم، مع تمرير أفقي للشهر */
+.history-bars{display:flex;align-items:stretch;gap:8px;overflow-x:auto;overflow-y:hidden;padding:12px 2px 8px;scrollbar-width:thin;}
+.history-day-group{flex:0 0 54px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:54px;}
+.history-day-group>b{font-size:11px;color:var(--green)}
+.history-day-columns{height:145px;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;align-items:end;padding:0 3px;background:color-mix(in srgb,var(--soft) 55%,transparent);border-radius:9px 9px 4px 4px;}
+.history-mini-column{height:100%;display:flex;align-items:end;overflow:hidden;border-radius:5px 5px 2px 2px;background:var(--soft2);}
+.history-mini-column .column-fill{display:block;width:100%;min-height:0;border-radius:5px 5px 2px 2px;}
+.history-day-group>span{font-size:10px;color:var(--green);white-space:nowrap;font-weight:700;}
+@media(max-width:420px){.history-day-group{flex-basis:48px;min-width:48px}.history-day-columns{height:115px;gap:2px}}
