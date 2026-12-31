@@ -124,7 +124,7 @@ if(p==="/api/admin-chat"&&(req.method==="GET"||req.method==="POST")){
   if(env.OPENAI_API_KEY){
    const history=await env.DB.prepare("SELECT sender,message FROM fajr_admin_chat_messages WHERE user_id=? ORDER BY created_at DESC LIMIT 12").bind(me.id).all();
    const answer=await generateAdminAssistantReply(env,(history.results||[]).reverse());
-   if(answer)await env.DB.prepare("INSERT INTO fajr_admin_chat_messages(id,user_id,sender,message,created_at) VALUES(?,?,'admin',?,?)").bind(uid(),me.id,"مساعد رجال الفجر:\\n"+answer,new Date().toISOString()).run();
+   if(answer)await env.DB.prepare("INSERT INTO fajr_admin_chat_messages(id,user_id,sender,message,created_at) VALUES(?,?,'admin',?,?)").bind(uid(),me.id,"مساعد رجال الفجر:\n"+answer,new Date().toISOString()).run();
   }
  }else{
   await env.DB.prepare("UPDATE fajr_admin_chat_messages SET read_at=COALESCE(read_at,?) WHERE user_id=? AND sender='admin'").bind(new Date().toISOString(),me.id).run();
