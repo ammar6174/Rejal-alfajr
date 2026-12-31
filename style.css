@@ -2092,3 +2092,25 @@ body[data-theme="copper"] #chatInboxScreen .chat-filter-row button.active{
   box-shadow:0 3px 10px color-mix(in srgb,var(--green) 12%,transparent)!important;
 }
 
+/* Improve Android notification setup text contrast in light themes. */
+body[data-theme="ivory"] #app>.welcome #notificationSettings,
+body[data-theme="purple"] #app>.welcome #notificationSettings,
+body[data-theme="green"] #app>.welcome #notificationSettings,
+body[data-theme="blue"] #app>.welcome #notificationSettings,
+body[data-theme="copper"] #app>.welcome #notificationSettings{
+  color:var(--ink)!important;
+  background:var(--surface)!important;
+  border:1px solid var(--line)!important;
+  border-radius:12px!important;
+}
+body[data-theme="ivory"] #app>.welcome #notificationSettings+.hint,
+body[data-theme="purple"] #app>.welcome #notificationSettings+.hint,
+body[data-theme="green"] #app>.welcome #notificationSettings+.hint,
+body[data-theme="blue"] #app>.welcome #notificationSettings+.hint,
+body[data-theme="copper"] #app>.welcome #notificationSettings+.hint{
+  color:var(--ink)!important;
+  opacity:1!important;
+  text-shadow:none!important;
+  font-weight:700!important;
+}
+
