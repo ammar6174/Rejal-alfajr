@@ -1996,3 +1996,35 @@ body[data-theme="wave"] .admin-emblem .admin-right{animation-delay:-2.5s}
 .admin-emblem-wrap{width:32px;height:32px;flex:0 0 32px}
 .admin-chat-open{margin:12px 0 16px}
 #adminChatsPanel{margin-top:12px}
+
+
+/* مساحة الاقتراحات — محادثة مستقلة بتصميم حديث */
+#chatCenter.member-admin-chat-open>:not(#memberAdminChatScreen){display:none!important}
+#memberAdminChatScreen{position:fixed!important;inset:0!important;z-index:100003!important;display:flex!important;flex-direction:column!important;gap:14px!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:calc(13px + env(safe-area-inset-top)) clamp(13px,3vw,30px) calc(13px + env(safe-area-inset-bottom))!important;overflow:hidden!important;box-sizing:border-box!important;background:var(--surface)!important;color:var(--ink)!important}
+#memberAdminChatScreen.hidden{display:none!important}
+#memberAdminChatScreen .member-admin-chat-header{display:flex!important;align-items:center!important;gap:12px!important;flex:0 0 auto!important;padding:0 0 13px!important;border-bottom:1px solid var(--line)!important}
+#memberAdminChatScreen .member-admin-chat-header h2{margin:0!important;color:var(--green)!important;font-size:21px!important;font-weight:950!important}
+#memberAdminChatScreen .member-admin-chat-header small{display:block!important;margin-top:3px!important;color:var(--muted)!important;font-size:11px!important}
+#memberAdminChatScreen .member-admin-chat-mark{display:grid!important;place-items:center!important;width:43px!important;height:43px!important;border-radius:15px!important;background:var(--soft)!important;color:var(--green)!important;font-size:23px!important}
+#memberAdminChatScreen .member-admin-chat-intro{flex:0 0 auto!important;padding:15px 17px!important;border:1px solid var(--line)!important;border-radius:19px!important;background:linear-gradient(135deg,var(--soft),var(--surface))!important}
+#memberAdminChatScreen .member-admin-chat-intro strong{display:block!important;color:var(--green)!important;font-size:15px!important}
+#memberAdminChatScreen .member-admin-chat-intro p{margin:6px 0 0!important;color:var(--ink)!important;font-size:13px!important;line-height:1.9!important}
+#memberAdminChatScreen .member-admin-chat-messages{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;padding:14px 3px!important;border:1px solid var(--line)!important;border-radius:20px!important;background:var(--soft)!important}
+#memberAdminChatScreen .member-admin-bubble{max-width:min(88%,620px)!important;padding:11px 14px!important;border:1px solid var(--line)!important;border-radius:17px!important;background:var(--surface)!important;color:var(--ink)!important;box-shadow:0 3px 12px rgba(0,0,0,.045)!important}
+#memberAdminChatScreen .member-admin-bubble.mine{background:color-mix(in srgb,var(--accent) 20%,var(--surface))!important;border-color:color-mix(in srgb,var(--accent) 45%,var(--line))!important}
+#memberAdminChatScreen .member-admin-bubble p{color:var(--ink)!important;line-height:1.85!important}
+#memberAdminChatScreen .member-admin-bubble time{color:var(--muted)!important}
+#memberAdminChatScreen .member-admin-chat-compose{flex:0 0 auto!important;position:relative!important;gap:9px!important;padding:9px!important;border:1px solid var(--line)!important;border-radius:20px!important;background:var(--surface)!important;box-shadow:0 -4px 18px rgba(0,0,0,.05)!important}
+#memberAdminChatScreen .member-admin-chat-compose textarea{min-height:48px!important;max-height:120px!important;border-radius:14px!important;background:var(--soft)!important;color:var(--ink)!important}
+#memberAdminChatScreen .member-admin-chat-compose button{min-width:68px!important;min-height:47px!important;border-radius:14px!important}
+#memberAdminChatScreen #memberAdminChatStatus{flex:0 0 auto!important;margin:0!important}
+body[data-theme="glass"] #memberAdminChatScreen{background:rgba(3,25,33,.97)!important;color:#eaffff!important}
+body[data-theme="glass"] #memberAdminChatScreen .member-admin-chat-header h2,body[data-theme="glass"] #memberAdminChatScreen .member-admin-chat-intro strong{color:#b9f5ee!important}
+body[data-theme="glass"] #memberAdminChatScreen .member-admin-chat-intro p,body[data-theme="glass"] #memberAdminChatScreen .member-admin-bubble p{color:#efffff!important}
+body[data-theme="wave"] #memberAdminChatScreen{background:#071a30!important;color:#f2f5ff!important}
+body[data-theme="wave"] #memberAdminChatScreen .member-admin-chat-header h2,body[data-theme="wave"] #memberAdminChatScreen .member-admin-chat-intro strong{color:#fff1d0!important}
+/* تحسين التباين في الثيمات الفاتحة: النصوص العادية لا ترث الأبيض من الأزرار أو البطاقات الداكنة */
+body[data-theme="ivory"] .panel:not(.welcome) .muted,body[data-theme="purple"] .panel:not(.welcome) .muted,body[data-theme="green"] .panel:not(.welcome) .muted,body[data-theme="blue"] .panel:not(.welcome) .muted,body[data-theme="copper"] .panel:not(.welcome) .muted{color:var(--ink)!important;opacity:.76}
+body[data-theme="ivory"] .panel:not(.welcome) h1,body[data-theme="ivory"] .panel:not(.welcome) h2,body[data-theme="ivory"] .panel:not(.welcome) h3,body[data-theme="purple"] .panel:not(.welcome) h1,body[data-theme="purple"] .panel:not(.welcome) h2,body[data-theme="purple"] .panel:not(.welcome) h3,body[data-theme="green"] .panel:not(.welcome) h1,body[data-theme="green"] .panel:not(.welcome) h2,body[data-theme="green"] .panel:not(.welcome) h3,body[data-theme="blue"] .panel:not(.welcome) h1,body[data-theme="blue"] .panel:not(.welcome) h2,body[data-theme="blue"] .panel:not(.welcome) h3,body[data-theme="copper"] .panel:not(.welcome) h1,body[data-theme="copper"] .panel:not(.welcome) h2,body[data-theme="copper"] .panel:not(.welcome) h3{color:var(--green)}
+body[data-theme="ivory"] .panel:not(.welcome) p,body[data-theme="purple"] .panel:not(.welcome) p,body[data-theme="green"] .panel:not(.welcome) p,body[data-theme="blue"] .panel:not(.welcome) p,body[data-theme="copper"] .panel:not(.welcome) p{color:var(--ink)}
+@media(max-width:600px){#memberAdminChatScreen{gap:11px!important;padding-inline:10px!important}#memberAdminChatScreen .member-admin-chat-intro{padding:12px 13px!important}#memberAdminChatScreen .member-admin-chat-messages{border-radius:16px!important}#memberAdminChatScreen .member-admin-chat-compose{border-radius:17px!important}}
